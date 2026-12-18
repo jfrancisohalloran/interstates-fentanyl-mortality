@@ -23,7 +23,7 @@ a <- commandArgs(TRUE); I <- a[1]; M <- if (length(a) > 2) as.integer(a[3]) else
 set.seed(20261042)
 base <- unique(fread(file.path(I, "frame.csv"))[, .(fips, st, urbrur, econ_distress, rx_log, interstate, courier, ntl, urban, density)])
 base <- merge(base, fread(file.path(I, "mail_facilities.csv"))[, .(fips, mail_near = mail6_near)], by = "fips")
-HY <- Sys.getenv("ARRIVAL_CLOCK") == "halfyear"   # section 33a: ds-core v5 half-year dates (arr_p1_persist)
+HY <- Sys.getenv("ARRIVAL_CLOCK") == "halfyear"   # half-year arrival dates (arr_p1_persist)
 arr_read <- function(I, keep_state = FALSE) {
   a <- fread(file.path(I, "arrival_dqs.csv"))[, .(st, state, arrival = arr_share1)]
   if (HY) { hf <- Sys.getenv("ARRIVAL_FILE", file.path(I, "arrival_halfyear.csv"))   # ARRIVAL_FILE: another clock, as in 77 (added 2026-11-13 for 210's take-off clock)

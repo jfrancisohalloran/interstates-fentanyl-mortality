@@ -17,7 +17,7 @@
 #   ARRIVAL_FILE swaps in other dates, as 80's simulation does with dates carrying 2A's dating error)
 suppressMessages(library(data.table))
 a <- commandArgs(TRUE); I <- a[1]
-HY <- Sys.getenv("ARRIVAL_CLOCK") == "halfyear"   # section 33a: ds-core v5 half-year dates (arr_p1_persist)
+HY <- Sys.getenv("ARRIVAL_CLOCK") == "halfyear"   # half-year arrival dates (arr_p1_persist)
 arr_read <- function(I, keep_state = FALSE) {
   a <- fread(file.path(I, "arrival_dqs.csv"))[, .(st, state, arrival = arr_share1)]
   if (HY) { hf <- Sys.getenv("ARRIVAL_FILE", file.path(I, "arrival_halfyear.csv"))

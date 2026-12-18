@@ -1,5 +1,5 @@
 """Section 41's price panel, step 5: from 156's extracted buys to a county-matched panel.
-  lookup: a public table of (state, normalized name) -> county FIPS from the Census 2023 Gazetteer (source: census_geo_lookup).
+  lookup: a public table of (state, normalized name) -> county FIPS from the Census 2023 Gazetteer.
       A place goes to the county holding its internal point; a county subdivision's county is in its GEOID; a name with "County" or
       "Parish" in it matches counties only.
       Incorporated places come first, then larger land area, as in 47.

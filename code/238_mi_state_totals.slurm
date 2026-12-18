@@ -6,8 +6,9 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --array=0-1
 #SBATCH --output=logs/t1mi_tot_%A_%a.out
-# Copy 80 and 84 into $WORK/run first, with state_totals_t404.csv (st, year, lo, hi; built from the wonder_state_year_t404
-# extract, which stays out of git), and never overwrite a script while this runs. Submit from $WORK/run:
+# Copy 80 and 84 into $WORK/run first, with state_totals_t404.csv (st, year, lo, hi; built from a CDC WONDER extract of
+# synthetic-opioid deaths by state and year, which the archive leaves out), and never overwrite a script while this runs.
+# Submit from $WORK/run:
 #   real:  sbatch --array=0 --time=01:00:00 --export=ALL,MODE=real 238_mi_state_totals.slurm
 #          the real estimate (20 imputations after 5 rounds), the binned and step forms, and one simulated replicate as a test
 #   sims:  sbatch 238_mi_state_totals.slurm

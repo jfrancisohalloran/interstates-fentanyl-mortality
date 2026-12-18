@@ -4,7 +4,7 @@
 # Suppressed cells at 1, 5 and 9. The year slopes on distress use the 2000 index (frame.csv's econ_distress), the 2008-2012
 # index, or both, which also holds the change between them. The 2008-2012 index (index_2010.csv) is the same first principal
 # component of the same six measures, rebuilt from the American Community Survey's 2008-2012 summary files and SAIPE 2010 for
-# the same 3,055 counties (source: acs_county_2012), with index_2000 the rebuilt 2000 index.
+# the same 3,055 counties (both from the Census Bureau), with index_2000 the rebuilt 2000 index.
 # Usage: Rscript 201_index_2010_table1.R IN_DIR INDEX_CSV OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]

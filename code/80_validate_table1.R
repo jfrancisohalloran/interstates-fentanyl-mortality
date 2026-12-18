@@ -72,7 +72,7 @@ H_T <- c(.2, .29, .39, .55, .69, .84, 1, 1.06, 1.1, 1.12, 1.12, 1.05, .9, .75, .
 HW <- c(3.5, 1.4)   # heroin deaths per 100,000 in 2016 without fentanyl: white-powder and black-tar states
 
 cty <- unique(fread(file.path(I, "frame.csv"))[, .(fips, st, interstate)])
-HY <- Sys.getenv("ARRIVAL_CLOCK") == "halfyear"   # section 33a: ds-core v5 half-year dates (arr_p1_persist)
+HY <- Sys.getenv("ARRIVAL_CLOCK") == "halfyear"   # half-year arrival dates (arr_p1_persist)
 arr_read <- function(I, keep_state = FALSE) {
   a <- fread(file.path(I, "arrival_dqs.csv"))[, .(st, state, arrival = arr_share1)]
   if (HY) { hf <- file.path(I, "arrival_halfyear.csv")

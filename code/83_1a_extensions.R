@@ -13,7 +13,7 @@ base <- merge(base, fread(file.path(I, "mail_facilities.csv"))[, .(fips, mail_ne
 base <- merge(base, fread(a[5])[, .(fips, plan47)], by = "fips")
 g <- fread(a[6])[, .(fips, growth)]; base <- merge(base, g, by = "fips", all.x = TRUE)
 base[, growth_z := as.numeric(scale(fifelse(is.na(growth), median(growth, na.rm = TRUE), growth)))]
-HY <- Sys.getenv("ARRIVAL_CLOCK") == "halfyear"   # section 33a: ds-core v5 half-year dates (arr_p1_persist)
+HY <- Sys.getenv("ARRIVAL_CLOCK") == "halfyear"   # half-year arrival dates (arr_p1_persist)
 arr_read <- function(I, keep_state = FALSE) {
   a <- fread(file.path(I, "arrival_dqs.csv"))[, .(st, state, arrival = arr_share1)]
   if (HY) { hf <- file.path(I, "arrival_halfyear.csv")

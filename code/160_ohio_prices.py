@@ -1,7 +1,7 @@
 """A first price test of the effective-price reading (REPORT section 39): is a dose dearer where the network doesn't land?
-Ohio's OSAM reports give street prices by region from consumer interviews (ds-core products v13, osam_region_prices.csv;
-reported, not measured). Seven of the eight regions are named for a metro area that the NDIC's 2007 Ohio HIDTA analysis names
-as a drug market; Athens (rural southeast Ohio) is the one without. Predictions, written before this ran:
+Ohio's OSAM reports give street prices by region from consumer interviews (osam_region_prices.csv; reported, not measured).
+Seven of the eight regions are named for a metro area that the NDIC's 2007 Ohio HIDTA analysis names as a drug market; Athens
+(rural southeast Ohio) is the one without. Predictions, written before this ran:
   O1  Athens reports a higher price per gram than the seven hub regions, for the same drug, unit and report.
   O2  Where a table gives urban and rural prices apart, rural is higher.
 The test fails if Athens's price per gram is no higher than the hub regions' (O1).

@@ -1,7 +1,6 @@
 # Section 39f, check 1: is the opioid weaker off the network? Naloxone doses as a proxy for strength, in Pennsylvania's
-# Overdose Information Network (ODIN, Open Data PA hbkk-dwy3, the Internet Archive's copy of 2024-11-02; source folder
-# pa_odin_overdose). ODIN has one row per victim and suspected drug, so it is first collapsed to one row per victim. Among
-# victims given naloxone, three outcomes:
+# Overdose Information Network (ODIN, Open Data PA hbkk-dwy3, the Internet Archive's copy of 2024-11-02). ODIN has one row per
+# victim and suspected drug, so it is first collapsed to one row per victim. Among victims given naloxone, three outcomes:
 #   doses  the number of naloxone doses;  two_plus  two or more doses;  no_response  "NO RESPONSE TO NALOXONE".
 # Groups as in 38b and 39b, by the county of the incident: counties with an interstate (48 in Pennsylvania), and the nearer (16) and farther (3)
 # halves of counties with none, split at the national median. Pennsylvania has no NDIC hub county, so the hub step can't be read.

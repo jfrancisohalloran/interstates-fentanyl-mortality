@@ -1,6 +1,6 @@
 """Turns the two WONDER psychostimulant exports (overdose deaths with T43.6, by county and year; D77 for 2010-2017 and D157 for
-2018-2024, pulled 2026-12-06, source folder wonder_county_year_t436/20261206) into the four-column files the county models
-read (fips, year, deaths, population), as the synthetic-opioid files were. Names follow code/78's expectations.
+2018-2024, pulled 2026-12-06) into the four-column files the county models read (fips, year, deaths, population), as the
+synthetic-opioid files were. Names follow code/78's expectations.
 Usage: python3 -I code/273_clean_wonder_stim.py RAW_DIR OUT_DIR
 """
 import csv

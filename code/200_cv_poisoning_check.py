@@ -1,13 +1,22 @@
-"""Fang et al. 2026 (library Fang2026) found deaths with a circulatory underlying cause (I00-I99) and accidental drug poisoning
-(X40-X44) as a contributing cause rising, fastest after 2014. Every 1A count uses an overdose underlying cause (D1-D4), so
-these deaths are left out. The question: are they large enough, and uneven enough across states or across the years after
-fentanyl arrived, to move 1A's results?
-Inputs, by state and year, in ~/data/ds/raw/wonder_cv_poisoning/20261110/: D77 (1999-2020) for 2010-2017, D157 (2018-2024, Single Race)
-for 2018-2024; the 2018-2020 overlap is compared as a check. Suppressed cells (1-9 deaths) are bounded 1 and 9, with 5 as the middle.
-State arrival years are 1A's (out/brms_state_slopes_annotated.csv).
-Output: OUT_CSV with each state's left-out share before and after arrival, and its overdose growth with and without the left-out deaths;
-shares and ratios only, so no count of 1-9 is written. Nothing here is published as a count.
-Usage (repo root, Mac):  python3 -I code/200_cv_poisoning_check.py RAW_DIR STATE_ARRIVAL_CSV OUT_CSV
+"""Checks whether drug deaths coded under a cardiovascular underlying cause are large enough, and uneven enough across
+states or across the years after fentanyl arrived, to change the paper's results. Fang et al. 2026 found deaths with a
+circulatory underlying cause (I00-I99) and accidental drug poisoning (X40-X44) as a contributing cause rising, fastest
+after 2014. Every count in the paper uses an overdose underlying cause (Drug/Alcohol Induced Causes D1 to D4), so these
+deaths are left out of it.
+Inputs: the user's own CDC WONDER downloads, pulled as README.txt describes for the county files but grouped by State,
+then Year, and saved as WONDER exports them: tab-separated, with its Notes, State Code, Year Code, Deaths and Population
+columns. Multiple Cause of Death 1999-2020 (D77) gives 2010-2017 and Multiple Cause of Death 2018-2024, Single Race (D157)
+gives 2018-2024; the 2018-2020 overlap of the two is compared as a check. RAW_DIR holds four files:
+  wonder_cv_x40x44_state_year_2010_2020.tsv   D77, years 2010-2020, underlying cause I00-I99, multiple cause X40-X44
+  wonder_cv_x40x44_state_year_2018_2024.tsv   D157, years 2018-2024, the same causes
+  wonder_od_d1d4_state_year_2010_2020.tsv     D77, years 2010-2020, underlying cause D1 to D4
+  wonder_od_d1d4_state_year_2018_2024.tsv     D157, years 2018-2024, underlying cause D1 to D4
+Suppressed cells (1-9 deaths) are bounded 1 and 9, with 5 as the middle. STATE_ARRIVAL_CSV has one row per state, with st
+(its FIPS code), ab (its abbreviation) and arrival (the year fentanyl arrived there, as the paper dates it); the paper's
+run read out/brms_state_slopes_annotated.csv.
+Output: OUT_CSV with each state's left-out share before and after arrival, and its overdose growth with and without the
+left-out deaths; shares and ratios only, so no count of 1-9 is written. Nothing here is published as a count.
+Usage:  python3 -I code/200_cv_poisoning_check.py RAW_DIR STATE_ARRIVAL_CSV OUT_CSV
 """
 import os
 import sys

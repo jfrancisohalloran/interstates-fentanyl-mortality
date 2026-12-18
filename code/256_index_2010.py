@@ -7,9 +7,9 @@ ACS B19057 without a bachelor's degree, % aged 25+ Census 2000 -> ACS B15002 not
 Census 2000 -> ACS B23025 with any disability, % aged 21-64 -> aged 18-64 Census 2000 -> ACS B18101 (the ACS changed the
 disability questions in 2008) Each part is standardized across the sample; the index is the first principal component of
 their correlation matrix, signed so its weights sum positive, then standardized. Only the ACS sequence files and SAIPE's text
-file are read (source: acs_county_2012); no deaths.
+file are read, both from the Census Bureau; no deaths.
 
-  python -I code/256_index_2010.py <acs_county_2012 raw dir> <this paper's out dir> <out csv>
+  python -I code/256_index_2010.py <folder of the ACS and SAIPE downloads> <this paper's out dir> <out csv>
 """
 import csv
 import io

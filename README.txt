@@ -1,7 +1,9 @@
 CODE FOR "FENTANYL'S ARRIVAL ALONG THE INTERSTATES: THE TIMING AND LEVEL OF COUNTY DEATH RATES, 2010-2024"
 
-Version 2, 17 December 2026. It differs from version 1 of 6 December 2026 only in code/271_plan_event_figure.py, which now
-places Figure 3's legend above the plot.
+Version 3, 17 December 2026. It differs from version 2 only in the comments of 21 scripts, which now describe their data
+sources instead of naming working folders; code/200_cv_poisoning_check.py has a new opening comment that lists its inputs. No
+code changed. Version 2 differed from version 1 of 6 December 2026 only in code/271_plan_event_figure.py, which places
+Figure 3's legend above the plot.
 
 WHAT THIS ARCHIVE HOLDS
 

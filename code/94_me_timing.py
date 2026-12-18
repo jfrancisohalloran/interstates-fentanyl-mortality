@@ -33,7 +33,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 P = ROOT / "data" / "me_panel"
 WIN = {"CT": ("2012-01", "2023-12"), "Cook": ("2014-08", "2023-12"), "Allegheny": ("2008-01", "2023-12")}
-ARRIVAL = {"CT": 2014.25, "Cook": 2016.25, "Allegheny": 2015.25}   # ds-core v5 half-year dates: CT, IL, PA
+ARRIVAL = {"CT": 2014.25, "Cook": 2016.25, "Allegheny": 2015.25}   # half-year arrival dates: CT, IL, PA
 MAIN = ["CT", "Cook"]
 
 

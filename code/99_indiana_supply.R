@@ -1,14 +1,14 @@
 # Section 35's supply-side tests on the Indiana State Police laboratories' drug cases (data/unsup/in_lab.csv and the INlab
 # counties of places.csv, from 96_unsup_panels.py): did fentanyl turn up first (I1), or more (I2), in the cases from the
 # counties on the interstates? Cases by offense county and submission quarter, 2007Q1-2020Q4, Marion County (its own lab) left
-# out; a case counts as fentanyl if fentanyl or an analogue is among its drugs. Indiana's half-year arrival date is 2015.75
-# (ds-core v5). I1: each group's pooled fentanyl share of cases over the trailing four quarters; its signal quarter is the
-# first at which that share reaches 25% of its maximum in the window (50% as a sensitivity); I1 = signal(rest) -
-# signal(connected), in years; p from permutations of the labels across counties, (1 + count) / (1 + N). I1' the same with the
-# size-adjusted grouping (interstate density residualised on log population, above the median). I2: Poisson of a
-# county-quarter's fentanyl cases on interstate density (SD units) x post (post the share of the quarter after the arrival
-# date), with county and quarter fixed effects, quarter-specific slopes on log population and offset log(cases), SEs clustered
-# by county; read in both tails, as D1; any interstate as a sensitivity.
+# out; a case counts as fentanyl if fentanyl or an analogue is among its drugs. Indiana's half-year arrival date is 2015.75.
+# I1: each group's pooled fentanyl share of cases over the trailing four quarters; its signal quarter is the first at which
+# that share reaches 25% of its maximum in the window (50% as a sensitivity); I1 = signal(rest) - signal(connected), in years;
+# p from permutations of the labels across counties, (1 + count) / (1 + N). I1' the same with the size-adjusted grouping
+# (interstate density residualised on log population, above the median). I2: Poisson of a county-quarter's fentanyl cases on
+# interstate density (SD units) x post (post the share of the quarter after the arrival date), with county and quarter fixed
+# effects, quarter-specific slopes on log population and offset log(cases), SEs clustered by county; read in both tails, as D1;
+# any interstate as a sensitivity.
 # Usage:  Rscript 99_indiana_supply.R real OUT_CSV [N]
 #         Rscript 99_indiana_supply.R sim OUT_CSV WORLD LAG REPS SEED [N]   (WORLD null, lead, deep, size; LAG 1, 0, -1)
 suppressMessages({library(data.table); library(fixest)}); setFixest_nthreads(1); setDTthreads(1)

@@ -16,8 +16,8 @@ Writes one row per county (2023 Census counties, plus Connecticut's eight counti
 dominant_cartel, sinaloa_div (1 if the division's dominant cartel is Sinaloa), map_class, map_agree, map_px. Alaska and Hawaii are outside the
 fit; Hawaii is unshaded on the map, so it and the Caribbean division have no dominant cartel.
 Usage (repo root):  python3 -E code/180_dea_divisions.py DIV_DIR FIG2_PNG GEO_DIR OUT_CSV
-  DIV_DIR: source folder dea_field_divisions_2015/<date> (pages/, maps/); FIG2_PNG: Figure 2 as pdfimages extracts it (pdfimages -png -f 3 -l 3
-  dir06515.pdf fig gives fig-000.png); GEO_DIR: source folder census_geo_lookup/<date>.
+  DIV_DIR: the DEA's 2015 division pages and maps (pages/, maps/); FIG2_PNG: Figure 2 as pdfimages extracts it (pdfimages -png -f 3 -l 3
+  dir06515.pdf fig gives fig-000.png); GEO_DIR: the Census Bureau's 2023 Gazetteer and county boundary files.
 """
 import difflib
 import glob
