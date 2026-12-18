@@ -14,8 +14,8 @@
 Each variant reports what 127 reports for its sets: places timed, left-censored, eligible, the people share timed, the one-way
 variance components between and within states (or counties, for ZIP areas), and within-group slopes on log population and interstate
 density. Rows marked "127" repeat 127's own specification and are compared with out/halfyear/timing_variance_real.csv if present.
-Reads 127's inputs except the travel-time matrix (data/swan_mech: frame, arrival dates, the WONDER files; data/unsup).
-Writes out/halfyear/timing_review.csv (statistics by set only). Usage (paper folder):  python3 -I code/224_timing_review.py [OUT_CSV]
+Reads 127's inputs except the travel-time matrix (data/mechanism_inputs: frame, arrival dates, the WONDER files; data/unsup).
+Writes out/halfyear/timing_variants.csv (statistics by set only). Usage (paper folder):  python3 -I code/224_timing_review.py [OUT_CSV]
 """
 import importlib.util
 import sys
@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("tv", ROOT / "code" / "127_timing_variance.py")
 tv = importlib.util.module_from_spec(spec); spec.loader.exec_module(tv)
 ss = tv.ss
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "out" / "halfyear" / "timing_review.csv"
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "out" / "halfyear" / "timing_variants.csv"
 GAP = (2018, 2021)   # Kentucky's last year before and first after the gap
 
 

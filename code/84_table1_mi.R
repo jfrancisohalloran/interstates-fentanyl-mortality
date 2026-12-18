@@ -2,22 +2,25 @@
 # 22_censored_mi.R: start from suppressed = 5, fit, draw each suppressed count from Poisson(mu_hat) truncated to
 # [1, 9], refit, repeat; after BURN rounds keep M fits and combine with Rubin's rules (mu_hat from the previous fit,
 # an approximation to proper MI that slightly understates between-imputation variance).
-# MI_CELLS=FILE writes, by state and year, the number of hidden cells and their mean imputed count over the kept rounds (no
-#   county is written).
-# Added 2026-11-20. The simulations of 221 showed the combined standard error about two-fifths too small, because each round
-#   imputes from the fitted values with no draw of the parameters. MI_DRAW redraws the parameters before each round's
-#   imputation:
+# Options (the default run is unchanged):
+#   MI_SPEC=steps imputes under 132's step model (any interstate x post and the nearer half of counties with none x post, against
+#   the farther half; needs county_volume.csv), MI_SPEC=binned under a binned exposure (any interstate x post, plus the middle and
+#   top tercile of interstate density among counties with one, x post); MI_CELLS=FILE writes, by state and year, the number of
+#   hidden cells and their mean imputed count over the kept rounds (no county is written).
+# The simulations of 221 showed the combined standard error about
+#   two-fifths too small, because each round imputes from the fitted values with no draw of the parameters. MI_DRAW redraws the
+#   parameters before each round's imputation:
 #   MI_DRAW=beta    the slopes from a normal with the fit's state-clustered covariance, and the fixed effects refitted given them;
 #   MI_DRAW=pboot   every parameter by a parametric bootstrap: Poisson counts drawn from the fit for all cells, and the model refitted;
 #   MI_DRAW=pbootw  as pboot, with an exponential weight for each state in the refit, so the draw also varies across states.
 #   The estimate kept from each round is still the fit to the completed data, combined by Rubin's rules.
-# MI_TOTALS=FILE ties each round's draws to WONDER's state totals: FILE has st, year, lo, hi, the bounds on the state's deaths
-#   that year (lo = hi where the total is published, 1 and 9 where the state total is itself suppressed). The hidden cells of a
-#   state and year are then drawn jointly from their truncated Poissons conditional on summing to the state total less the
-#   visible counts, by forward filtering and backward sampling. Hidden cells of counties outside the frame share the same
-#   remainder and are drawn with it, at the frame's hidden-cell rate in that state and year. A state-year with no row in FILE,
-#   or whose remainder the cells cannot reach, is drawn as before and counted.
-# Writes OUT_CSV. Usage: Rscript 84_table1_mi.R IN_DIR OUT_CSV [M] [BURN]. TABLE1_TO=2020 ends the panel in 2020 (added 2026-11-03).
+# MI_TOTALS=FILE ties each round's draws to
+#   WONDER's state totals: FILE has st, year, lo, hi, the bounds on the state's deaths that year (lo = hi where the total is published,
+#   1 and 9 where the state total is itself suppressed). The hidden cells of a state and year are then drawn jointly from their
+#   truncated Poissons conditional on summing to the state total less the visible counts, by forward filtering and backward sampling.
+#   Hidden cells of counties outside the frame share the same remainder and are drawn with it, at the frame's hidden-cell rate in
+#   that state and year. A state-year with no row in FILE, or whose remainder the cells cannot reach, is drawn as before and counted.
+# Writes OUT_CSV. Usage: Rscript 84_table1_mi.R IN_DIR OUT_CSV [M] [BURN]. TABLE1_TO=2020 ends the panel in 2020.
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]; M <- if (length(a) > 2) as.integer(a[3]) else 20L; BURN <- if (length(a) > 3) as.integer(a[4]) else 5L
 set.seed(20261042)
@@ -26,7 +29,7 @@ base <- merge(base, fread(file.path(I, "mail_facilities.csv"))[, .(fips, mail_ne
 HY <- Sys.getenv("ARRIVAL_CLOCK") == "halfyear"   # half-year arrival dates (arr_p1_persist)
 arr_read <- function(I, keep_state = FALSE) {
   a <- fread(file.path(I, "arrival_dqs.csv"))[, .(st, state, arrival = arr_share1)]
-  if (HY) { hf <- Sys.getenv("ARRIVAL_FILE", file.path(I, "arrival_halfyear.csv"))   # ARRIVAL_FILE: another clock, as in 77 (added 2026-11-13 for 210's take-off clock)
+  if (HY) { hf <- Sys.getenv("ARRIVAL_FILE", file.path(I, "arrival_halfyear.csv"))   # ARRIVAL_FILE: another clock, as in 77
     if (!nzchar(Sys.getenv("ARRIVAL_FILE"))) stopifnot(unname(tools::md5sum(hf)) == "4ffd730e501b3e06a5986967a2dfdaa5")
     h <- fread(hf)[, .(st = st_fips, arrival = arr_p1_persist, sd = arr_p1_persist_sd)]
     if (nzchar(Sys.getenv("ARRIVAL_DROP_SD"))) h <- h[sd <= 1]   # sensitivity: drop the six states with SD above a year

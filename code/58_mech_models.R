@@ -45,7 +45,7 @@ CTRL <- "ip + mp + cp"
 fitv <- function(rhs, d, vn, slopes = SL) {
   s <- V[[vn]]; d <- copy(d[year <= s$to]); d[supp == TRUE, deaths := s$v]
   fepois(as.formula(paste("deaths ~", rhs, "| fips + sy + uy +", slopes[[s$ctl]])), d, offset = ~log(wpop), cluster = ~st, notes = FALSE) }
-M_ <- list(); S_ <- list()
+M_ <- list(); S_ <- list()   # every coefficient; the test statistics
 add <- function(m, test, vn) { ct <- coeftable(m)
   M_[[length(M_) + 1]] <<- data.table(test = test, variant = vn, term = rownames(ct), b = ct[, 1], se = ct[, 2], p = ct[, 4], n = nobs(m)) }
 row <- function(label, vn, b, s, dir, ...) S_[[length(S_) + 1]] <<- data.table(stat = label, variant = vn, b = b, se = s,

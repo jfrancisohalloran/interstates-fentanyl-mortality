@@ -1,9 +1,12 @@
-# Table 1's specification otherwise: 2010-2024 WONDER synthetic-opioid deaths, section 14 arrival dates, Poisson with county +
-# state x year + urban-rural x year FE, year slopes on controls D, SEs clustered by state. Interstate, mail and courier density
-# each x event-time bin: -5 (5 or more years before), -4, -3, -2, [-1 reference], 0, 1, 2, 3, 4, 5 (5 or more after). Summaries
-# per exposure: pre = mean of bins -5..-2 (a pre-trend); post = mean of bins 0..5; late - early = bin 5 minus the mean of bins
-# 0..2 (positive if the gap builds, as when connected counties climb higher; negative if it closes, as when they are ahead and
-# the rest catch up). Variants: main (suppressed = 5), fill1, fill9, 2010-2020.
+# An event study of connectivity by years since the state's
+# fentanyl arrival. Table 1's specification otherwise: 2010-2024 WONDER synthetic-opioid deaths, section 14 arrival
+# dates, Poisson with county + state x year + urban-rural x year FE, year slopes on controls D, SEs clustered by
+# state. Interstate, mail and courier density each x event-time bin: -5 (5 or more years before), -4, -3, -2,
+# [-1 reference], 0, 1, 2, 3, 4, 5 (5 or more after).
+# Summaries per exposure: pre = mean of bins -5..-2 (a pre-trend); post = mean of bins 0..5; late - early = bin 5
+# minus the mean of bins 0..2 (positive if the gap builds, as when connected counties climb higher; negative if it
+# closes, as when they are ahead and the rest catch up).
+# Variants: main (suppressed = 5), fill1, fill9, 2010-2020.
 # Writes OUT_DIR/event_study.csv (every coefficient) and event_study_summary.csv.
 # Usage: Rscript 82_event_study.R IN_DIR OUT_DIR
 suppressMessages({library(data.table); library(fixest)})

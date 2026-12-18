@@ -5,8 +5,8 @@
 # gradient opens.
 # Rows: main; with the placebo road; without the four contiguous states with the least certain dates; panel ending 2020 and 2019;
 #   any interstate (binary); interstate km per resident; weighted by 2013 population; and the imputation model without the exposure
-#   (the E-step is fitted without the interstate term, then the full model is fitted once on the completed counts), which answers the
-#   review's question of how much of the estimate the imputation model itself supplies.
+#   (the E-step is fitted without the interstate term, then the full model is fitted once on the completed counts), which shows
+#   how much of the estimate the imputation model itself supplies.
 # Not refitted here, because their inputs are on the cluster: year slopes on prior deaths, ports of entry and suburbanization, the
 #   social and neighbour lags, dating error, distress measured in 2008-2012, and the heroin placebo outcome.
 # Standard errors are the model's; the state-cluster bootstrap (code/251) runs about 1.6 times larger.

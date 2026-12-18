@@ -1,4 +1,6 @@
-"""Writes data/spread/ (git-ignored: onset comes from the WONDER extracts):
+"""Inputs for section 29's network race (N) and effective distance (E).
+
+Writes data/spread/ (git-ignored: onset comes from the WONDER extracts):
   counties.csv  fips in matrix order; st; Census region; pop2013 (Census estimates); source flags:
                 border (contains one of the 28 US-Mexico land ports of entry, BTS), mail (one of the
                 six international mail facilities, section 13), hub (NDIC primary market, section
@@ -19,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 R = Path(__file__).resolve().parents[1]
-RAW, OUT, MECH, D = R / "data" / "raw", R / "out", R / "data" / "swan_mech", R / "data" / "spread"
+RAW, OUT, MECH, D = R / "data" / "raw", R / "out", R / "data" / "mechanism_inputs", R / "data" / "spread"
 D.mkdir(parents=True, exist_ok=True)
 
 c = pd.read_csv(OUT / "county_base.csv", usecols=["fips", "st"]).sort_values("fips").reset_index(drop=True)

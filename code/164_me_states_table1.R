@@ -9,7 +9,7 @@
 #   states, and on all states with ip x centralized, which tests the difference directly.
 # Outcomes: fentanyl (suppressed cells at 5, 1 and 9) and the placebo, prescription-opioid deaths without fentanyl (midpoint), as in 132.
 #
-# PREDICTIONS (written 2026-11-04, before this ran):
+# PREDICTIONS:
 #  T1. A testing artifact predicts no interstate term and no edge step inside these states: estimates near zero, and below the other
 #      states' (ip x centralized below zero).
 #  R1. A real step holds inside them about as large as elsewhere: positive estimates, with ip x centralized near zero.

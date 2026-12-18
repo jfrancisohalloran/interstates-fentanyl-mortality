@@ -44,8 +44,8 @@ GROUP_VAR = __import__("os").environ.get("SS_GROUP", "density")   # "mail": test
 
 def groups(p):
     if GROUP_VAR == "mail":   # counties above the median of mail access residualised on log population and urbanicity
-        t1 = pd.read_csv(ROOT / "data" / "swan_mech" / "test1_county.csv").set_index("fips")
-        fr = pd.read_csv(ROOT / "data" / "swan_mech" / "frame.csv", usecols=["fips", "urban"]).drop_duplicates("fips").set_index("fips")
+        t1 = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "test1_county.csv").set_index("fips")
+        fr = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "frame.csv", usecols=["fips", "urban"]).drop_duplicates("fips").set_index("fips")
         f = p.place.astype(int)
         X = np.column_stack([np.ones(len(p)), np.log(p["pop"].to_numpy(float)), f.map(fr.urban).fillna(0).to_numpy()])
         y = f.map(t1["mail"]).fillna(t1["mail"].median()).to_numpy(float)

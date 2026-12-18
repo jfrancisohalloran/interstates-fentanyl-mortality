@@ -18,13 +18,17 @@ About 5 minutes, nearly all of it reading the maps.
           user agent; VDH's web firewall refuses scripted requests, so a refused file is taken from
           the Internet Archive's latest capture of the same URL (sources.csv records which). A copy
           saved from a browser at the same path is used as is.
-2. DFS a. court district -> locality appendix and VSP division -> locality appendix, with FIPS; b. printed tables: statewide
-          submissions by substance and year (Appendix B) and VSP division submissions by year (Appendix A), heroin and
-          illicit synthetic opioids, from every edition that prints them (CY2020-CY2025; years 2011-2025); c. court district
-          maps. No edition prints counts by court district. The CY2020-CY2025 editions map each district's submission rate
-          per 100,000 for three years (y-10, y-5, y) in seven classes, one of them "0 per 100k". Checked against the same
-          year read from another edition and against rates read by hand from the DFS dashboard (DASHBOARD); panels shown to
-          be wrong in the source are flagged (SOURCE_ERRORS).
+2. DFS    a. court district -> locality appendix and VSP division -> locality appendix, with FIPS;
+          b. printed tables: statewide submissions by substance and year (Appendix B) and VSP
+             division submissions by year (Appendix A), heroin and illicit synthetic opioids, from
+             every edition that prints them (CY2020-CY2025; years 2011-2025);
+          c. court district maps. No edition prints counts by court district. The CY2020-CY2025
+             editions map each district's submission rate per 100,000 for three years (y-10, y-5,
+             y) in seven classes, one of them "0 per 100k". The maps are raster images: each panel
+             is aligned to the county outlines (plate carree, fitted per panel) and the fill
+             colour inside each district is matched to the legend. Checked against the same year
+             read from another edition and against rates read by hand from the DFS dashboard
+             (DASHBOARD); panels shown to be wrong in the source are flagged (SOURCE_ERRORS).
 3. OCME   fips x year fentanyl deaths from Fentanyl-2.xlsx (2007-2025, and Q1 2026 preliminary).
 4. WRITE  tidy CSVs, checks/, README.md and MANIFEST.sha256 in both folders.
 

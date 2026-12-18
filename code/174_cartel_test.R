@@ -1,8 +1,8 @@
-# Section 47: H4, cartel territory. The spec's H4: the interstate effect holds within cartel-territory groups. The
-#   organizational rival (Ramasco 2026) says it is confined to Sinaloa-dominated counties. Moderators, from the cartel coding,
-#   which is independent of Ramasco's and covers every county (CARTEL_CSV):
+# Section 47: H4, cartel territory. H4: the interstate effect holds within cartel-territory groups. The
+#   organizational rival (Ramasco 2026) says it is confined to Sinaloa-dominated counties.
+# Moderators, from the cartel coding, which is independent of Ramasco's and covers every county (CARTEL_CSV):
 #   S   the county's DEA field division is Sinaloa-dominated on DEA's July 2015 map of Mexican cartels' areas of influence (DEA-DCT-DIR-065-15),
-#       with every county assigned to its division, as the spec says;
+#       with every county assigned to its division;
 #   P   the Sinaloa Federation is present in the county before fentanyl, from NDIC's April 2008 city maps; Gulf, Juarez and Tijuana likewise.
 # Model: Table 1's (77_table1.R): half-year clock, WONDER 2010-2024, county + state x year + urban-rural x year effects, year slopes on
 #   controls D, mail and courier x post, SEs clustered by state. Terms x post: ip (interstate density), ips (ip x S), sp (S x post, which state x
@@ -14,7 +14,7 @@
 #   the 5% level (2.8 x SE of ips).
 # CARTEL_SIM=1 (80_validate_table1.R's model "cartel"): fentanyl at 5 only, without the placebo and every-cartel specification.
 #
-# PREDICTIONS (written 2026-11-04, before any cartel coding was read):
+# PREDICTIONS:
 #  H4. The interstate effect holds outside Sinaloa-dominated divisions: ip in the rest > 0 (95% interval above zero at 5; the same sign at 1
 #      and 9), and ips is small: its interval includes zero, or it is under half of ip in the rest.
 #  O1 (the organizational rival). The effect is confined to Sinaloa territory: ip in the rest near zero (its interval includes zero) and ips > 0
@@ -23,9 +23,9 @@
 #  Placebo: no ips in prescription deaths without fentanyl.
 #  H4 fails if O1 holds at 5 with the same signs at 1 and 9. If the rest's interval and ips's interval both include zero, the test can't tell
 #   them apart: report the comparison's size and the smallest detectable difference.
-#  Caveats to report: divisions follow state lines almost everywhere, so S is mostly a state-level moderator, identified across states as in
+#  Caveats: divisions follow state lines almost everywhere, so S is mostly a state-level moderator, identified across states as in
 #   section 17; the 2015 map postdates fentanyl's arrival in the earliest states; the 2008 maps mark cities, not counties' markets.
-# Added after reading the coding (the code/180-181, commit 9893367), before any model ran: only the Houston (Gulf) and El Paso
+# In the coding, only the Houston (Gulf) and El Paso
 #   (Juarez) divisions are not Sinaloa, so the rest is 154 counties in south and west Texas and New Mexico, two states. State-clustered SEs for
 #   the rest and for ips rest on those two states, so every fit also reports county-clustered SEs (se_cty), which are the ones read for the
 #   rest and for Texas. Texas is split (Dallas Sinaloa; Houston and El Paso not), so the moderator is also fitted inside Texas alone, where

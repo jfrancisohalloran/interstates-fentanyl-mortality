@@ -1,7 +1,8 @@
-# If it does, then among counties with no interstate of their own, those nearer one should run deeper, and the gap between near
-# and far should close over time as supply reaches outward. The exposure: road travel time from the county to the nearest
-# county with an interstate (T.bin, minutes), in SD units across all counties with none. Negative b: nearer is deeper. Three
-# versions, counties with no interstate only:
+# Does the volume on the interstates erode the less networked places around them?
+# If it does, then among counties with no interstate of their own, those nearer one should run deeper, and the gap between
+# near and far should close over time as supply reaches outward. The exposure: road travel time from the county to the
+# nearest county with an interstate (T.bin, minutes), in SD units across all counties with none. Negative b: nearer is deeper.
+# Three versions, counties with no interstate only:
 #   table1   77_table1.R's main specification (half-year clock, WONDER 2010-2024, county + state x year + urban-rural x year
 #            effects, year slopes on controls D, state clusters) with travel time x post; suppressed cells at 5, 1 and 9.
 #   plateau  WONDER's 2021-23 deaths (the same fills), Poisson with state effects: log population, then prior overdose

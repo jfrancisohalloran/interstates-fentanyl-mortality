@@ -3,8 +3,8 @@ whether connected counties were reached sooner. Section 35 already asked this wi
 (99_indiana_supply.R, 103's shift and scale): no head start, with power to see only a full year. This asks it county by
 county.
 
-Plan and reading rules, written before the run.
-Data: the source folders copy of the laboratory file (md5 d5d877972f09dd7addf2abf3c0dc4563, the same file 96 read). Indiana rows with a county,
+Plan and reading rules.
+Data: a copy of the laboratory file (md5 d5d877972f09dd7addf2abf3c0dc4563, the same file 96 read). Indiana rows with a county,
 Marion County left out because it has its own laboratory, rows marked Withdrawn dropped. A case is one laboratory number, dated by
 its earliest submit date. A fentanyl case has fentanyl or an analogue among its drugs. Counties and their interstate density,
 population and grouping are 96's INlab places.

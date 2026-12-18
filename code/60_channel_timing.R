@@ -58,6 +58,7 @@ for (vn in names(V)) {
   m <- fitv("dhe_p1 + dhe_p19 + dhe_p2 + np + ap + mp + cp", f, vn); add(m, "X4", vn)
   lstat("X4 DHE x post, 2020-24 minus 2014-18 (all states)", vn, m, c(dhe_p2 = 1, dhe_p1 = -1), "+")
 }
+# sensitivities: 2019 arrivals counted as early (X1); presence version (X3, X4)
 m <- fitv("ip + cp + mp_e19 + mp_l19", f, "main"); add(m, "X1", "early_includes_2019")
 lstat("X1 mail x post, early minus late states", "early_includes_2019", m, c(mp_e19 = 1, mp_l19 = -1), "+")
 m <- fitv("pdhe_p1 + pdhe_p19 + pdhe_p2 + pnon_p1 + pnon_p19 + pnon_p2 + mp + cp", f[early == 1], "main"); add(m, "X3", "presence")

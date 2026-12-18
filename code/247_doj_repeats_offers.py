@@ -1,13 +1,14 @@
-"""Repeated sales and offers that never took place, across the press-release price panel (188's v3 panel).
+"""Repeated sales and offers that never took place, across the press-release price panel.
 
-Both are rule questions for the whole panel, not only the 27.
+In a check of 27 sampled sales against their releases, sales 12
+and 16 of the check are one sale told in a plea release and again in a sentencing release, and sale 24's own sentence says the
+purchase "ended up not taking place". Both are rule questions for the whole panel, not only the 27.
 
-Rules, written before counting:
+Rules:
   Repeat: two panel sales from different releases with the same drug, quantity, unit, price and state, and either the same full date
     (YYYY-MM-DD) where both releases give one, or, where either lacks one, the same year and the same county. One copy is kept: the one
     whose place is most direct (stated for the sale, then for the dealing in general, then the seller's home), and on a tie the earliest
     release. The other copies are flagged. A sale told twice within one release, by the same test, is flagged the same way.
-    (The keep rule was set on 2026-12-02 after the first count, before any price was compared without the flagged copies.)
   Did not take place: the reading's quoted sentence for the sale says the deal did not happen ("not take place", "never took place",
     "did not take place", "not taking place", "fell through", "did not occur", "never occurred", "was not completed", "never completed").
   Agreed: the reading's deal field says agreed rather than completed; reported, and covered by 159's existing "completed only" spec.

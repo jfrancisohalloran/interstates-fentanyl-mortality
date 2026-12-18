@@ -5,7 +5,7 @@ within the source) with code/107's "prior+more+1950" controls (log population, l
 1's controls, log 1950 population and growth since 1950), robust SEs, pooled by inverse variance: (1) fentanyl deaths
 (code/107's outcome, for reference); (2) drug deaths without fentanyl; (3) fentanyl's share of drug deaths (binomial:
 fentanyl deaths out of all drug deaths).
-Predictions written before the run: if the routes' extra is a fentanyl supply that is denser or more lethal there, (1) is above
+Predictions: if the routes' extra is a fentanyl supply that is denser or more lethal there, (1) is above
 zero, (2) near zero and (3) above zero. If the routes' counties are more vulnerable to any drug, (2) is about as large as (1) and
 (3) near zero.
 Usage (repo root):  python -I code/267_plan_fentanyl_specific.py data/pop1950/cencounts.csv
@@ -30,7 +30,7 @@ def mod(name, file):
 
 ss = mod("ss", "103_unsup_shift_scale.py")
 bl = mod("bl", "105_unsup_baseline.py")
-FR = pd.read_csv(ROOT / "data" / "swan_mech" / "frame.csv", usecols=["fips", "econ_distress", "rx_log", "ntl", "urban", "density"])
+FR = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "frame.csv", usecols=["fips", "econ_distress", "rx_log", "ntl", "urban", "density"])
 FR = FR.drop_duplicates("fips").assign(place=lambda d: d.fips.astype(str)).set_index("place").drop(columns="fips")
 PL = pd.read_csv(ROOT / "out" / "plan1947.csv").assign(place=lambda d: d.fips.astype(str)).set_index("place").plan47
 cc = pd.read_csv(sys.argv[1], dtype={"fips": str})

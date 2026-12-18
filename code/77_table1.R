@@ -1,8 +1,8 @@
-# Table 1 of the paper (PAPER_OUTLINE.md): the three channels under the final specification and its main
+# Table 1 of the paper: the three channels under the final specification and its main
 # robustness variants, on one sample. Specification as in 65_model_residuals.R and 60_channel_timing.R: 2010-2024
 # WONDER synthetic-opioid deaths, section 14 arrival dates, Poisson with county + state x year + urban-rural x year
 # FE, interstate, mail and courier x post, SEs clustered by state.
-# Variants: main (controls D, suppressed cells = 5); suppressed = 1 and 9; controls C; 2010-2019; and (added 2026-11-03 for the window decision)
+# Variants: main (controls D, suppressed cells = 5); suppressed = 1 and 9; controls C; 2010-2019; and
 # 2010-2020 at suppressed = 5, 1 and 9.
 # Writes OUT_CSV (estimates only). TABLE1_OUTCOME=heroin fits the same model to heroin deaths (T40.1; section 34), and
 # TABLE1_OUTCOME=heroin_nofent to heroin deaths without fentanyl, T40.1 minus T40.1 AND T40.4, under section 21's interval

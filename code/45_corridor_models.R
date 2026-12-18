@@ -1,4 +1,4 @@
-# DHE corridor tests (report section 22; predictions C1-C3 in 21a).
+# DHE corridor tests (section 22).
 # C1: does the post-arrival interstate effect sit on DHE corridor routes or on other interstates?
 # C2: corridor-by-corridor terms.
 # C3: which level-2 grouping captures shared year shocks: state, corridor segment, or plain

@@ -1,7 +1,8 @@
-# Pearson residuals of the main section 17 model, for the road-clustering check. The model is 60_channel_timing.R's main
-# variant: 2010-2024 WONDER synthetic-opioid deaths, section 14 arrival dates, Poisson with county + state x year + urban-rural
-# x year FE, interstate, mail and courier x post, controls D, suppressed cells = 5. One model, light enough for the PC.
-# Inputs: 57_mech_inputs.py (data/swan_mech/). OUT_CSV holds fips, year, resid: keep it under data/
+# Pearson residuals of the main section 17 model, for the road-clustering check (section 29b, D).
+# The model is 60_channel_timing.R's main variant: 2010-2024 WONDER synthetic-opioid deaths,
+# section 14 arrival dates, Poisson with county + state x year + urban-rural x year FE, interstate, mail
+# and courier x post, controls D, suppressed cells = 5. One model, light enough for a personal computer.
+# Inputs: 57_mech_inputs.py (data/mechanism_inputs/). OUT_CSV holds fips, year, resid: keep it under data/
 # (git-ignored), since it is built from the WONDER extracts.
 # Usage: Rscript 65_model_residuals.R IN_DIR OUT_CSV
 suppressMessages({library(data.table); library(fixest)})

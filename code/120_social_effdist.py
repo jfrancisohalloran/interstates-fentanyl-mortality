@@ -1,4 +1,4 @@
-"""Test 4 (SCOPING_theory_tests.md): social effective distance, as a diagnostic. Does fentanyl's arrival rise more nearly
+"""Test 4: social effective distance, as a diagnostic. Does fentanyl's arrival rise more nearly
 in a straight line with effective distance (Brockmann-Helbing) on the Facebook-tie network than on the road network,
 and where is the origin in social space?
 

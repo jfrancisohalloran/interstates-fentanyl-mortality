@@ -22,7 +22,7 @@ Modes:
                                 interstate density with log population held. The own mode records the same slope in every world, so
                                 the real one says how much longer connected places climbed, in the worlds' own units.
   summary DIR OUT_CSV           means and percentiles by world from DIR/own_*.csv and DIR/ss_*.csv.
-WORLD is an index into WORLDS. Run from the paper folder on the cluster, where data/unsup, data/swan_mech and data/spread are.
+WORLD is an index into WORLDS. Run from the paper folder on the cluster, where data/unsup, data/mechanism_inputs and data/spread are.
 Every output holds statistics by world, no counts.
 """
 import glob

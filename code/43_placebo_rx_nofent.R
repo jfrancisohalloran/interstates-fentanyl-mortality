@@ -1,4 +1,4 @@
-# Cleaner prescription placebo (report section 21; predictions PL1-PL2 in 21a).
+# Cleaner prescription placebo (section 21).
 # rx_nf = prescription-opioid overdose deaths without fentanyl
 #       = deaths with T40.2/T40.3 minus deaths with (T40.2/T40.3) AND T40.4.
 # Suppressed cells (1-9) become intervals; the main fill is the midpoint, bounds at the ends.

@@ -1,11 +1,12 @@
-"""A truck-weighted race, run first through 110's simulator, since onset races mislead in worlds with no network (section 36).
+"""Does fentanyl's spread between counties follow how busy the roads are? A
+truck-weighted race, run first through 110's simulator, since onset races mislead in worlds with no network (section 36).
 
 Sections 29 and 36 weighted the road network by population only: P(i, j) proportional to pop_j exp(-T_ij / 120).
 Trucks entered only as county measures of how high deaths ran (sections 3 and 38a). Two networks are added here, on
 the same travel times and the same 120-minute reach:
   truck    P(i, j) proportional to trucks_j exp(-T_ij / 120): fentanyl reaches a county from the busy-truck places near it
   truckpc  P(i, j) proportional to (trucks_j / pop_j) exp(-T_ij / 120): the same with each county's size taken out,
-           so the network doesn't load on big places the way Facebook ties do (SCOPING_theory_tests.md, test 3)
+           so the network doesn't load on big places the way Facebook ties do (test 3)
 trucks_j is county j's truck-miles a day: FAF4 2012 from 04_simple_measures.py (main), or observed interstate truck
 traffic, single-unit and combination, averaged over HPMS 2018 and 2019 from 53_pull_freight.py (check: after fentanyl,
 counted rather than modelled, interstates only, so counties without one carry no weight as a source).
@@ -26,7 +27,7 @@ Statistics per replicate, as in 110: for each network the best seed's Spearman r
 race with 110's four exposures plus one truck exposure (race_truck, race_truckpc), with each network's z overall
 and within state and year.
 
-Decision rule, written before any real value is read:
+Decision rule:
   - a truck network "wins" the distance race when its rho beats road, social and time;
   - the race is usable for that network only if it wins in at least 80% of its own world's replicates and in at most
     20% of the arrival-only and size-only replicates;
@@ -42,14 +43,14 @@ Modes (paths are explicit; data stay outside git): trucks faf4 COUNTY_ANALYSIS_C
   rule SIM_GLOB the decision rule, from the simulations alone real NPZ ONSET_CSV SIM_GLOB OUT_CSV real statistics placed
   among the simulated worlds (after the rule)
 
-First check (2026-11-08, `distinct`, no onsets used): from the same seed, effective distance on the truck network ranks
+First check (`distinct`, no onsets used): from the same seed, effective distance on the truck network ranks
 counties of 20,000+ 0.996 alike with the road network's, truckpc 0.990 and plain travel time 0.989 (median over seeds;
 HPMS 0.993 and 0.985). Re-weighting the destination barely moves effective distance, which is set by how many
 120-minute steps a county lies from the seed. So this version can't tell busy roads from roads; a test of busyness
 has to weight the link by the trucks on the road between the two counties: the corridor networks, gated by the
 same check before any simulation.
 
-Corridor check (2026-11-08, no onsets used). `corridor` reproduces T exactly on all 82,948 pairs; truck AADT along the
+Corridor check (no onsets used). `corridor` reproduces T exactly on all 82,948 pairs; truck AADT along the
 paths runs from 248 to 9,907 a day between the 5th and 95th percentiles. Yet effective distance on the corridor
 network ranks counties 0.997 alike with the road one's (corridorx 0.992; with g = 2, 0.992 and 0.991). The race's
 exposures agree as closely: in arrival-only worlds at 2016, 2018 and 2020, corridor exposure correlates 0.994 with
@@ -77,7 +78,7 @@ s110 = importlib.util.module_from_spec(spec); spec.loader.exec_module(s110)
 BASE_NETS = ("road", "social", "commute", "migration")
 TRUCK_NETS = ("truck", "truckpc", "corridor", "corridorx")
 DIST_NETS = ("road", "social", "time") + TRUCK_NETS
-# Tuned with `calibrate` (2026-11-08) to the real size-robust onsets, as 110's worlds are.
+# Tuned with `calibrate` to the real size-robust onsets, as 110's worlds are.
 s110.WORLDS.update({t: dict(a=.2, h=0, b=16, net=t) for t in TRUCK_NETS})
 SIM_WORLDS = ("arrival", "size", "road", "social") + TRUCK_NETS
 

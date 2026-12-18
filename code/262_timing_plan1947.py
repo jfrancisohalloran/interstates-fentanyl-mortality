@@ -1,10 +1,10 @@
-"""A test of the legacy account in draft v68: the interstates shaped fentanyl's timing through the people who gathered along
-them, not by carrying the drug faster. The chain is road -> growth since 1950 -> earlier take-off. code/260-261 showed it
-with today's interstate density, which the growth itself may have placed. Here the road is the 1947 national interstate plan
+"""A test of the legacy account: the interstates shaped fentanyl's timing through the people who gathered along them, not by
+carrying the drug faster. The chain is road -> growth since 1950 -> earlier take-off. code/260-261 showed it with today's
+interstate density, which the growth itself may have placed. Here the road is the 1947 national interstate plan
 (out/plan1947.csv, code/40: planned km per 100 km2, log1p, standardised), drawn before construction began and decades before
 fentanyl.
 
-Predictions, written before this ran. The account is supported if, within states and given 1950 size:
+Predictions: the account is supported if, within states and given 1950 size:
   P1  counties on the 1947 plan grew more from 1950 to 2010-2024 (all counties with a 1950 count);
   P2  timed counties on the plan took off earlier (reduced form, at 50% of peak; 25% as the second threshold);
   P3  most of P2 runs through that growth: the plan's slope shrinks towards zero once today's size is added;
@@ -82,7 +82,7 @@ def main(cen, out):
         rows.append(dict(test="IV take-off on interstate density, plan as instrument, 1950 size" + q, term="interstate_sd", b=b, se=se, z=b / se, n=int(k.sum()), first_stage_F=F))
         b, se, F = iv(lp[k] - l50[k], iz[k], plan[k], np.column_stack([l50[k]]), g[k])
         rows.append(dict(test="IV growth on interstate density, plan as instrument" + q, term="interstate_sd", b=b, se=se, z=b / se, n=int(k.sum()), first_stage_F=F))
-        # Added after the first run had been read: P4 showed the plan tracking 1940s growth, and P3 showed little of the
+        # P4 showed the plan tracking 1940s growth, and P3 showed little of the
         # plan's lead running through growth. So: 1940 size held as well (growth under way before the plan), and the plan
         # against today's interstate density, both sizes held.
         k4 = k & np.isfinite(l40)

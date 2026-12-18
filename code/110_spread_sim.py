@@ -1,5 +1,5 @@
-"""Scoping the theory tests (tests 3 and 4): a simulator of fentanyl's spread between counties, observed through
-WONDER's suppression and the size-robust onset rule, to check each test's power and false positives before it is run.
+"""A simulator for tests 3 and 4: fentanyl's spread between counties, observed through WONDER's suppression and the
+size-robust onset rule, to check each test's power and false positives.
 
 Networks (row-normalised shares P(i, j), as in 69_effective_distance.py): road, pop_j exp(-T_ij / 120) over the counties
 within 120 minutes; social, Facebook friendship shares SCI_ij pop_j, each county's 50 largest; commuting (where i's
@@ -21,7 +21,7 @@ the share of each network's contacts already past onset the year before; each ne
 network shares within state and year (a linear probability model on values demeaned within state-year cells, SEs
 clustered by state), which absorbs each state's own timing.
 Modes:
-  prep OUT_NPZ                       networks, candidates and effective distances (reads data/spread, data/swan_mech,
+  prep OUT_NPZ                       networks, candidates and effective distances (reads data/spread, data/mechanism_inputs,
                                      SCI_FILE env, default data/raw/sci/us_counties.csv)
   calibrate NPZ                      prints, for each world, the share of eligible counties tipped and the median onset
   sim NPZ OUT_CSV WORLD REPS SEED    test-4 statistics for REPS replicates of WORLD
@@ -37,7 +37,7 @@ from scipy import sparse
 from scipy.sparse.csgraph import dijkstra
 
 R = Path(__file__).resolve().parents[1]
-SP, MECH = Path(os.environ.get("SPREAD_DIR", R / "data" / "spread")), Path(os.environ.get("MECH_DIR", R / "data" / "swan_mech"))
+SP, MECH = Path(os.environ.get("SPREAD_DIR", R / "data" / "spread")), Path(os.environ.get("MECH_DIR", R / "data" / "mechanism_inputs"))
 STEPS = np.arange(2012, 2024.001, .5)
 PL, PSD = 18., .8   # plateau: median deaths per 100,000 a year, and its lognormal SD across counties
 WORLDS = {   # a: seeding hazard after arrival (per half-year, at 100,000 people); h: size exponent; b: network weight.

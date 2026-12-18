@@ -8,7 +8,7 @@ state, with 134's setup:
            density (SD within the state). The edge is (any interstate) - (nearer half). Poisson, HC1 SEs.
   change   yearly fentanyl deaths, Poisson with place and year effects and log population as offset, on (any interstate) x post and (nearer
            half) x post, post as in Table 1 from the state's half-year arrival date; SEs clustered by place.
-PREDICTIONS (written 2026-11-04, before this ran):
+PREDICTIONS:
   T2. A testing artifact predicts no step inside these states: places with an interstate no higher than the nearer half of those with none,
       in levels and in the change after arrival.
   R2. A real step appears inside them, about as large as in the six states pooled (levels: +0.23 to +0.36 against the nearer half, 139).

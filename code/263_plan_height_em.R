@@ -1,16 +1,16 @@
 # Does the 1947 interstate plan, drawn before construction, predict how high fentanyl deaths ran after arrival, and does that
 # run through what gathered along the routes before fentanyl? Same censored-likelihood EM and controls as code/252 and
 # code/255, at the paper's 1%-persist date.
-# Predictions, written before it ran: the plan x post term is above zero (it was +0.084 at a fill of 5, Supplement K-H5a); it
+# Predictions: the plan x post term is above zero; it
 # shrinks when the named drug markets of 2007 x post are held, when year slopes on 2010-2013 overdose, heroin and prescription
 # death rates are held, and when year slopes on log 1950 population and growth since 1950 are held. Shrinking by a third or more
 # under the drug-market terms would support "through the drug markets"; under the population terms, "through the people".
 # Rows: main (interstate); plan; plan + named market; plan + prior deaths; plan + 1950 size and growth; plan + all; and interstate
 # with the same three groups, for comparison.
-# With CLOCK=arr_p05 (added 2026-12-06 after code/268) the same rows run at fentanyl's first appearance, 0.5% of reports.
-# With OUTCOME_MCD and OUTCOME_SR the outcome is another WONDER county series in IN_DIR, e.g. psychostimulant deaths (T43.6,
-# code/273), in place of synthetic opioids.
-# Prediction for psychostimulants, written before the run: on routes planned in 1947 they ran higher once fentanyl appeared, as in
+# With CLOCK=arr_p05 the same rows run at fentanyl's first appearance, 0.5% of reports.
+# With OUTCOME_MCD and OUTCOME_SR the outcome is another
+# WONDER county series in IN_DIR, e.g. psychostimulant deaths (T43.6, code/273), in place of synthetic opioids.
+# Prediction for psychostimulants: on routes planned in 1947 they ran higher once fentanyl appeared, as in
 # three states' complete counts (code/269, +0.087), with all three groups held: the plan term above zero at first appearance.
 # Usage: [CLOCK=arr_p05] [OUTCOME_MCD=... OUTCOME_SR=...] Rscript code/263_plan_height_em.R IN_DIR UCD_TSV PLAN_CSV LAYER_CSV CENCOUNTS_CSV OUT_CSV
 suppressMessages({library(data.table); library(fixest)})

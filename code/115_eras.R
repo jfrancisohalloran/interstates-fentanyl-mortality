@@ -1,12 +1,12 @@
-# Test 1 (SCOPING_theory_tests.md, two eras of supply): Table 1's model (77_table1.R main: half-year clock, WONDER
-# synthetic-opioid deaths 2010-2024 with suppressed cells at 5, county + state x year + urban-rural x year effects, year slopes
-# on controls D, SEs clustered by state) with each channel split by era: interstate, mail and broadband (households with cable,
-# fiber or DSL, ACS 2013-2017, SD units; 114_test1_measures.py) x post, early (2017 and before) and late (2018 on). The two-era
-# theory (mail-order and online supply first, cartel trafficking later) predicts mail and broadband terms larger early and the
-# interstate term larger late; urban confounding predicts constant terms. Contrasts: D_ip = ip_late - ip_early; D_mp = mp_early
-# - mp_late; D_bp = bp_early - bp_late; D_mail_vs_ip and D_bb_vs_ip = (x_early - x_late) - (ip_early - ip_late), which net out
-# what take-off timing does to every early term. Variant "analog": mail and broadband x post x the state's analogue share of
-# fentanyl reports that year (NFLIS), instead of the era split.
+# Test 1 (two eras of supply): Table 1's model (77_table1.R main: half-year clock, WONDER synthetic-opioid deaths 2010-2024
+# with suppressed cells at 5, county + state x year + urban-rural x year effects, year slopes on controls D, SEs clustered by
+# state) with each channel split by era: interstate, mail and broadband (households with cable, fiber or DSL, ACS 2013-2017, SD
+# units; 114_test1_measures.py) x post, early (2017 and before) and late (2018 on). The two-era theory (mail-order and online
+# supply first, cartel trafficking later) predicts mail and broadband terms larger early and the interstate term larger late;
+# urban confounding predicts constant terms. Contrasts: D_ip = ip_late - ip_early; D_mp = mp_early - mp_late; D_bp = bp_early -
+# bp_late; D_mail_vs_ip and D_bb_vs_ip = (x_early - x_late) - (ip_early - ip_late), which net out what take-off timing does to
+# every early term. Variant "analog": mail and broadband x post x the state's analogue share of fentanyl reports that year
+# (NFLIS), instead of the era split.
 # Usage: ARRIVAL_CLOCK=halfyear Rscript 115_eras.R IN_DIR OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]

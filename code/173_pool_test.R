@@ -13,13 +13,13 @@
 #   admissions (banded_share_est > 0.1); without Minnesota counties with a suppressed year; K standardized across all counties.
 # Outcomes: fentanyl (suppressed cells at 5, 1 and 9) and the placebo, prescription-opioid deaths without fentanyl (midpoint and bounds), as 163.
 #
-# PREDICTIONS (written 2026-11-04, before any of this ran):
+# PREDICTIONS:
 #  P1. The pool sits on the network: within states, K is higher where an interstate is present than in the nearer half.
 #  P2. kp > 0: fentanyl deaths rose more after arrival where more people were in opioid treatment before it (95% interval above zero at 5;
 #      the same sign at 1 and 9), and it holds with prior deaths' year slopes.
 #  P3. With kp in, the edge step falls by at least a third.
 #  The pool reading fails if kp's interval reaches zero at 5 with the edge unchanged, or if K is no higher on the network than in the nearer half.
-#  Caveats to report: four states, about 180 counties, so check first that the edge step shows here at all; admissions are episodes, not
+#  Caveats: four states, about 180 counties, so check first that the edge step shows here at all; admissions are episodes, not
 #   people, and rise with treatment capacity; New York counts where programs are, not where patients live.
 # Usage: ARRIVAL_CLOCK=halfyear RX_DIR=... OD_FILE=.../wonder_ucd_od_county_year.tsv \
 #   Rscript code/173_pool_test.R IN_DIR ADMISSIONS_CSV OUT_CSV

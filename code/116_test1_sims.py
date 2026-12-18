@@ -1,4 +1,4 @@
-"""Test 1's design check (SCOPING_theory_tests.md, two eras of supply): 115_eras.R's contrasts on the replicates of
+"""Test 1's design check (two eras of supply): 115_eras.R's contrasts on the replicates of
 80_validate_table1.R (T1SIM_MODELS=eras; worlds null, const and eras, take-off one, two and three years after the date).
 The two-era theory predicts positive contrasts (D_ip, D_mp, D_bp, D_mail_vs_ip, D_bb_vs_ip; the analogue terms mpa and
 bpa) and a negative ipa. Each statistic's threshold is the most extreme 95th (or, for ipa, 5th) percentile over the

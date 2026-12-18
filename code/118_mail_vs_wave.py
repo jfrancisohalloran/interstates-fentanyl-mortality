@@ -1,4 +1,4 @@
-"""Test 1's follow-up (SCOPING_theory_tests.md): is "mail first" the mail-order channel, or the eastern wave out of New
+"""Test 1's follow-up: is "mail first" the mail-order channel, or the eastern wave out of New
 York? Two of the six USPS international service centres (Newark, JFK) sit in New York, so in the East mail access and
 nearness to the wave's origin are the same thing. The other four (Chicago, Miami, Los Angeles, San Francisco) are not.
 
@@ -18,7 +18,7 @@ Modes:
                                 nearness (mail: to any of the six centres; wave: to New York; hub: to a heroin market;
                                 size: log population; null: none), observed through WONDER's suppression and the
                                 size-robust rule; the same model
-Design check (2026-11-02): with WONDER's suppression the size-robust onset (a shown count of 10 or more) can't detect a
+Design check: with WONDER's suppression the size-robust onset (a shown count of 10 or more) can't detect a
 seeding hazard 0.5 x higher per SD of nearness: simulated z stays near zero in the mail and wave worlds once size is in
 deciles. So this national test was not used, and the separation was done in Florida instead (119_florida_mail_wave.py).
 Usage (repo root):  python -I code/118_mail_vs_wave.py real out/halfyear/mail_vs_wave.csv
@@ -33,7 +33,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("sim110", ROOT / "code" / "110_spread_sim.py")
 s110 = importlib.util.module_from_spec(spec); spec.loader.exec_module(s110)
-SP, MECH = ROOT / "data" / "spread", ROOT / "data" / "swan_mech"
+SP, MECH = ROOT / "data" / "spread", ROOT / "data" / "mechanism_inputs"
 CENTRES_FAR, CENTRES_NY = [6037, 6081, 12086, 17031], [34013, 36081]
 NYC = [36005, 36047, 36061, 36081, 36085]
 

@@ -1,5 +1,4 @@
-# The plan and reading rule below were committed before this script was run and before any price was compared across county
-# groups; 245 printed counts only.
+# The paper's price result, checked on DEA's own purchases, 1981-2007 (STRIDE, panel from code/245).
 #
 # The claim being checked (Results 4.3 and Table A1): buys in federal press releases, 2010 on, mostly methamphetamine, do not show a
 # price step just off the interstate network (near minus other interstate counties, -15%, z -1.6, code/159 "+ size and urban",
@@ -17,15 +16,15 @@
 #   at least 100 purchases in the window (245's counts say they do not, so heroin is reported pooled only).
 # Contrasts: edge = near minus conn; gradient = far minus near; far minus conn; hub minus conn.
 #
-# READING RULE, fixed before the run, on the main spec (outcome A, pooled, 2000-2007, drug x year and state effects): R1,
-#   prices rise with remoteness: supported if far minus near is above zero with its 95% interval above zero; contradicted if
-#   the estimate is at or below zero and the interval's upper end is below +0.445, the press releases' gradient; otherwise not
-#   decisive. R2, no price step at the edge: contradicted if near minus conn is above zero with its 95% interval above zero;
-#   consistent otherwise. The other specs are reported as robustness, not scored. A result that holds in A but reverses sign in
-#   B, or in 1981-2007, is reported as such. Caveats to report: DEA purchases are law-enforcement buys whose sizes the buyers
-#   choose, often larger than retail; they cluster in DEA office cities; the interstate network and the named markets are
-#   measured at the end of the period, not year by year; the period predates fentanyl; STRIDE is not a representative sample of
-#   drugs sold.
+# READING RULE, on the main spec (outcome A, pooled, 2000-2007, drug x year and state effects):
+#   R1, prices rise with remoteness: supported if far minus near is above zero with its 95% interval above zero; contradicted if the
+#       estimate is at or below zero and the interval's upper end is below +0.445, the press releases' gradient; otherwise not decisive.
+#   R2, no price step at the edge: contradicted if near minus conn is above zero with its 95% interval above zero; consistent otherwise.
+#   The other specs are reported as robustness, not scored. A result that holds in A but reverses sign in B, or in 1981-2007, is
+#   reported as such.
+# Caveats: DEA purchases are law-enforcement buys whose sizes the buyers choose, often larger than retail; they cluster in
+#   DEA office cities; the interstate network and the named markets are measured at the end of the period, not year by year; the
+#   period predates fentanyl; STRIDE is not a representative sample of drugs sold.
 # Usage:  Rscript code/246_stride_price_test.R PANEL_CSV OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
 setFixest_notes(FALSE)

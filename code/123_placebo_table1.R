@@ -1,9 +1,8 @@
-# The placebo-road test on Table 1 (SCOPING_theory_tests.md): does the depth term belong to interstates, or to any major
-# highway? 77_table1.R's main specification (half-year clock, WONDER synthetic-opioid deaths 2010-2024 with suppressed cells at
-# 5, county + state x year + urban-rural x year effects, year slopes on controls D, SEs clustered by state) with the density of
-# limited-access highways that are not interstates (county_roads.csv's highway, 122_county_roads.py) x post: alone, and
-# alongside interstate x post. A supply-corridor reading needs the interstate term to hold and the placebo to fade when both
-# are in.
+# The placebo-road test on Table 1: does the depth term belong to interstates, or to any major highway? 77_table1.R's main
+# specification (half-year clock, WONDER synthetic-opioid deaths 2010-2024 with suppressed cells at 5, county + state x year +
+# urban-rural x year effects, year slopes on controls D, SEs clustered by state) with the density of limited-access highways
+# that are not interstates (county_roads.csv's highway, 122_county_roads.py) x post: alone, and alongside interstate x post. A
+# supply-corridor reading needs the interstate term to hold and the placebo to fade when both are in.
 # Usage: ARRIVAL_CLOCK=halfyear Rscript 123_placebo_table1.R IN_DIR OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]

@@ -1,4 +1,4 @@
-"""Test 1's follow-up in Florida (SCOPING_theory_tests.md): did fentanyl rise first near Miami's international mail
+"""Test 1's follow-up in Florida: did fentanyl rise first near Miami's international mail
 centre, as mail-order supply predicts, or first in the north, as a wave coming down from New York predicts? In Florida
 the two point in opposite directions (Miami is the far south). Miami is also a big drug hub and port, so "south first"
 can't separate mail from hub; "north first" counts against mail.

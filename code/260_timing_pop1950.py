@@ -4,7 +4,7 @@ WONDER take-off regressions with size measured before the
 interstates: the 1950 census count, six years before the Federal-Aid Highway Act of 1956 (FHWA, History of the
 Interstate Highway System, highways.dot.gov, read 2026-12-05), with the 1940 count as a check.
 
-Result (2026-12-05): with 1950 size, interstate -0.171 years per SD (SE 0.050) at 50% of peak and -0.098 (0.061) at 25%;
+Result: with 1950 size, interstate -0.171 years per SD (SE 0.050) at 50% of peak and -0.098 (0.061) at 25%;
 with today's size -0.001 and +0.078 on the same counties. code/261_timing_pop1950_split.py splits the 1950 version: about
 two-thirds runs through growth since 1950 (log growth +0.18 per SD at 50%), and the counting-noise slope of the
 zero-effect worlds on today's size accounts for 0.02 years.
@@ -30,7 +30,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("tv", ROOT / "code" / "127_timing_variance.py")
 tv = importlib.util.module_from_spec(spec); spec.loader.exec_module(tv)
-M = ROOT / "data" / "swan_mech"
+M = ROOT / "data" / "mechanism_inputs"
 RECODE = {12086: 12025}
 
 

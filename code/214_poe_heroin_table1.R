@@ -1,4 +1,6 @@
-# Same model, same years, suppressed cells at 5. The measure comes from 214_poe_heroin_f1.py.
+# A check: the ports-of-entry control of 83_table1_extensions.R (E2) with the border-supply measure's ports
+# weighted by heroin seized (NDIC's Southwest Border seizure supplement, January 2006 to March 2010) instead of personal
+# vehicles 2013-15. Same model, same years, suppressed cells at 5. The measure comes from 214_poe_heroin_f1.py.
 # Usage: Rscript 214_poe_heroin_table1.R IN_DIR F1_CSV GROWTH_CSV OUT_CSV      (ARRIVAL_CLOCK=halfyear for the paper's clock)
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]

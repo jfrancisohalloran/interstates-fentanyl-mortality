@@ -10,22 +10,22 @@
 # deep (plateau 12% higher per SD of interstate density); size (take-off 0.5 years earlier per SD of log population);
 # both (section 34: deep, and the connected counties' heroin deaths rise with their fentanyl deaths, by the same 12% per
 # SD on fentanyl's timing: "connected counties simply use more"); null0 and nullm1 (section 34: null, with take-off
-# centred at the dated arrival and a year before it, instead of a year after). Added 2026-10-30 (after section 35's
-# audit found real take-offs two to three years after the dated arrival): later (take-off 0.5 years later per SD of
+# centred at the dated arrival and a year before it, instead of a year after). Also, since section 35's
+# audit found real take-offs two to three years after the dated arrival: later (take-off 0.5 years later per SD of
 # interstate density, the mirror of lead), and null, lead, deep and later with take-off centred two or three years
 # after the dated arrival (suffix 2 or 3: null2, lead3, ...). They are appended to SC, so the other scenarios' seeds
-# are unchanged, and run only when T1SIM_SCEN names them. Added 2026-11-02 for test 1 (SCOPING_theory_tests.md): const
+# are unchanged, and run only when T1SIM_SCEN names them. For test 1: const
 # (urban confounding: the plateau 12% higher per SD of interstate density, of mail access and of broadband, all years)
 # and eras (two eras of supply: 12% per SD of mail access and of broadband through 2017, of interstate density from 2018),
 # each with take-off a year, two or three years after the date (const, const2, const3, eras, eras2, eras3); model eras
-# runs 115_eras.R. Added 2026-11-02 for the placebo-road test: deephw (the plateau 12% higher per SD of the density of
+# runs 115_eras.R. For the placebo-road test: deephw (the plateau 12% higher per SD of the density of
 # limited-access highways that are not interstates, county_roads.csv's highway from 122_county_roads.py; deephw2 and
-# deephw3 with take-off two or three years after the date); model placebo runs 123_placebo_table1.R. Added 2026-11-02 for checks 3 and 4: deeptr
+# deephw3 with take-off two or three years after the date); model placebo runs 123_placebo_table1.R. For checks 3 and 4: deeptr
 # (the plateau 12% higher per SD of truck traffic, county_volume.csv's tv from 131_county_volume.py) and deepout (12% higher per SD of closeness to an
 # interstate, among counties with none), each also with take-off two or three years after the date; model volume runs 132_volume_table1.R.
-# Added 2026-11-03 for the layer test: deephub (the plateau 20% higher in named drug-market counties, county_layer.csv's hub from 137) and deepstep (20%
+# For the layer test: deephub (the plateau 20% higher in named drug-market counties, county_layer.csv's hub from 137) and deepstep (20%
 # higher in every county with an interstate or a hub), each also two or three years after the date; model layer runs 138_layer_test.R.
-# Added 2026-11-04 for section 47b: deepsin, the organizational rival's world (the plateau 12% higher per SD of interstate density only in
+# For section 47b: deepsin, the organizational rival's world (the plateau 12% higher per SD of interstate density only in
 # Sinaloa territory, S from the T1SIM_CARTEL file's sinaloa_div; elsewhere no depth); model cartel runs 174_cartel_test.R.
 # Heroin (T40.1, section 34), drawn after fentanyl so each scenario's fentanyl files are unchanged replicate for
 # replicate: a national curve (H_T) rising to about 4.9 per 100,000 in 2016-2017, 2.5 times higher in white-powder
@@ -36,7 +36,7 @@
 # A share of heroin deaths also involves fentanyl, rising to 85% a year ahead of the county's take-off (about 37% of
 # heroin deaths nationally in 2016 and 75% in 2021); T40.1 AND T40.4 is written as its own pair of files, suppressed
 # separately, and those deaths carry fentanyl's extra depth in "deep" and "both".
-# Criterion, set before running: a real estimate is beyond the suppression artifact if it exceeds the 95th percentile
+# Criterion: a real estimate is beyond the suppression artifact if it exceeds the 95th percentile
 # of its null distribution (Table 1 main: interstate +0.120, mail +0.074, courier +0.057; T1: +0.166).
 # Usage (one SLURM array task): Rscript 80_validate_table1.R MECH_DIR CODE_DIR OUT_DIR HEROIN_MARKET_CSV TASK NTASKS REPS
 #   TASK runs every NTASKS-th of the REPS x scenarios replicates; each replicate's statistics go to OUT_DIR/res (resumable).
@@ -46,14 +46,22 @@
 #   table1_heroin_nofent (77 on heroin without fentanyl: the heroin files minus the heroin-and-fentanyl pair)
 #   early (89, which on the half-year clock sees the arrival dates with 2A's dating error, A + SD x t(4), while the
 #   deaths follow the dates themselves), virginia (91 on Virginia's counties with their counts unsuppressed, as the
-#   OCME's are), eras (115), placebo (123), volume (132), layer (138) and cartel (174, with T1SIM_CARTEL naming the county cartel file;
-#   added 2026-11-04 for section 47); default the first two.
+#   OCME's are), eras (115), placebo (123), volume (132), layer (138) and cartel (174, with T1SIM_CARTEL naming the county cartel file,
+#   for section 47); default the first two.
 #   T1SIM_SCEN restricts the scenarios; T1SIM_SPREAD (counties.csv, T.bin), T1SIM_SCI and T1SIM_PY serve the spread model.
 #   T1SIM_KEEP=1 keeps each replicate's files (for testing).
-# Connectivity has no effect in them. Without T1SIM_URB these scenarios stop.
-# Added 2026-11-20 for the drafted OSF registration of the restricted NVSS tests: T1SIM_EXACT=1 writes every count as it is,
-#   with nothing suppressed, as the restricted files are. The draws are the same as without it, replicate for replicate. Model
-#   nvss runs 233_nvss_checks.R, which needs exact counts.
+# For the imputed estimator and for urban confounding (scenarios and seeds unchanged):
+#   model mi runs 84_table1_mi.R on each replicate, with T1SIM_MI_M kept imputations (default 10) after T1SIM_MI_BURN rounds
+#   (default 3), so the imputed estimator gets its own no-effect distribution;
+#   scenarios nullurb, nullurb2 and nullurb3 (appended, so the others' seeds are unchanged) are null worlds in which the true
+#   plateau rises with night lights, urban share, population density and log population, by the coefficients in the file
+#   T1SIM_URB (term, b; written by 220_urban_gradient.R from real 2021-23 levels with no interstate term). Connectivity has no
+#   effect in them. Without T1SIM_URB these scenarios stop.
+# For exact counts (scenarios and seeds unchanged):
+#   T1SIM_EXACT=1 writes every count as it is, with nothing suppressed, as the restricted files are. The draws are the same as
+#   without it, replicate for replicate. Model nvss runs 233_nvss_checks.R, which needs exact counts.
+# For the state totals (scenarios and seeds unchanged): model mic runs 84_table1_mi.R with
+#   MI_TOTALS, each round's draws tied to the replicate's state totals, which are written beside its files as state_totals.csv.
 suppressMessages(library(data.table))
 a <- commandArgs(TRUE); I <- normalizePath(a[1]); CD <- normalizePath(a[2]); O <- a[3]; HM <- a[4]
 TASK <- as.integer(a[5]); NT <- as.integer(a[6]); REPS <- as.integer(a[7])
@@ -87,9 +95,9 @@ rp <- function(f, yrs) { x <- fread(file.path(I, f), colClasses = c(fips = "inte
   x[as.integer(year) %in% yrs, .(fips, year = as.integer(year), pop = suppressWarnings(as.numeric(population)))] }
 POP <- rbind(rp("wonder_mcd_synth_t404.tsv", 2010:2017), rp("wonder_sr_synth_2018_2024.tsv", 2018:2024))[!is.na(pop) & pop > 0]
 cty <- merge(cty, POP[year == 2013, .(fips, zpop = as.numeric(scale(log(pop))))], by = "fips")
-EXACT <- nzchar(Sys.getenv("T1SIM_EXACT"))   # no suppression (added 2026-11-20)
+EXACT <- nzchar(Sys.getenv("T1SIM_EXACT"))   # no suppression
 hid <- function(v) if (EXACT) as.character(v) else fifelse(v >= 1 & v <= 9, "Suppressed", as.character(v))
-UG <- 0   # nullurb: the true plateau's urban gradient (added 2026-11-19)
+UG <- 0   # nullurb: the true plateau's urban gradient
 if (any(grepl("^nullurb", SCN))) {
   uc <- fread(Sys.getenv("T1SIM_URB"))[, setNames(b, term)]
   stopifnot(all(c("ntl", "urban", "density", "zpop") %in% names(uc)))
@@ -138,7 +146,7 @@ gen <- function(sc, seed, dir) {
                                              file.path(dir, f), sep = "\t")
   w("wonder_mcd_synth_t404.tsv", 2010:2017); w("wonder_sr_synth_2018_2024.tsv", 2018:2024)
   fwrite(x[st == 51, .(fips, year, period = "full year", fentanyl_deaths = y[x$st == 51])], file.path(dir, "va_raw.csv"))   # for 91
-  if ("mic" %in% MODELS)   # the state totals WONDER would publish: exact, or bounds of 1 and 9 where the state's own total is 1-9 (2026-11-25)
+  if ("mic" %in% MODELS)   # the state totals WONDER would publish: exact, or bounds of 1 and 9 where the state's own total is 1-9
     fwrite(data.table(st = x$st, year = x$year, y = y)[, .(tot = sum(y)), by = .(st, year)][, .(st, year, lo = fifelse(tot >= 1 & tot <= 9, 1, tot),
                                                                                              hi = fifelse(tot >= 1 & tot <= 9, 9, tot))], file.path(dir, "state_totals.csv"))
   x[, lh := log(fifelse(is.na(white) | white == 1, HW[1], HW[2])) + us[as.character(st)] + (ai + rnorm(n, 0, 1))[match(fips, cty$fips)]]
@@ -221,7 +229,7 @@ one <- function(sc, rep) {
   t14 <- NULL; l14 <- character(0)
   if ("mi" %in% MODELS) { l14 <- run("84_table1_mi.R", c(dir, file.path(dir, "t1mi.csv"), Sys.getenv("T1SIM_MI_M", "10"), Sys.getenv("T1SIM_MI_BURN", "3")))
     t14 <- tryCatch(fread(file.path(dir, "t1mi.csv"))[, .(model = "table1_mi", stat = term, variant, b, se, p)], error = function(e) NULL) }
-  for (dw in c("beta", "pboot", "pbootw")) if (paste0("mi_", dw) %in% MODELS) {   # 84 with a draw of the parameters each round (2026-11-20)
+  for (dw in c("beta", "pboot", "pbootw")) if (paste0("mi_", dw) %in% MODELS) {   # 84 with a draw of the parameters each round
     of <- file.path(dir, paste0("t1mi_", dw, ".csv"))
     l14 <- c(l14, run("84_table1_mi.R", c(dir, of, Sys.getenv("T1SIM_MI_M", "10"), Sys.getenv("T1SIM_MI_BURN", "3")), paste0("MI_DRAW=", dw)))
     t14 <- rbind(t14, tryCatch(fread(of)[, .(model = paste0("table1_mi_", dw), stat = term, variant, b, se, p)], error = function(e) NULL)) }

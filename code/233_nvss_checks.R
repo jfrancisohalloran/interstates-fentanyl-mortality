@@ -1,6 +1,6 @@
-# The two simulation checks that the drafted OSF registration of the restricted NVSS tests asks for, on synthetic data only.
-# Run by 80_validate_table1.R as model "nvss" on each replicate, with T1SIM_EXACT=1 so that the replicate's files hold exact
-# counts, as the restricted files do. It can also be run on any folder with those files.
+# Simulation checks, on synthetic data only, of three tests meant for exact county counts (V5, V6 and V7 below). Run by
+# 80_validate_table1.R as model "nvss" on each replicate, with T1SIM_EXACT=1 so that the replicate's files hold exact counts,
+# as the restricted-use NVSS files do. It can also be run on any folder with those files.
 #
 # What it computes, on exact counts, per replicate:
 #   V5  D, the event study's late minus early contrast for interstate density: the coefficient five or more years after
@@ -9,11 +9,12 @@
 #       deaths, among counties with at least 20,000 people; complementary log-log hazard on interstate density, mail,
 #       courier, controls D and log population, with state and year effects (58_mech_models.R's T1 plus log population).
 #       Beside it, the same without the 3-death floor and without log population, to see what each does.
-#   V7 take-off against a county's own peak: the date yearly deaths first reach Q of the county's largest yearly count,
-#       interpolated between years as 127_timing_variance.py does, for Q = 25% and 50% and for counties whose peak is at least
-#       P deaths, P = 4, 8, 12, 20, 40. Counties already past the line in 2010 are dropped. Within states, take-off on
-#       interstate density and log population, standard errors clustered by state. The restricted files are monthly and these
-#       replicates are yearly, so this check is the coarser version of the test.
+#   V7  take-off against a county's own peak: the date yearly deaths first reach Q of the county's largest yearly count,
+#       interpolated between years as 127_timing_variance.py does, for Q = 25% and 50% and for counties whose peak is at
+#       least P deaths, P = 4, 8, 12, 20, 40. Counties already past the line in 2010 are dropped. Within states, take-off on
+#       interstate density and log population, standard errors clustered by state. The test passes when
+#       b - 1.645 se lies above -0.22 years per SD.
+#       The restricted files are monthly and these replicates are yearly, so this check is the coarser version of the test.
 # Output: OUT_CSV with model-free rows (stat, variant, b, se, p, n). No counts.
 # Usage: Rscript 233_nvss_checks.R IN_DIR OUT_CSV
 suppressMessages({library(data.table); library(fixest)})

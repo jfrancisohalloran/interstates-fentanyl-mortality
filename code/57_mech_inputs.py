@@ -1,4 +1,6 @@
-"""Writes data/swan_mech/ (git-ignored: it holds copies of the restricted WONDER extracts):
+"""Inputs for the section 26 tests.
+
+Writes data/mechanism_inputs/ (git-ignored: it holds copies of the restricted WONDER extracts):
   wonder_mcd_synth_t404.tsv, wonder_sr_synth_2018_2024.tsv   synthetic-opioid deaths (copies)
   frame.csv                                                    county covariates (copy; restricted)
   arrival_dqs.csv, mail_facilities.csv, neighbours_queen.csv  section 14 dates, closeness, queen neighbours
@@ -24,7 +26,7 @@ import numpy as np
 import pandas as pd
 
 R = Path(__file__).resolve().parents[1]
-RAW, OUT, D = R / "data" / "raw", R / "out", R / "data" / "swan_mech"
+RAW, OUT, D = R / "data" / "raw", R / "out", R / "data" / "mechanism_inputs"
 D.mkdir(parents=True, exist_ok=True)
 
 for src in [R / "data" / "wonder_mcd_synth_t404.tsv", R / "data" / "wonder_sr_synth_2018_2024.tsv",
@@ -46,7 +48,7 @@ near = lambda d: np.array(list(d))[T[:, [idx[f] for f in d.values()]].argmin(axi
 c = pd.DataFrame({"fips": fips, "mail_fac": near(IMF), "hub_fac": near(HUB)})
 c = c[c.fips.isin(study)]
 
-a = pd.read_csv(RAW / "arcos_county" / "arcos_county_year.csv")
+a = pd.read_csv(RAW / "arcos_county_year.csv")
 a = a[a.year <= 2012].groupby("fips").agg(p=("pills_oxy_hydro", "sum"), n=("population_wapo", "sum"))
 pills = np.log(a.p / a.n).rename("pills_log").reset_index()
 c = c.merge(pills, on="fips", how="left")

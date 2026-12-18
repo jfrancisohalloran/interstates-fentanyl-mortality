@@ -76,7 +76,7 @@ def index(parts):
     return z(Z @ w), dict(zip(PARTS, w.round(3))), share
 
 
-def main(raw, onea, out):
+def main(raw, analysis_dir, out):
     raw = pathlib.Path(raw)
     a = acs(raw)
     c = a[a.level == "050"].copy()
@@ -92,7 +92,7 @@ def main(raw, onea, out):
     dis = c[[f"B18101_{i:03d}" for i in (10, 13, 29, 32)]].sum(axis=1)
     pop = c[[f"B18101_{i:03d}" for i in (9, 12, 28, 31)]].sum(axis=1)
     t["workdis"] = (dis / pop * 100).to_numpy()
-    b = pd.read_csv(pathlib.Path(onea) / "county_analysis.csv", dtype={"fips": str})
+    b = pd.read_csv(pathlib.Path(analysis_dir) / "county_analysis.csv", dtype={"fips": str})
     b["fips"] = b.fips.str.zfill(5)
     b = b.set_index("fips")[PARTS + ["econ_distress"]]
     m = b.join(t, rsuffix="_2010")
@@ -103,7 +103,7 @@ def main(raw, onea, out):
     x00, w00, sh00 = index(k[PARTS])
     k["index_2010"] = x10
     k["index_2000"] = (k.econ_distress - k.econ_distress.mean()) / k.econ_distress.std()
-    print("2000 weights", w00, f"first component holds {sh00:.0%}; rebuilt here, r with 1A's index {np.corrcoef(x00, k.econ_distress)[0, 1]:.4f}")
+    print("2000 weights", w00, f"first component holds {sh00:.0%}; rebuilt here, r with the paper's index {np.corrcoef(x00, k.econ_distress)[0, 1]:.4f}")
     print("2010 weights", w10, f"first component holds {sh10:.0%}")
     for p in PARTS:
         print(f"  {p:11s} r(2000, 2010) = {np.corrcoef(k[p], k[p + '_2010'])[0, 1]:.2f}")

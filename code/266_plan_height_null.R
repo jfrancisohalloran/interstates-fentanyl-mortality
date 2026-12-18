@@ -5,10 +5,10 @@
 # each world, by code/263's EM at the 1%-persist date: (a) plan x post with the main controls; (b) the same with all three
 # groups held (named market x post; year slopes on 2010-2013 overdose, heroin and prescription death rates; year slopes on log
 # 1950 population and growth since 1950). The prior rates and the 1950 counts are the real ones, as county traits; only the
-# 2010-2024 fentanyl counts are simulated. Reading rule, set before the run: an estimate survives if it lies above the 95th
-# percentile of its zero-effect estimates in every world. Real values: +0.0472 (a) and +0.0612 (b). Expectation written before
-# the run: with a spread like code/253's, (a) will probably not pass and (b) may not either.
-# With CLOCK=arr_p05 (added after code/268 read the plan's event study at the 1% date) the worlds are refitted at the 0.5% date;
+# 2010-2024 fentanyl counts are simulated. Reading rule: an estimate survives if it lies above the 95th percentile of its
+# zero-effect estimates in every world. Real values: +0.0472 (a) and +0.0612 (b). Expectation: with a spread like code/253's,
+# (a) will probably not pass and (b) may not either.
+# With CLOCK=arr_p05 the worlds are refitted at the 0.5% date;
 # the real values there are passed as REAL_MAIN and REAL_ALL. With STEP=1 each world also gives the event study's step with all
 # three groups held (mean of years 0 to 5 less mean of years -4 to -2, code/268), real value REAL_STEP.
 # Usage: [CLOCK=arr_p05 REAL_MAIN=.. REAL_ALL=..] Rscript code/266_plan_height_null.R WORLDS_DIR REAL_IN_DIR UCD_TSV PLAN_CSV LAYER_CSV CENCOUNTS_CSV OUT_CSV

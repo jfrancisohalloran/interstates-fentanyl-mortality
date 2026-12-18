@@ -10,11 +10,11 @@ Purchases kept, following the authors' mainSTRIDE.do where it applies: method P 
   heroin, $3 or more a gram nominal and $7.50 to $10,000 real; cocaine and crack, $3 or more nominal and $2 to $3,000 real;
   methamphetamine, the cocaine bounds (a choice made here, since the authors set none); real cost at most $50,000. Places:
   Nebraska's code NB becomes NE. The city is normalised with 158's norm() and matched to a county through 158's Census lookup
-  (state, name); a name it misses is tried in Freylejer and Orr's city_matching.csv, normalised the same way. Groups:
-  out/county_layer.csv, as in 158 and 188: hub (a named market), conn (another county with an interstate), near and far (the
-  nearer and farther halves of counties without one). Size and urban share: data/swan_mech/frame.csv, the county's log mean
-  white population over the panel's years and its urban share, as 159 uses them. This script prints counts only. It compares
-  no prices across groups.
+  (state, name); a name it misses is tried in Freylejer and Orr's city_matching.csv, normalised the same way. A county
+  outside the paper's frame drops out. Groups: out/county_layer.csv, as in 158: hub (a named market), conn (another county
+  with an interstate), near and far (the nearer and farther halves of counties without one). Size and urban share:
+  data/mechanism_inputs/frame.csv, the county's log mean white population over the panel's years and its urban share, as 159
+  uses them. This script prints counts only. It compares no prices across groups.
 Usage:  python -I code/245_stride_panel.py STRIDE_CSV_GZ CPI_DTA LOOKUP_CSV FO_CITY_CSV COUNTY_LAYER_CSV FRAME_CSV OUT_PANEL_CSV OUT_COUNTS_CSV
 """
 import sys

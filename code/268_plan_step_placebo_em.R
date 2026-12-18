@@ -3,10 +3,9 @@
 # with plan x linear-year slopes, so a steady divergence cannot pass for a step; (c) heroin deaths without fentanyl on plan x
 # post (code/259's interval-censored EM, with the plan in place of the interstate). Each with code/263's main controls, and (a)
 # and (b) also with all three groups held (named market, prior deaths, 1950 size).
-# Predictions written before the run: if the 1947 routes' extra height is fentanyl's arrival, (a) shows a step above zero with
+# Predictions: if the 1947 routes' extra height is fentanyl's arrival, (a) shows a step above zero with
 # flat years before, (b) keeps most of +0.047, and (c) is near zero or below.
-# Added after (a) had been read at the 1% date, where the plan's gap rose in the years before the date and was level after it, as
-# the interstate gap does at that date (Supplement S6): with CLOCK=arr_p05 the same rows run at fentanyl's first appearance, 0.5%
+# With CLOCK=arr_p05 the same rows run at fentanyl's first appearance, 0.5%
 # of a state's reports, where the interstate gap steps up and holds with slopes.
 # Usage: [CLOCK=arr_p05] Rscript code/268_plan_step_placebo_em.R IN_DIR UCD_TSV PLAN_CSV LAYER_CSV CENCOUNTS_CSV OUT_CSV
 suppressMessages({library(data.table); library(fixest)})

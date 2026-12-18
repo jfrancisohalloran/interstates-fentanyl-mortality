@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-M, SP = ROOT / "data" / "swan_mech", ROOT / "data" / "spread"
+M, SP = ROOT / "data" / "mechanism_inputs", ROOT / "data" / "spread"
 spec = importlib.util.spec_from_file_location("ss", ROOT / "code" / "103_unsup_shift_scale.py")
 ss = importlib.util.module_from_spec(spec); spec.loader.exec_module(ss)
 YEARS = np.arange(2010, 2025)

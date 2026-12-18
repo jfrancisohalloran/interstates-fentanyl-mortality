@@ -2,9 +2,8 @@
 # deaths without fentanyl, T40.1 less T40.1 AND T40.4, as in code/77. A suppressed cell lies in [1, 9]; the difference's bounds
 # are [max(0, lo - min(and_hi, hi)), max(0, hi - and_lo)], as in 77 (section 21's rules). The EM treats each count as lying in
 # its own interval [lo, hi]: the E-step replaces it by E[Y | lo <= Y <= hi; mu] under the Poisson mean, the M-step is code/77's
-# model; cells with lo = hi are known. Same model as code/252, started at the midpoint. The AND files were pulled again on
-# 2026-12-05 (the 2026-10-30 copies are on the PC); on them code/77 reproduces -0.0211 (SE 0.0315) exactly. Under the
-# 1%-persist date and the 0.5% date.
+# model; cells with lo = hi are known. Same model as code/252, started at the midpoint. The AND files were pulled on
+# 2026-12-05; on them code/77 reproduces -0.0211 (SE 0.0315) exactly. Under the 1%-persist date and the 0.5% date.
 # Usage: Rscript code/259_heroin_placebo_em.R IN_DIR OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]; OUT <- a[2]; setFixest_nthreads(4)

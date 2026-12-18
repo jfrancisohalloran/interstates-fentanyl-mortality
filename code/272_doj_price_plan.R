@@ -1,9 +1,11 @@
-# This test does not need buys off the network: it reads price on the county's planned 1947 density (plan47, per SD), a
-# continuous measure every buy carries, so all fentanyl buys enter. Unit: one buy, from the press-release panel as in 159
-# (159's own setup, with its filters, is evaluated first). Outcome: log price per gram or per pill. Model: lp ~ lq + plan47 +
-# lpop + urban | state + year, SEs clustered by county; a second spec with US Attorney's office effects in place of state (as
-# in 226); a third without size and urban, as a check of how much they take. PREDICTIONS (written 2026-12-06, before any price
-# was read against plan47):
+# Does fentanyl's own price fall with the county's planned 1947 density? Methamphetamine's prices rise with remoteness, but only
+# four or five fentanyl powder buys lie in counties with no interstate, too few for that contrast. This test does not need buys off
+# the network: it reads price on the county's planned 1947 density (plan47, per SD), a continuous measure every buy carries, so all
+# fentanyl buys enter.
+# Unit: one buy, from the press-release panel as in 159 (159's own setup, with its filters, is evaluated first). Outcome: log price per
+# gram or per pill. Model: lp ~ lq + plan47 + lpop + urban | state + year, SEs clustered by county; a second spec with US Attorney's
+# office effects in place of state (as in 226); a third without size and urban, as a check of how much they take.
+# PREDICTIONS:
 #  F1. Fentanyl powder costs less per gram where planned density is higher, at the same quantity: plan47 below zero, 95% interval below zero.
 #  F2. Fentanyl powder and pills together, with drug x unit effects, the same.
 #  Known positive, read first: methamphetamine, whose prices rise with remoteness (+57%), should cost less where planned density is higher.

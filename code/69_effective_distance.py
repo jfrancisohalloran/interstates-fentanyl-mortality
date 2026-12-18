@@ -26,7 +26,7 @@ from scipy import sparse, stats
 from scipy.sparse.csgraph import dijkstra
 
 R = Path(__file__).resolve().parents[1]
-D, MECH = Path(os.environ.get("SPREAD_DIR", R / "data" / "spread")), R / "data" / "swan_mech"
+D, MECH = Path(os.environ.get("SPREAD_DIR", R / "data" / "spread")), R / "data" / "mechanism_inputs"
 OUT = Path(os.environ.get("SPREAD_OUT", R / "out")); OUT.mkdir(parents=True, exist_ok=True)
 ROB = os.environ.get("ONSET_RULE") == "robust"   # section 32a: size-robust onsets (85_onsets.py), counties of 20,000+
 FAST = bool(os.environ.get("SPREAD_FAST"))       # simulation checks: the main variant only

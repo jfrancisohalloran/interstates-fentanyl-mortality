@@ -1,4 +1,4 @@
-"""Test 1's follow-up in Tennessee and Kentucky (SCOPING_theory_tests.md): mail access against the eastern wave, on
+"""Test 1's follow-up in Tennessee and Kentucky: mail access against the eastern wave, on
 counts with little or no suppression. In both states the nearest international mail centre is Chicago's, and nearness to
 Chicago runs against nearness to New York (Tennessee, r = -0.47) or apart from it (Kentucky, r = -0.03), so the two can
 be told apart, as in Florida (119_florida_mail_wave.py).
@@ -25,7 +25,7 @@ c = pd.read_csv(ROOT / "data" / "spread" / "counties.csv"); n = len(c); ix = pd.
 T = np.fromfile(ROOT / "data" / "spread" / "T.bin", dtype=np.float32).reshape(n, n)
 near_chi = pd.Series(-np.log1p(T[:, ix[17031]]), index=c.fips)
 near_nyc = pd.Series(-np.log1p(T[:, ix[[36005, 36047, 36061, 36081, 36085]].to_numpy()].min(1)), index=c.fips)
-urban = pd.read_csv(ROOT / "data" / "swan_mech" / "frame.csv", usecols=["fips", "urban"]).drop_duplicates("fips").set_index("fips").urban
+urban = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "frame.csv", usecols=["fips", "urban"]).drop_duplicates("fips").set_index("fips").urban
 
 sh = ss.load_real(ss.shells(2023))
 rng = np.random.default_rng(20261104)

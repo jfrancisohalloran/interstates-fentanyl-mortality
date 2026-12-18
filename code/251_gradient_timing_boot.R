@@ -1,6 +1,6 @@
-# State-cluster bootstrap for 250's estimates, since the EM model's standard errors understate uncertainty (the review's
-# bootstrap SD was 1.6 times the model SE). For one arrival definition: the main specification and the one with interstate x
-# year slopes. Resamples states with replacement, warm-started from the full-data EM fill.
+# State-cluster bootstrap for 250's estimates, since the EM model's standard errors understate uncertainty (a state-cluster
+# bootstrap's SD is about 1.6 times the model SE). For one arrival definition: the main specification and the one with
+# interstate x year slopes. Resamples states with replacement, warm-started from the full-data EM fill.
 # Usage: Rscript code/251_gradient_timing_boot.R IN_DIR ARRIVAL_COLUMN REPS OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]; AC <- a[2]; B <- as.integer(a[3]); OUT <- a[4]; setFixest_nthreads(4)

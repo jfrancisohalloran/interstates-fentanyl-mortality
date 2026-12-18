@@ -10,7 +10,7 @@
 #   half, with the edge from the coefficient covariance). The difference between with and without is from separate models, with an SE that
 #   treats them as independent, which overstates it when the two move together.
 #
-# PREDICTIONS (written 2026-11-04, before this ran):
+# PREDICTIONS:
 #  M1. Mix: the edge step and ip are larger in fentanyl deaths with psychostimulants than without them (the difference's 95% interval above
 #      zero at the midpoint); the same for cocaine, less clearly.
 #  P1. Pool: the edge step and ip are at least as large without stimulants as with them.

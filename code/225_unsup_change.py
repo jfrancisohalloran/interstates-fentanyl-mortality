@@ -33,7 +33,7 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "out" / "halfyear" / "u
 COUNTY = ["TN", "VA", "WI", "KY", "MN", "MD"]
 SOURCES = COUNTY + ["CT", "Cook", "SanDiego", "Milwaukee"]
 POOLS = {"seven states": COUNTY + ["CT"], "five states, no WI or KY": ["TN", "VA", "MN", "MD", "CT"], "ZIP areas": ["Cook", "SanDiego", "Milwaukee"]}
-FR = pd.read_csv(ROOT / "data" / "swan_mech" / "frame.csv", usecols=["fips", "econ_distress", "rx_log", "ntl", "urban", "density"])
+FR = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "frame.csv", usecols=["fips", "econ_distress", "rx_log", "ntl", "urban", "density"])
 FR = FR.drop_duplicates("fips").assign(place=lambda d: d.fips.astype(str)).set_index("place").drop(columns="fips")
 
 sh = ss.load_real(ss.shells(2023))

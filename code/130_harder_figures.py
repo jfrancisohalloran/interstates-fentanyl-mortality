@@ -1,5 +1,5 @@
-"""Figures for the "harder, not sooner" draft (paper/MANUSCRIPT.md), from committed tables only. Static PNGs at 300 dpi in
-out/figures/, in greyscale since 2026-11-12, with series told apart by line and marker as well as shade. No county counts are shown: take-off dates are
+"""Figures for the paper, from committed tables only. Static PNGs at 300 dpi in
+out/figures/, in greyscale, with series told apart by line and marker as well as shade. No county counts are shown: take-off dates are
 summarised by state, and everything else is a group rate or a model estimate.
   harder_fig1_timing_by_state.png     dated arrival and county take-off by state, and where the differences sit (127)
   harder_fig2_same_timing.png         fentanyl deaths in connected places against the rest, seven states (126's curves)
@@ -22,7 +22,7 @@ import pandas as pd
 R = Path(__file__).resolve().parents[1]
 H, FIG = R / "out" / "halfyear", R / "out" / "figures"
 INK, INK2, MUTED, GRID, SURF = "#0b0b0b", "#52514e", "#8a8984", "#e4e3de", "#ffffff"
-DARK, MID, LIGHT = "#111111", "#7d7d7d", "#d0d0d0"  # greyscale since 2026-11-12
+DARK, MID, LIGHT = "#111111", "#7d7d7d", "#d0d0d0"   # greyscale
 
 
 def series(col):
@@ -144,10 +144,10 @@ def fig3():
     mi = pd.read_csv(H / "table1_mi.csv").set_index("term").loc["ip"]
     # The imputed row's interval uses the estimate's spread across its own no-effect simulations (231's summary of 221), since the
     # combined standard error is too small: the mean SD over the four no-effect worlds, 0.047.
-    sm = pd.read_csv(R / "out" / "review2" / "sim_mi_summary.csv")
+    sm = pd.read_csv(R / "out" / "halfyear" / "sim_mi_summary.csv")
     mi_sd = sm[(sm.model == "table1_mi") & (sm.stat == "ip") & sm.scenario.str.startswith("null")]["sd"].mean()
-    # Since v64 (2026-12-05) the robustness rows are the censored-likelihood fits that Table 1 gives, at the 1%-persist date:
-    # code/252, 255, 257, 258 and 259.
+    # The robustness rows are the censored-likelihood fits that Table 1 gives,
+    # at the 1%-persist date: code/252, 255, 257, 258 and 259.
     C = "arr_p1_persist"
     em_ = pd.read_csv(H / "table1_rows_em.csv").query("clock == @C")
     E = lambda row, term="ip": em_[(em_.row == row) & (em_.term == term)].iloc[0]
@@ -202,7 +202,7 @@ def fig3():
 
 def fig4():
     c = pd.read_csv(H / "positive_control_curves.csv")
-    # the 500-draw run (2026-12-04) replaces the 60-draw file where it exists; the text's shares come from it
+    # the 500-draw run replaces the 60-draw file where it exists; the text's shares come from it
     sp = pd.read_csv(H / ("positive_control_spike_500.csv" if (H / "positive_control_spike_500.csv").exists() else "positive_control_spike.csv"))
     print("Figure 4 right panel:", int(sp.draws.iloc[0]), "draws")
     fig, ax = plt.subplots(1, 3, figsize=(7.4, 2.75), constrained_layout=True)

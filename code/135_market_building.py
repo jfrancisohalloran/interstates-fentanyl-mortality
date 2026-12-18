@@ -1,4 +1,5 @@
-"""Predictions, written before running:
+"""A test of the reading that speed matters when a drug has to build a market, and not
+when it replaces what an existing market sells. Predictions:
 
   M1  Fentanyl where there was little heroin market before arrival: within states, interstate density with size held brings take-off
       earlier (a negative slope, in years per SD). Where heroin was established, no slope. Low minus established is negative.

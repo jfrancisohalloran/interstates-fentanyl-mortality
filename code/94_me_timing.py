@@ -20,7 +20,7 @@ Modes:
                                      interstate density), deeper (deep: plateau 12% higher per SD) or bigger places earlier
                                      (size: 0.5 years per SD of log population); take-off centred LAG years after the
                                      arrival date (1, 0, -1), as in 80_validate_table1.R; one row per replicate with p.
-                                     Added 2026-10-30: later (take-off 0.5 years later per SD), and LAG 2 or 3 (real
+                                     Also: later (take-off 0.5 years later per SD), and LAG 2 or 3 (real
                                      take-offs come about two years after the dated arrival).
 Usage (repo root):  python -I code/94_me_timing.py real out/halfyear/me_timing.csv
 """

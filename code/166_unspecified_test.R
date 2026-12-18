@@ -1,10 +1,10 @@
 # Section 44, check 2: did testing relabel deaths in connected counties? If labs serving connected counties added fentanyl to
 # their screens sooner, deaths there would move out of "no drug named" and into T40.4 after arrival, so overdose deaths with no
 # named drug would fall in connected counties, mirroring fentanyl's rise. A real rise in fentanyl deaths leaves them alone.
-# Data: WONDER pulled 2026-11-04 (DATA_MANUAL), overdose deaths (underlying cause X40-X44, X60-X64, X85, Y10-Y14) by county and
-# year: T50.9 mentioned (other and unspecified drugs), and any named drug mentioned (T36.0-T50.8), 2010-2020 (1999-2020
-# database) and 2018-2024 (single race), spliced as the fentanyl files are; and all overdose deaths (the existing UCD and
-# single-race totals). Outcomes:
+# Data: WONDER pulled 2026-11-04, overdose deaths (underlying cause X40-X44, X60-X64, X85, Y10-Y14) by county and year: T50.9
+# mentioned (other and unspecified drugs), and any named drug mentioned (T36.0-T50.8), 2010-2020 (1999-2020 database) and
+# 2018-2024 (single race), spliced as the fentanyl files are; and all overdose deaths (the existing UCD and single-race
+# totals). Outcomes:
 #   unspec_only  overdose deaths with no named drug: all minus named, with section 21's interval rules for suppressed cells (midpoint, bounds);
 #   t509         deaths with T50.9 mentioned (suppressed cells at 5, 1, 9);
 #   named        deaths with a named drug (at 5);
@@ -14,7 +14,7 @@
 # Model: Table 1's (77_table1.R), all states: interstate x post (ip), and 132's steps (any interstate and the nearer half against the farther
 #   half, with the edge from the coefficient covariance).
 #
-# PREDICTIONS (written 2026-11-04, before any of this ran):
+# PREDICTIONS:
 #  U1. A testing artifact predicts that overdose deaths with no named drug fall in connected counties after arrival: ip below zero (95%
 #      interval below zero at the midpoint and at both bounds), and a negative edge step.
 #  U2. T50.9 mentions fall the same way.

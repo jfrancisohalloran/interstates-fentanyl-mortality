@@ -1,11 +1,11 @@
-"""Test 1's measures (SCOPING_theory_tests.md, two eras of supply), from the files of 113_pull_test1_data.py.
+"""Test 1's measures (two eras of supply), from the files of 113_pull_test1_data.py.
 
-County (data/swan_mech/test1_county.csv), by FIPS:
+County (data/mechanism_inputs/test1_county.csv), by FIPS:
   bb_acs    share of households with cable, fiber or DSL (ACS B28002_007 / _001, 5-year 2013-2017, every county);
   bb_any    the same with broadband of any type (_004);
   bb_cov25  share of the population with at least one wireline provider at 25 Mbps (FCC Area Table, Dec 2016);
   mail      frame-era mail access (mail_facilities.csv's mail6_near, Table 1's mail channel).
-State by year (data/swan_mech/nflis_analog_state_year.csv), 2012-2022: NFLIS Table 3 reports of fentanyl and of
+State by year (data/mechanism_inputs/nflis_analog_state_year.csv), 2012-2022: NFLIS Table 3 reports of fentanyl and of
 fentanyl-related substances (analogues; precursors such as ANPP left out), and the analogue share of the two.
 Usage (repo root):  python -I code/114_test1_measures.py
 """
@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW, MECH = ROOT / "data" / "raw", ROOT / "data" / "swan_mech"
+RAW, MECH = ROOT / "data" / "raw", ROOT / "data" / "mechanism_inputs"
 
 acs = pd.read_csv(RAW / "acs_b28002" / "b28002_acs5_2017.csv", dtype=str)
 acs = pd.DataFrame({"fips": (acs.state + acs.county).astype(int), "bb_acs": acs.B28002_007E.astype(float) / acs.B28002_001E.astype(float),

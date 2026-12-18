@@ -10,7 +10,8 @@
 # Periods 2010-13 (before arrival), 2014-17, 2018-20, 2021-25. The larceny comparison stacks resident possession and resident
 # larceny arrests in one model, so the difference in their edge steps has its own SE.
 #
-# PREDICTIONS: Availability (drugs present where the interstates run):
+# PREDICTIONS:
+#  Availability (drugs present where the interstates run):
 #   A1. Resident possession arrests step up at the edge: counties with an interstate above the nearer half, 95% interval above zero.
 #   A2. Drug equipment violations (35B) step up at the edge.
 #   A3. Possession at residences steps up at the edge.
@@ -22,7 +23,7 @@
 #   T2. The resident share of possession arrests falls at the edge and the road share rises, while A1-A3 stay flat.
 #  Availability fails if there is no edge step in resident possession, 35B or possession at residences, or if resident larceny shares the
 #   resident-possession step equally. The two readings aren't exclusive: both can hold.
-#  Caveats to report: NIBRS coverage, and its change at 2021; residence status is unknown for some agencies (a quarter of Ohio's arrestees);
+#  Caveats: NIBRS coverage, and its change at 2021; residence status is unknown for some agencies (a quarter of Ohio's arrestees);
 #   "resident" means of the reporting agency's own jurisdiction, so a neighbouring town's resident counts as a non-resident; "road" includes
 #   town streets as well as highways.
 # Usage (repo root):  Rscript code/171_availability_test.R AGENCY_YEAR_CSV FRAME_CSV OUT_CSV

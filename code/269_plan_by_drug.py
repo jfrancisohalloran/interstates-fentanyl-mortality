@@ -5,7 +5,7 @@ psychostimulants: Tennessee (psychostimulants), Kentucky (methamphetamine, resid
 cocaine: Tennessee, Maryland; heroin: Tennessee, Maryland, Wisconsin; fentanyl: the same five states as code/267, for
 reference. Counts are of deaths involving the drug, so they overlap: most methamphetamine deaths in these years also involve
 fentanyl.
-Predictions written before the run: if the routes carried the new synthetic supply of these years, the plan is above zero for
+Predictions: if the routes carried the new synthetic supply of these years, the plan is above zero for
 fentanyl and methamphetamine and near zero for heroin and cocaine, the older supplies; if the routes' counties are more
 vulnerable to any drug, all four are about equal.
 Usage (repo root):  python -I code/269_plan_by_drug.py data/pop1950/cencounts.csv
@@ -54,7 +54,7 @@ wi = pd.read_csv(RAW / "wi" / "wi_county_year.csv", dtype={"fips": str}).assign(
 wi = wi.pivot_table(index=["place", "year"], columns="measure", values="v", aggfunc="sum")
 S["WI"] = {"heroin": wi["heroin"]}
 
-FR = pd.read_csv(ROOT / "data" / "swan_mech" / "frame.csv", usecols=["fips", "econ_distress", "rx_log", "ntl", "urban", "density"])
+FR = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "frame.csv", usecols=["fips", "econ_distress", "rx_log", "ntl", "urban", "density"])
 FR = FR.drop_duplicates("fips").assign(place=lambda d: d.fips.astype(str)).set_index("place").drop(columns="fips")
 PL = pd.read_csv(ROOT / "out" / "plan1947.csv").assign(place=lambda d: d.fips.astype(str)).set_index("place").plan47
 cc = pd.read_csv(sys.argv[1], dtype={"fips": str})

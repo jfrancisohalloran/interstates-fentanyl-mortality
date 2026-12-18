@@ -1,24 +1,22 @@
-"""Section 47 in the unsuppressed state counts: H4, cartel territory (174 has the national test and the predictions). States
-with county counts and no suppression (TN, VA, WI, KY, MN, MD), with 134's setup. Moderators from the cartel coding
-(CARTEL_CSV): S, the county's DEA field division is Sinaloa-dominated on DEA's July 2015 map; P, the Sinaloa Federation is
-present on NDIC's April 2008 maps.
+"""Section 47 in the unsuppressed state counts: H4, cartel territory (174 has the national test and the predictions).
+States with county counts and no suppression (TN, VA, WI, KY, MN, MD), with 134's setup. Moderators from the cartel coding (CARTEL_CSV):
+S, the county's DEA field division is Sinaloa-dominated on DEA's July 2015 map; P, the Sinaloa Federation is present on NDIC's April 2008 maps.
   levels   fentanyl deaths in 2021-23 on interstate density (SD within the state), log population and urbanicity, then also prior drug deaths;
            HC1 SEs; pooled by inverse variance within S and within the rest, with their difference. Where a division holds a whole state, S compares
            states, so with six states the comparison is between at most six; a state split between divisions also gets density x S inside it.
            Then P, and density x P, in the same model: does the interstate gradient survive presence, and does presence moderate it?
   change   yearly fentanyl deaths with place and year effects and log exposure as offset, on density x post, then with P x post and density x P x
            post (post from the state's half-year arrival date, as in Table 1); SEs clustered by place; pooled as above.
-PREDICTIONS (written 2026-11-04, before any cartel coding was read): as 174's. H4: the gradient is positive outside Sinaloa divisions. O1, the
+PREDICTIONS: as 174's. H4: the gradient is positive outside Sinaloa divisions. O1, the
   organizational rival: it is confined to them. P1: it survives Federation presence, falling by less than a third. Report the comparison's size.
 There is no placebo outcome in these counts (134); the placebo runs on WONDER in 174.
-Added 2026-11-05 for 47c, before it ran on the office coding (177's out/county_office_moderator.csv: a county is outside
-  Sinaloa territory where its nearest DEA office's 2015 pie is led by another cartel). That coding splits five of the six
-  states (189 counties outside: TN 73, KY 51, WI 47, MD 12, VA 6), so the comparison runs inside states with no suppression.
-  Split states also get the change design with S x post and density x S x post. In both designs, dens is the gradient outside
-  Sinaloa territory and densS the Sinaloa difference. PREDICTIONS for the office coding: H4, dens > 0 with its pooled 95%
-  interval above zero, in levels and in change, and densS small (its interval includes zero, or it is under half of dens).
-  O1, the rival: dens near zero (its interval includes zero) with densS above zero. If both intervals include zero, the
-  counts can't tell them apart: report the smallest densS they could detect (2.8 SE).
+For 47c, the same on the office coding (177's out/county_office_moderator.csv: a county is outside
+  Sinaloa territory where its nearest DEA office's 2015 pie is led by another cartel). That coding splits five of the six states (189 counties
+  outside: TN 73, KY 51, WI 47, MD 12, VA 6), so the comparison runs inside states with no suppression. Split states also get the change design
+  with S x post and density x S x post. In both designs, dens is the gradient outside Sinaloa territory and densS the Sinaloa difference.
+  PREDICTIONS for the office coding: H4, dens > 0 with its pooled 95% interval above zero, in levels and in change, and densS small (its
+  interval includes zero, or it is under half of dens). O1, the rival: dens near zero (its interval includes zero) with densS above zero. If
+  both intervals include zero, the counts can't tell them apart: report the smallest densS they could detect (2.8 SE).
 Writes OUT_CSV (default out/halfyear/cartel_unsup.csv). Usage (repo root):  python code/175_cartel_unsup.py CARTEL_CSV [OUT_CSV]
 """
 import sys

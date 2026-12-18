@@ -1,5 +1,5 @@
-"""Test 2 (SCOPING_theory_tests.md): once fentanyl reached a county, did its local market persist, and does persistence depend
-on interstate access (market reach) or on social ties to counties already hit (re-seeding)?
+"""Test 2: once fentanyl reached a county, did its local market persist, and does persistence depend on interstate access
+(market reach) or on social ties to counties already hit (re-seeding)?
 
 Panel: the clean county fentanyl series in data/unsup/ (Tennessee, Virginia, Wisconsin, Kentucky, Minnesota, Maryland;
 a hidden count of 1-4 still means at least one death). A county's onset is its first year with a fentanyl death at or
@@ -31,7 +31,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-D, MECH = ROOT / "data" / "unsup", ROOT / "data" / "swan_mech"
+D, MECH = ROOT / "data" / "unsup", ROOT / "data" / "mechanism_inputs"
 SRC = ["TN", "VA", "WI", "KY", "MN", "MD"]
 COV = ["level", "lpop", "interstate", "social", "road", "urban", "popdens"]
 

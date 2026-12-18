@@ -5,12 +5,11 @@ of them Sinaloa holds under half. Each county takes the pie of its nearest offic
 representative points, from the 2023 cartographic boundary file; Connecticut's eight pre-2022 counties, which the frame uses,
 from their approximate centres), and S = 1 where Sinaloa holds the largest share of that office's pie, the division map's
 "dominant cartel" rule. Writes 174's layout (fips, division = the nearest office, sinaloa_div = S, the 2008 presence flags
-from county_cartel_h4.csv), so 174 runs unchanged, plus share_sinaloa and the distance in km. PREDICTIONS (written
-2026-11-04, before 174 ran on this file): as 174's, with S from the offices, and read with the suppression simulation as in
-47. H4: the interstate effect holds where the nearest office isn't Sinaloa-dominated (95% interval above zero at 5, the same
-sign at 1 and 9, and beyond suppression's range), and the moderator is small. O1, the rival: near zero there, with the
-moderator above zero. If both the rest's estimate and the moderator sit inside suppression's range, the test can't tell them
-apart.
+from county_cartel_h4.csv), so 174 runs unchanged, plus share_sinaloa and the distance in km.
+PREDICTIONS: as 174's, with S from the offices, and read with the suppression simulation as in
+  47. H4: the interstate effect holds where the nearest office isn't Sinaloa-dominated (95% interval above zero at 5, the same sign at 1 and 9,
+  and beyond suppression's range), and the moderator is small. O1, the rival: near zero there, with the moderator above zero. If both the rest's
+  estimate and the moderator sit inside suppression's range, the test can't tell them apart.
 Usage (repo root):  python3 code/177_office_moderator.py COUNTY_SHP_ZIP OUT_CSV
 """
 import sys

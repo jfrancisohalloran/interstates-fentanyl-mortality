@@ -1,5 +1,5 @@
 """Summarises code/266's zero-effect worlds for the 1947 plan's national height, at the 1% date and at first appearance (0.5%),
-against the reading rule set before the run: an estimate survives if it lies above its 95th percentile in every world.
+against the reading rule: an estimate survives if it lies above its 95th percentile in every world.
 Usage (repo root):  python -I code/270_plan_null_summary.py
 Writes out/halfyear/plan_height_null_summary.csv.
 """

@@ -1,7 +1,6 @@
-# The layer test. The effective-price reading: retail price is mostly markup added at each layer of dealing, and the effective
-# price includes the time spent finding a seller, so counties where the network lands, a layer closer to wholesale and with
-# more sellers, face a cheaper dose. In network terms: not latency or bandwidth, but hops. Predictions, written before this
-# runs:
+# The layer test (section 39a). The effective-price reading: retail price is mostly markup added at each layer of
+# dealing, and the effective price includes the time spent finding a seller, so counties where the network lands, a layer closer to wholesale
+# and with more sellers, face a cheaper dose. In network terms: not latency or bandwidth, but hops. Predictions:
 #   L1  Named drug-market counties (hubs) run higher than other counties with an interstate, with size held.
 #   L2  Other counties with an interstate run higher than counties with none.
 #   L3  Among counties with none, the nearer half runs no higher than the farther half: no gradient off the network.

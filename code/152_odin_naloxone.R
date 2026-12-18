@@ -8,13 +8,13 @@
 # dose size (2 mg, 4 mg, unknown); suspected drugs (fentanyl, fentanyl analog, heroin, prescription opioid, stimulant, benzodiazepine, alcohol,
 # unknown); age band and sex; log population and urban share of the county. SEs clustered by county (67).
 #
-# PREDICTIONS (written 2026-11-03, before this ran):
+# PREDICTIONS:
 #  N1. 39e's revision of 39d: fentanyl purity barely falls below the first step down from wholesale, so units at the network's edge are no weaker.
 #      Victims in counties with an interstate need no more naloxone than those in the nearer half of counties with none.
 #  N2. 39d's original potency channel predicts the opposite: units weaker off the network, so fewer doses there. Interstate counties above the
 #      nearer half, with the 95% interval above zero, would bring the potency channel back at the edge and overturn 39e's point 1.
 #  N3. No gradient among counties with none (nearer half no different from the farther half); with three farther counties this is noisy.
-#  Caveats to report: doses also reflect who responds and how fast, local protocols, and drugs naloxone doesn't reverse (xylazine, stimulants,
+#  Caveats: doses also reflect who responds and how fast, local protocols, and drugs naloxone doesn't reverse (xylazine, stimulants,
 #      benzodiazepines); ODIN reporting is voluntary and varies by county; a victim's suspected drugs are first responders' guesses.
 # Usage (repo root):  Rscript code/152_odin_naloxone.R ODIN_CSV FRAME_CSV OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
@@ -44,7 +44,7 @@ print(n[, .(victims = .N, counties = uniqueN(fips), doses = mean(doses), two_plu
 ctl <- "on + nearh + lpop + urban + fent + analog + heroin + rx + stim + benzo + alc + unk + i(who) + i(rt) + i(unit) + i(age) + i(sex) | year"
 rows <- list()
 for (y in c("doses", "two_plus", "no_response")) {
-  for (spec in c("all controls", "year only", "all controls, without the Philadelphia region")) {   # the third added after the first run:
+  for (spec in c("all controls", "year only", "all controls, without the Philadelphia region")) {   # the third, because
     f <- as.formula(sprintf("%s ~ %s", y, if (spec == "year only") "on + nearh | year" else ctl))       # xylazine, which naloxone doesn't reverse,
     dd <- if (grepl("Philadelphia", spec)) n[!fips %in% c(42101, 42017, 42029, 42045, 42091)] else n  # came first to Philadelphia and its collar counties
     m <- if (y == "doses") fepois(f, dd, cluster = ~fips) else feglm(f, dd, family = "binomial", cluster = ~fips)

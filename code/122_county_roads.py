@@ -1,9 +1,9 @@
-"""The placebo-road measure (SCOPING_theory_tests.md, after test 4): county density of limited-access highways that are
+"""The placebo-road measure (after test 4): county density of limited-access highways that are
 not interstates. TIGER 2015 primary roads (all MTFCC S1100) split by route type: interstates (RTTYP I) and everything
 else (US and state routes, named turnpikes and expressways: U, S, M, O, C). Each is cut to counties (cb_2015 500k,
 equal-area), turned into km per 100 km2, and standardised as log(1 + density) in national SD units, as in
 04_simple_measures.py and frame.csv's interstate measure.
-Writes data/swan_mech/county_roads.csv (fips, interstate_km, highway_km, area_km2, interstate_t, highway): interstate_t is
+Writes data/mechanism_inputs/county_roads.csv (fips, interstate_km, highway_km, area_km2, interstate_t, highway): interstate_t is
 the TIGER rebuild of the interstate measure (to check it against frame.csv), highway the placebo.
 Usage (repo root):  python -I code/122_county_roads.py
 """
@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW, MECH = ROOT / "data" / "raw", ROOT / "data" / "swan_mech"
+RAW, MECH = ROOT / "data" / "raw", ROOT / "data" / "mechanism_inputs"
 cty = gpd.read_file(f"zip://{RAW / 'cb_2015_us_county_500k.zip'}").to_crs("EPSG:5070")
 cty["fips"] = cty.GEOID.astype(int); cty.loc[cty.fips == 46102, "fips"] = 46113
 cty["area_km2"] = cty.area / 1e6

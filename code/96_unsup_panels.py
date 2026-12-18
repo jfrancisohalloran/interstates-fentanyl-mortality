@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW, OUT = ROOT / "data" / "raw", ROOT / "data" / "unsup"
 OUT.mkdir(parents=True, exist_ok=True)
 EA = "EPSG:5070"
-ARR = pd.read_csv(ROOT / "data" / "swan_mech" / "arrival_halfyear.csv").set_index("st_fips").arr_p1_persist
+ARR = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "arrival_halfyear.csv").set_index("st_fips").arr_p1_persist
 r = lambda f, **k: pd.read_csv(f, dtype=str, keep_default_na=False, **k)
 num = lambda s: pd.to_numeric(s, errors="coerce")
 z5 = lambda s: num(s.astype(str).str.extract(r"(\d{5})")[0]).astype("Int64").astype(str).str.zfill(5)
@@ -38,11 +38,11 @@ places, annual, monthly = [], [], []
 
 
 # counties ------------------------------------------------------------------------------------------------------------
-fr = pd.read_csv(ROOT / "data" / "swan_mech" / "frame.csv", usecols=["fips", "st", "interstate"]).drop_duplicates("fips")
+fr = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "frame.csv", usecols=["fips", "st", "interstate"]).drop_duplicates("fips")
 imin = fr.interstate.min()
 pops = []
 for f, yrs in (("wonder_mcd_synth_t404.tsv", range(2010, 2018)), ("wonder_sr_synth_2018_2024.tsv", range(2018, 2025))):
-    x = pd.read_csv(ROOT / "data" / "swan_mech" / f, sep="\t", dtype=str)
+    x = pd.read_csv(ROOT / "data" / "mechanism_inputs" / f, sep="\t", dtype=str)
     x = x[x.year.astype(int).isin(yrs)]
     pops.append(pd.DataFrame({"fips": x.fips.astype(int), "year": x.year.astype(int), "pop": num(x.population)}))
 cpop = pd.concat(pops).dropna()

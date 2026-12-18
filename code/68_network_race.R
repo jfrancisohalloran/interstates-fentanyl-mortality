@@ -9,7 +9,7 @@
 # Each exposure is standardized over the risk set.
 # N1 beta(road) > 0; N2 beta(road) - beta(soc) > 0; N3 beta(road) above the 95th percentile of 200 placebo estimates,
 # each with the road exposure rebuilt after permuting onset years within state x urban-rural class.
-# Inputs: 67_spread_inputs.py (data/spread/), 57_mech_inputs.py (data/swan_mech/), the SCI county-pairs file.
+# Inputs: 67_spread_inputs.py (data/spread/), 57_mech_inputs.py (data/mechanism_inputs/), the SCI county-pairs file.
 # Usage: Rscript 68_network_race.R SPREAD_DIR MECH_DIR SCI_CSV OUT_DIR
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); S <- a[1]; I <- a[2]; O <- a[4]
@@ -103,6 +103,7 @@ S_[[length(S_) + 1]] <- data.table(stat = "N3 road exposure against 200 within-s
                                    placebo_p95 = quantile(pb, 0.95), placebo_mean = mean(pb))
 fwrite(data.table(draw = seq_along(pb), b_road = pb), file.path(O, "spread_N_perm.csv"))
 
+# sensitivities
 for (tau in c(60, 240)) { Wt <- W; Wt$road <- road(tau); race(build(10, Wt)$h, paste0("tau", tau)) }
 race(h, "controls_C", "C")
 for (th in c(5, 20)) race(build(th, W)$h, paste0("threshold", th))

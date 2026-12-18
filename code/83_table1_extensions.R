@@ -1,11 +1,12 @@
+# Section 32: further checks on Table 1's model (77_table1.R).
 #   E2  ports-of-entry access x post (f1_border_flow) and suburbanisation (year slopes on 2000-2010 population growth)
 #   H3  interstate x post with SCI, queen-neighbour, inverse-distance (<= 300 km) and road-travel-time lags of last
 #       year's synthetic-opioid rate (log1p; road weights 2013 population x exp(-minutes / 120); all row-normalized,
 #       excluding the county itself; rates with suppressed cells = 5)
 #   H5  the planned-1947 measure: reduced form x post (H5a), a reduced-form event study with the pre-arrival bins
 #       tested jointly (H5b), and 2SLS on asinh(rate) with interstate x post instrumented by planned-1947 x post (H5c)
-# Writes OUT_DIR/onea_models.csv (every coefficient) and onea_tests.csv.
-# Usage: Rscript 83_1a_extensions.R IN_DIR SPREAD_DIR SCI_CSV CENPOP_TXT PLAN1947_CSV GROWTH_CSV OUT_DIR
+# Writes OUT_DIR/extension_models.csv (every coefficient) and extension_tests.csv (the test statistics).
+# Usage: Rscript 83_table1_extensions.R IN_DIR SPREAD_DIR SCI_CSV CENPOP_TXT PLAN1947_CSV GROWTH_CSV OUT_DIR
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]; SP <- a[2]; O <- a[7]; dir.create(O, showWarnings = FALSE, recursive = TRUE)
 base <- unique(fread(file.path(I, "frame.csv"))[, .(fips, st, urbrur, econ_distress, rx_log, interstate, courier, ntl, urban, density, f1_border_flow)])
@@ -95,6 +96,6 @@ tst("H5c 2SLS interstate x post (asinh rate)", "main", e[1], e[2], pnorm(-e[1] /
 e <- one(ols, "ip"); tst("H5c OLS interstate x post (asinh rate)", "main", e[1], e[2], pnorm(-e[1] / e[2]))
 
 M_ <- rbindlist(M_); T_ <- rbindlist(T_)
-fwrite(M_, file.path(O, "onea_models.csv")); fwrite(T_, file.path(O, "onea_tests.csv"))
+fwrite(M_, file.path(O, "extension_models.csv")); fwrite(T_, file.path(O, "extension_tests.csv"))
 cat("\n== Statistics (p one-sided unless a Wald test; extra = first-stage F, Wald stat, or the no-lag estimate) ==\n")
 print(T_, digits = 3, nrows = 200)

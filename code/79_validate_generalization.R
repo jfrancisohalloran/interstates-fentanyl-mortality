@@ -1,11 +1,15 @@
-# Each replicate writes the ten files in WONDER's format and runs 78 on them. Outcomes are synthetic, on real county
-# populations (the population column of the fentanyl extracts) and covariates. National rates are the approximate published
-# NCHS figures in NAT (78 takes its weights from the same table), never the stimulant or cocaine extracts. Counts of 1-9 are
-# written as "Suppressed". A county's curve is the national curve shifted in time (years ahead), times state, county, trend and
-# noise terms: stimulant deaths: region (West 2 ahead ... Northeast 2 behind) plus the scenario's shift; cocaine: none;
-# fentanyl (T40.4) and fentanyl co-involvement: region (Northeast 1 ahead ... West 3 behind) + 0.4 x interstate. Co-involvement
-# adds deaths, or under displacement (_disp) takes a share of the deaths the drug would have caused anyway (cocaine's share
-# rises earlier and higher, as in NAT). Scenarios:
+# Section 31's design check: size and power of G1, G2 and the checks
+# (78_generalization.R) on simulated WONDER extracts with a known truth. Each replicate writes the ten files in WONDER's
+# format and runs 78 on them (GEN_FAST=1: the primary variants only). Outcomes are synthetic, on real county
+# populations (the population column of the fentanyl extracts) and covariates. National rates are the approximate
+# published NCHS figures in NAT (78 takes its weights from the same table), never the stimulant or cocaine extracts.
+# Counts of 1-9 are written as "Suppressed".
+# A county's curve is the national curve shifted in time (years ahead), times state, county, trend and noise terms:
+#   stimulant deaths: region (West 2 ahead ... Northeast 2 behind) plus the scenario's shift; cocaine: none;
+#   fentanyl (T40.4) and fentanyl co-involvement: region (Northeast 1 ahead ... West 3 behind) + 0.4 x interstate.
+# Co-involvement adds deaths, or under displacement (_disp) takes a share of the deaths the drug would have caused
+# anyway (cocaine's share rises earlier and higher, as in NAT).
+# Scenarios:
 #   null_flat       no interstate pattern in anything, fentanyl included
 #   null            stimulants: none; fentanyl and co-involvement arrive first in connected counties
 #   null_disp       as null, with displacement
@@ -117,6 +121,7 @@ if ("error" %in% names(res)) { cat("failed replicates:", res[!is.na(error), .N],
 ok <- if ("error" %in% names(res)) res[is.na(error)] else res
 sm <- ok[, .(reps = .N, mean_b = mean(b), sd_b = sd(b), mean_se = mean(se), reject_5pct = mean(p_one_sided < .05),
              reject_two_sided = mean(p_two_sided < .05), mean_events = mean(events)), by = .(stat, variant, scenario)]
+# the decision rules, per replicate: G2 counts only with G1 and a non-significant cocaine slope
 pv <- function(r, st, v, col = "p_one_sided") r[stat == st & variant == v][[col]]
 dec <- ok[, { g1 <- pv(.SD, "G1 lead slope, stimulants without fentanyl", "mid") < .05
   g2 <- g1 & pv(.SD, "G2 lead slope, stimulants minus cocaine (both without fentanyl)", "mid") < .05 &

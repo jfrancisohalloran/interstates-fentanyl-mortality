@@ -1,7 +1,9 @@
 """Buys whose price covers several deals, flagged for a check of the price models.
 
 Raised in a check of sampled sales (sale 8 of the 27-sale check is one price for seven or more buys).
-Rule, set before the rerun: the reading's quoted sentence for the sale gives one price for several deals ("in total", "a total
+These buys stay in the main price models; this script
+flags them so that code/159 can be rerun without them, and the Supplement reports that rerun.
+Rule: the reading's quoted sentence for the sale gives one price for several deals ("in total", "a total
 of", "totaling ... $", "over the course of", "altogether", "in all", "combined", "series of", "on N occasions",
 "N controlled buys" and the like).
 Writes 247's flags plus these, in the same DOJ_EXCLUDE form. The flag file holds release keys only.

@@ -1,5 +1,6 @@
-# Checks 3 and 4 in Table 1's model. Check 3: with interstate density held, do counties with more truck traffic run taller?
-# Check 4: among counties with no interstate, do those closer to one run taller?
+# Checks 3 and 4 in Table 1's model. The idea: infrastructure offers speed and capacity, like latency and
+# bandwidth, and capacity could change how much arrives even if speed never limited when. Check 3: with interstate density held, do counties
+# with more truck traffic run taller? Check 4: among counties with no interstate, do those closer to one run taller?
 # Model as in 123_placebo_table1.R: half-year clock, WONDER 2010-2024, county + state x year + urban-rural x year effects, year slopes on
 # controls D, mail and courier x post, SEs clustered by state. Exposures from county_volume.csv (131_county_volume.py):
 #   tv, ta, f3 (with interstate x post, and alone); fl among counties with an interstate; near among counties with none; steps: any interstate and

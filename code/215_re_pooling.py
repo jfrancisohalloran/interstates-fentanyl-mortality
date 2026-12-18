@@ -2,12 +2,15 @@
 
 Reads committed outputs only: out/halfyear/unsup_late_levels.csv (107's per-source estimates, 2021-23),
 out/halfyear/unsup_late_levels_index2010.csv (the same with the 2008-12 distress index) and
-out/review/unsup_late_levels_2021_2022.csv (2021-22). For each set of sources (the seven states' counties and towns; ZIP areas
-within Cook, San Diego and Milwaukee) and each control set it writes the fixed-effect estimate, Cochran's Q, I², the
-DerSimonian-Laird tau² and the random-effects estimate with its SE and z.
+out/halfyear/unsup_late_levels_2021_2022.csv (2021-22, which 107 writes when LATE_YEARS=2021,2022). For each set of sources
+(the seven states' counties and towns; ZIP areas within Cook, San Diego and Milwaukee) and each control set it writes the
+fixed-effect estimate, Cochran's Q, I², the DerSimonian-Laird tau² and the random-effects estimate with its SE and z.
 
 The fixed-effect rows must reproduce the paper's Table 1 (seven states, all controls: +0.053, SE 0.022; prior deaths +0.089; no
 controls +0.229; ZIP areas +0.089 and +0.073); the script stops if they do not.
+
+Also pooled: the five states without Wisconsin and Kentucky, which hide counts of 1-4 (at 2.5), so
+the seven-state pools can be read without the two sources whose counts are not fully unsuppressed.
 
 Writes out/halfyear/re_pooling.csv. Usage (paper folder):  python3 -I code/215_re_pooling.py
 """
@@ -18,10 +21,10 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 SETS = {"seven states": ["TN", "VA", "WI", "KY", "MN", "MD", "CT"], "ZIP areas": ["Cook", "SanDiego", "Milwaukee"],
-        "five states, no WI or KY": ["TN", "VA", "MN", "MD", "CT"]}   # Q8: the two states that hide counts of 1-4 left out
+        "five states, no WI or KY": ["TN", "VA", "MN", "MD", "CT"]}   # the two states that hide counts of 1-4 left out
 FILES = {"2021-23": ROOT / "out/halfyear/unsup_late_levels.csv",
          "2021-23, distress 2008-12": ROOT / "out/halfyear/unsup_late_levels_index2010.csv",
-         "2021-22": ROOT / "out/review/unsup_late_levels_2021_2022.csv"}
+         "2021-22": ROOT / "out/halfyear/unsup_late_levels_2021_2022.csv"}
 
 
 def pool(b, se):

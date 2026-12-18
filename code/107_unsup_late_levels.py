@@ -10,14 +10,15 @@ big town); and, for counties, the same plus the placebo road (other limited-acce
 inverse variance: counties and towns across a state (TN, VA, CT), and ZIP areas within a county (Cook, San Diego, Milwaukee).
 Writes out/halfyear/unsup_late_levels.csv.
 Usage (repo root):  python -I code/107_unsup_late_levels.py
-With LEVELS_ORDERS=1 set, a fifth control set, "more", enters the remaining controls without prior deaths, so the reduction
-from no controls can be read with prior deaths entered first or last; the output is
-out/halfyear/unsup_late_levels_orders.csv.
-With INDEX_2010=<index_2010.csv> set, economic distress comes from the 2008-2012 index instead of 2000's (code/201's check,
-2026-11-10), and the output is out/halfyear/unsup_late_levels_index2010.csv.
-With PLAN_1947=<cencounts.csv> set, the exposure is the 1947 interstate plan (out/plan1947.csv's plan47, standardised within
-the source) in place of today's density, for the county sources only, and a further control set adds log 1950 population and
-growth since 1950 to "prior+more"; the output is out/halfyear/unsup_late_levels_plan1947.csv.
+With LEVELS_ORDERS=1 set, a fifth control set, "more", enters the
+remaining controls without prior deaths, so the reduction from no controls can be read with prior deaths entered first or last;
+the output is out/halfyear/unsup_late_levels_orders.csv.
+With INDEX_2010=<index_2010.csv> set, economic distress comes from the 2008-2012 index instead of 2000's (code/201's check),
+and the output is out/halfyear/unsup_late_levels_index2010.csv.
+With PLAN_1947=<cencounts.csv> set (code/263's national test repeated without suppression), the
+exposure is the 1947 interstate plan (out/plan1947.csv's plan47, standardised within the source) in place of today's density,
+for the county sources only, and a further control set adds log 1950 population and growth since 1950 to "prior+more"; the
+output is out/halfyear/unsup_late_levels_plan1947.csv.
 """
 import importlib.util
 import os
@@ -43,16 +44,16 @@ wo = wo[wo.fips.str.startswith("51") & wo.year.astype(int).between(2010, 2013)]
 wo = wo.assign(place=wo.fips.astype(int).replace({51515: 51019}).astype(str),
                d=pd.to_numeric(wo.deaths, errors="coerce").fillna(5), y=wo.year.astype(int))
 bl.before["VA"] = wo.groupby(["place", "y"]).d.sum().rename_axis(["place", "year"])
-FR = pd.read_csv(ROOT / "data" / "swan_mech" / "frame.csv", usecols=["fips", "econ_distress", "rx_log", "ntl", "urban", "density"])
+FR = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "frame.csv", usecols=["fips", "econ_distress", "rx_log", "ntl", "urban", "density"])
 FR = FR.drop_duplicates("fips").assign(place=lambda d: d.fips.astype(str)).set_index("place").drop(columns="fips")
 IDX = os.environ.get("INDEX_2010")
 ORDERS = os.environ.get("LEVELS_ORDERS") == "1"
-LATE = [int(y) for y in os.environ.get("LATE_YEARS", "2021,2022,2023").split(",")]   # LATE_YEARS=2021,2022: a check, 2026-11-13 (210)
+LATE = [int(y) for y in os.environ.get("LATE_YEARS", "2021,2022,2023").split(",")]   # LATE_YEARS=2021,2022: a check without 2023
 if IDX:   # distress measured in 2008-2012 (code/201)
     ix = pd.read_csv(IDX, dtype={"fips": str}).assign(place=lambda d: d.fips.astype(int).astype(str)).set_index("place").index_2010
     FR["econ_distress"] = ix.reindex(FR.index)
     print(f"distress from {IDX}: {FR.econ_distress.notna().sum()} of {len(FR)} counties")
-HW = pd.read_csv(ROOT / "data" / "swan_mech" / "county_roads.csv").assign(place=lambda d: d.fips.astype(str)).set_index("place").highway
+HW = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "county_roads.csv").assign(place=lambda d: d.fips.astype(str)).set_index("place").highway
 SETS = {"counties and towns across a state": ["TN", "VA", "CT", "WI", "KY", "MN", "MD"], "ZIP areas within a county": ["Cook", "SanDiego", "Milwaukee"]}
 
 PLAN = os.environ.get("PLAN_1947")

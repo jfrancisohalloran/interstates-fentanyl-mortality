@@ -16,14 +16,14 @@
 #   (ip + ep + iep); prior deaths (ip + ep with year slopes on 2010-13 overdose deaths, as 106); coverage of three quarters (ip + ep).
 # Outcomes: fentanyl (suppressed cells at 5, 1 and 9) and the placebo, prescription-opioid deaths without fentanyl (midpoint and bounds), as 132.
 #
-# PREDICTIONS (written 2026-11-04, before any of this ran):
+# PREDICTIONS:
 #  E1. ep > 0: deaths after arrival rise with road drug enforcement before it (95% interval above zero at 5; the same sign at 1 and 9).
 #  E2. With ep in, ip falls by at least a third: enforcement carries part of the interstate step.
 #  E3. ep holds net of general policing (gp) and of local use (hp), and gp alone carries less than ep alone.
 #  E4. The placebo, prescription-opioid deaths without fentanyl, shows no ep.
 #  The reading fails if ep's 95% interval reaches zero at 5 with ip unchanged, if gp carries as much as ep (then it's policing in general, or
 #   the places that have more of it), or if the placebo shows an ep as large.
-#  Caveats to report: E is observed only where NIBRS reported in 2010-13 (about 35 states); enforcement follows drug problems, which the
+#  Caveats: E is observed only where NIBRS reported in 2010-13 (about 35 states); enforcement follows drug problems, which the
 #   prior-deaths variant holds only in part; "road" includes town streets; suppression's artifact isn't simulated here.
 # Usage: ARRIVAL_CLOCK=halfyear RX_DIR=... OD_FILE=.../wonder_ucd_od_county_year.tsv \
 #   Rscript code/163_enforcement_test.R IN_DIR AGENCY_YEAR_CSV OUT_CSV

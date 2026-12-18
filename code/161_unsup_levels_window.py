@@ -1,5 +1,5 @@
-"""107_unsup_late_levels.py's plateau regressions in another window, for the 2010-2020 decision: the same models on fentanyl
-deaths in 2018-2020 (Indiana's labs unchanged at 2018-2020). Writes out/halfyear/unsup_levels_2018_20.csv.
+"""107_unsup_late_levels.py's plateau regressions in another window: the same models on
+fentanyl deaths in 2018-2020 (Indiana's labs unchanged at 2018-2020). Writes out/halfyear/unsup_levels_2018_20.csv.
 Usage (repo root):  python code/161_unsup_levels_window.py
 """
 from pathlib import Path

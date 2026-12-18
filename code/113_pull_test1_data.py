@@ -1,4 +1,6 @@
-"""- NFLIS public data (DEA Diversion Control, National Forensic Laboratory Information System): the yearly "<year> Public
+"""Public data for test 1 (two eras of supply).
+
+- NFLIS public data (DEA Diversion Control, National Forensic Laboratory Information System): the yearly "<year> Public
   Data.zip", 2012-2022, whose Table 3 counts drug reports by state, year and substance (fentanyl analogues named).
 - FCC Form 477 Area Tables (opendata.fcc.gov, Dec 2016-Jun 2021): the population of each county with 0, 1, 2 or 3+
   fixed providers, by technology and speed. Kept: wireline technologies (ADSL, cable, fiber, other copper: tech

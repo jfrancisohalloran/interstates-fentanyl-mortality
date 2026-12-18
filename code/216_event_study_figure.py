@@ -7,8 +7,9 @@ Reads committed outputs only:
   out/halfyear/section32_sim_summary.csv  80_validate_table1.R's no-effect worlds for the same bins (part E1, event_bins; 500
                                           replicates), with each bin's 5th and 95th percentiles and p_sim, the share of no-effect
                                           estimates at or above the real one
-Writes out/halfyear/event_study_bands.csv and out/figures/harder_fig5_event_study.png (greyscale, as 130's figures). No
-county counts are shown.
+Writes out/halfyear/event_study_bands.csv (one row per fill and bin: estimate, SE, null mean, 5th and 95th percentiles, the real
+estimate's percentile in the null, and whether it lies outside the 5-95% band: "beyond the fill") and
+out/figures/harder_fig5_event_study.png (greyscale, as 130's figures). No county counts are shown.
 Usage (paper folder):  python3 -I code/216_event_study_figure.py
 """
 import re

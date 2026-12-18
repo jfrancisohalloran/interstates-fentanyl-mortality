@@ -1,14 +1,14 @@
-# Do the first-appearance estimates of code/250 survive worlds with no interstate effect? A caution passed on by the hub: an
-# event study with county effects on WONDER counts can drift from the handling of hidden cells alone, so any event-time step or
-# gradient must be compared with the same estimate in simulated zero-effect worlds. Worlds: code/80_validate_table1.R's
-# zero-effect scenarios, generated with T1SIM_MODELS=none and T1SIM_KEEP=1: null (take-off a year after the dated arrival),
-# null0 (at it), nullm1 (a year before it) and null2 (two years after). Connectivity has no effect in any of them; the dated
-# arrival there is the 1%-persist date, so the 0.5% date falls well before take-off, as it may in the data. On each world, by
-# the same censored-likelihood EM as code/250: the estimate at the 0.5% date, the same with interstate x year slopes, the
-# estimate at the 1% date, and the event study at the 0.5% date (the step: mean of years 0 to 5 less mean of years -4 to -2).
-# Reading rule, set before the run: a real estimate survives if it lies above the 95th percentile of its zero-effect estimates
-# in every world. Real values: +0.096 (0.5% date), +0.089 (with slopes), step +0.096 (mean after +0.080 less mean before
-# -0.015).
+# Do the first-appearance estimates of code/250 survive worlds with no interstate effect?
+# An event study with county effects on WONDER counts can drift from the handling of hidden cells
+# alone, so any event-time step or gradient must be compared with the same estimate in simulated zero-effect worlds.
+# Worlds: code/80_validate_table1.R's zero-effect scenarios, generated with T1SIM_MODELS=none and T1SIM_KEEP=1: null (take-off a
+#   year after the dated arrival), null0 (at it), nullm1 (a year before it) and null2 (two years after). Connectivity has no effect
+#   in any of them; the dated arrival there is the 1%-persist date, so the 0.5% date falls well before take-off, as it may in the data.
+# On each world, by the same censored-likelihood EM as code/250: the estimate at the 0.5% date, the same with interstate x year
+#   slopes, the estimate at the 1% date, and the event study at the 0.5% date (the step: mean of years 0 to 5 less mean of years
+#   -4 to -2).
+# Reading rule: a real estimate survives if it lies above the 95th percentile of its zero-effect estimates in
+#   every world. Real values: +0.096 (0.5% date), +0.089 (with slopes), step +0.096 (mean after +0.080 less mean before -0.015).
 # Usage: Rscript code/253_gradient_timing_null.R WORLDS_DIR OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); W <- a[1]; OUT <- a[2]; setFixest_nthreads(4)

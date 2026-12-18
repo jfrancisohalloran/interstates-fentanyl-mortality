@@ -8,27 +8,29 @@
 # far (the halves of counties with none). SEs clustered by county. Drugs separately: fentanyl powder, fentanyl pills, heroin,
 # methamphetamine, cocaine (with crack), and diverted oxycodone pills.
 #
-# PREDICTIONS (written 2026-11-03, before any price was extracted):
+# PREDICTIONS:
 #  D1. The decisive one: for fentanyl and heroin, buys in counties with no interstate (near and far together) pay more per unit than buys in
 #      other interstate counties, at the same quantity: the edge contrast is above zero with its 95% interval above zero.
 #  D2. No gradient off the network: near and far pay the same (95% interval includes zero). A gradient (far above near) would point to distance,
 #      not hops.
 #  D3. Hubs pay less per unit than other interstate counties.
 #  D4. The edge step survives size and urban controls; otherwise it's a rural markup, not layers.
-#  D5. Placebo: diverted oxycodone pills don't come down the trafficking chain, so they show no edge step. A step as large for
-#      them as for fentanyl and heroin means a general rural markup. Methamphetamine and cocaine are trafficked too, so the
-#      reading expects a step for them as well; they're reported, not scored. Fails if the edge contrast is at or below zero,
-#      or its interval includes zero, for both fentanyl and heroin; or if far sits above near with an interval excluding zero;
-#      or if oxycodone pills show the same step (D5). Caveats to report: the buyers are law enforcement, who choose deal sizes
-#      and may pay what it takes to build a case; press releases select cases; purity is unknown, so this is price per street
-#      gram, not per pure gram; places are where buys happened; counts off the network may be small; extraction errors.
-# Added 2026-11-03 after the development set (60 sentences, no group comparison seen), before the full extraction: sentences that mention a
-#   gun are left out (earlier readings counted prices that also paid for one); two more specs: retail-sized buys only (an ounce or less, or
-#   100 pills or fewer), and fentanyl, heroin, methamphetamine and cocaine pooled with drug x unit effects, since buys off the network will
+#  D5. Placebo: diverted oxycodone pills don't come down the trafficking chain, so they show no edge step. A step as large for them as for
+#      fentanyl and heroin means a general rural markup.
+#  Methamphetamine and cocaine are trafficked too, so the reading expects a step for them as well; they're reported, not scored.
+#  Fails if the edge contrast is at or below zero, or its interval includes zero, for both fentanyl and heroin; or if far sits above near with an
+#      interval excluding zero; or if oxycodone pills show the same step (D5).
+#  Caveats: the buyers are law enforcement, who choose deal sizes and may pay what it takes to build a case; press releases select
+#      cases; purity is unknown, so this is price per street gram, not per pure gram; places are where buys happened; counts off the network may
+#      be small; extraction errors.
+# Sentences that mention a gun are left out (earlier readings counted prices that also paid for one). Two more specs:
+#   retail-sized buys only (an ounce or less, or 100 pills or fewer), and fentanyl, heroin, methamphetamine and cocaine pooled with drug x unit effects, since buys off the network will
 #   be few. A sale is any transaction the model lists, completed or agreed; completed-only is a further spec.
-# Added 2026-11-04 after the panel's match counts and before any price was compared by group: where a sale's own town isn't stated, the buy
+# Where a sale's own town isn't stated, the buy
 #   is placed by the first defendant's home town from the release's opening (158 residence; 384 of 965 placed buys). The main specs use
 #   both; "sale town only" keeps buys placed by the sale's own town.
+# DOJ_EXCLUDE names a flag file (key, tx, bundle, duplicate; code/247 and code/249 write it), and buys
+#   flagged bundle (a price likely covering several drugs) or duplicate (a sale told twice in one release) are left out.
 # Usage:  [DOJ_EXCLUDE=FLAGS_CSV] Rscript code/159_doj_price_test.R PANEL_CSV FRAME_CSV OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
 setFixest_notes(FALSE)

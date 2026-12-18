@@ -2,7 +2,7 @@
 # Each source runs the Indiana test: a binomial regression of a place's fentanyl share of drug cases in a late window on its
 # interstate density (SD units within the source), log population and the logit of its earlier heroin share, by HC1. Then with
 # the same extra controls as 107 (distress, log prescribing, night lights, urbanicity, population density), and the placebo
-# road. Sources (DATA_MANUAL.md; out/supply/source_ledger.csv):
+# road. Sources, read from data/raw/ under the names README.txt lists:
 #   INlab  Indiana State Police labs, by offense county; rerun first to check this port against 107's saved estimates.
 #   WI     Wisconsin State Crime Laboratories' Drug Case Dashboard, county by year from its query: drug types identified
 #          per case, by the year the case closed; no years before 2016, so "earlier" is 2016, just after the 2015.75 arrival.
@@ -13,16 +13,16 @@
 #   PA overdose network: first responders' suspected drug for overdose victims, 2018-2024.
 #   PA NFLIS: DEA's county maps of fentanyl and heroin exhibits, 2017.
 #   NIBRS: police incident reports' suspected drug type in every state that reports them (141), "other narcotics" for fentanyl.
-# Also, for PA, Indiana's before-and-after form (99's I2) and fentanyl per capita, in incidents and in kilograms. Then the
-# three replications pooled by inverse variance, without Indiana.
+# Also, for PA, Indiana's before-and-after form (99's I2) and fentanyl per capita, in incidents and in kilograms.
+# Then the three replications pooled by inverse variance, without Indiana. Inputs are listed in README.txt.
 # Usage:  Rscript code/140_supply_replication.R OUT_CSV [PERMUTATIONS]
 suppressMessages({library(data.table); library(fixest)}); setFixest_nthreads(1); setDTthreads(1)
 a <- commandArgs(TRUE); OUT <- a[1]; NP <- as.integer(if (length(a) > 1) a[2] else 1999)
 ROOT <- Sys.getenv("DATA_ROOT", "data")
-RAW <- Sys.getenv("SUPPLY_RAW", file.path(NRD, "ds_data_20261101/raw"))
+RAW <- Sys.getenv("SUPPLY_RAW", file.path(ROOT, "raw"))
 PL <- fread(file.path(ROOT, "unsup/places.csv"), colClasses = c(place = "character"))
-FR <- unique(fread(file.path(ROOT, "swan_mech/frame.csv"), select = c("fips", "econ_distress", "rx_log", "ntl", "urban", "density")), by = "fips")
-HW <- fread(Sys.getenv("ROADS", "data/swan_mech/county_roads.csv"), select = c("fips", "highway"))
+FR <- unique(fread(file.path(ROOT, "mechanism_inputs/frame.csv"), select = c("fips", "econ_distress", "rx_log", "ntl", "urban", "density")), by = "fips")
+HW <- fread(Sys.getenv("ROADS", "data/mechanism_inputs/county_roads.csv"), select = c("fips", "highway"))
 MORE <- c("econ_distress", "rx_log", "ntl", "urban", "pop_density")
 
 robust <- function(X, y, n = NULL, off = NULL) {   # logit if n is given, otherwise Poisson; robust SEs as 107's statsmodels GLM gives (no n/(n-k) factor)
@@ -87,7 +87,7 @@ d2 <- merge(d, op, by = "place", all.x = TRUE); d2[, `:=`(y = fifelse(is.na(y2),
 res$INop <- run("INlab", "2018-2020", "fentanyl share of fentanyl plus heroin", d2)
 
 # Wisconsin -----------------------------------------------------------------------------------------------------------------
-w <- fread(file.path(RAW, "wi_wscl_drug_cases/20261102/county_year_drug.csv"), col.names = c("county", "year", "drug", "k"))
+w <- fread(file.path(RAW, "wisconsin_drug_cases.csv"), col.names = c("county", "year", "drug", "k"))
 w <- w[!county %in% c("Generic", "OUT OF STATE") & !is.na(year)]
 cp <- fread(file.path(ROOT, "spread/cenpop2010.txt"), colClasses = c(STATEFP = "character", COUNTYFP = "character"), encoding = "Latin-1")[STATEFP == "55"]
 key <- function(x) gsub("[^A-Z]", "", toupper(x)); cp[, county_key := key(COUNAME)]; w[, county_key := key(county)]
@@ -107,7 +107,7 @@ for (yrs in list(2018:2020, 2021:2023)) {
 }
 
 # Pennsylvania ---------------------------------------------------------------------------------------------------------------
-pa <- fread(file.path(RAW, "pa_psp_opioid_seizures/20261102/opioid_seizures_arrests_wmgc-6qvd.csv"), colClasses = c(`FIPS County Code` = "character"))
+pa <- fread(file.path(RAW, "pennsylvania_opioid_seizures.csv"), colClasses = c(`FIPS County Code` = "character"))
 pa <- pa[!is.na(`County Code`) & `County Name` != "Out of State" & nzchar(`FIPS County Code`)]
 pa[, `:=`(fips = 42000L + as.integer(`FIPS County Code`), year = Year, qn = as.integer(sub("Q", "", Qtr)))]
 cast <- function(dd) dcast(dd, fips ~ Drug, value.var = "k", fun.aggregate = sum, fill = 0)
@@ -131,9 +131,9 @@ for (yrs in list(2018:2020, 2021:2023)) {
 # DFS's dashboard: submissions by the 32 court districts, year and substance, 2012-2026, from its own query. "Illicit synthetic
 # opioids" is mostly fentanyl (patches count as prescription); all is the dashboard's eleven categories together (no marijuana).
 # 2012-2014 is before the 2015.25 arrival, so this "earlier" is truly earlier, and the windows are Indiana's.
-vt <- fread(file.path(RAW, "va_dfs_seized_drug/20261102/district_year_substance.csv"), col.names = c("district", "year", "substance", "k", "dpop", "rate"))[district != "Virginia"]
-vm <- unique(fread(file.path(RAW, "va_dfs_seized_drug/20261102/court_district_localities.csv")), by = c("district", "fips"))
-vl <- merge(merge(vm, fread(Sys.getenv("ROADS", "data/swan_mech/county_roads.csv"), select = c("fips", "interstate_km", "highway_km", "area_km2")), by = "fips", all.x = TRUE),
+vt <- fread(file.path(RAW, "virginia_seized_drugs.csv"), col.names = c("district", "year", "substance", "k", "dpop", "rate"))[district != "Virginia"]
+vm <- unique(fread(file.path(RAW, "virginia_court_districts.csv")), by = c("district", "fips"))
+vl <- merge(merge(vm, fread(Sys.getenv("ROADS", "data/mechanism_inputs/county_roads.csv"), select = c("fips", "interstate_km", "highway_km", "area_km2")), by = "fips", all.x = TRUE),
             place("VA")[, .(fips, pop)], by = "fips", all.x = TRUE)
 vl <- merge(vl, FR[, .(fips, econ_distress, rx_log, ntl, urban, pop_density = density)], by = "fips", all.x = TRUE)
 stopifnot(!anyNA(vl$interstate_km), !anyNA(vl$pop))
@@ -157,7 +157,7 @@ for (yrs in list(2018:2020, 2021:2023)) {
 # Seized and analyzed fentanyl (with related compounds) and heroin exhibits by county, read off the maps in DEA Philadelphia's
 # 2018 Opioid Threat in Pennsylvania (Internet Archive). Lab-confirmed, from all of the state's NFLIS labs, but one year, 1.75 years
 # after arrival. Montgomery and Bucks send their drugs to a private lab outside NFLIS, so they are left out. "Earlier" as for PA.
-dp <- fread(file.path(RAW, "dea_pa_opioid_reports/20261102/pa_nflis_county_2017.csv"))[!fips %in% c(42091, 42017)]
+dp <- fread(file.path(RAW, "pennsylvania_nflis_exhibits_2017.csv"))[!fips %in% c(42091, 42017)]
 d <- merge(pap, dp[, .(fips, y = fentanyl_frs_exhibits_2017, n = fentanyl_frs_exhibits_2017 + heroin_exhibits_2017)], by = "fips")
 res$DEAPA <- run("PA NFLIS exhibits (DEA maps)", "2017", "fentanyl share of fentanyl plus heroin exhibits", d)
 
@@ -179,7 +179,7 @@ for (e in c("dens_z", "any_interstate")) {
 # Police and other first responders' suspected drug for each overdose victim, by county of the incident, 2018 to November 2024
 # (Open Data PA hbkk-dwy3 as the Internet Archive kept it on 2024-11-02; the portal now shows a dashboard instead). Voluntary
 # reporting. "Earlier" is the state police's heroin incidents per capita in 2013-2014, as for PA above.
-od <- fread(file.path(RAW, "pa_odin_overdose/20261102/odin_hbkk-dwy3_rows_20241102.csv"), select = c("Incident ID", "Incident Date", "Victim ID", "Susp OD Drug Desc", "Incident County FIPS Code", "Incident State"),
+od <- fread(file.path(RAW, "pennsylvania_odin_overdoses.csv"), select = c("Incident ID", "Incident Date", "Victim ID", "Susp OD Drug Desc", "Incident County FIPS Code", "Incident State"),
             col.names = c("inc", "date", "vic", "drug", "cf", "state"))
 od <- od[state == "Pennsylvania" & !is.na(cf)][, `:=`(year = as.integer(sub(".*/", "", date)), fips = 42000L + as.integer(cf))]
 ov <- od[, .(fent = any(grepl("FENTANYL", drug)), her = any(drug == "HEROIN"), known = any(!drug %in% c("UNKNOWN", ""))), by = .(inc, vic, year, fips)]
@@ -196,13 +196,13 @@ for (yrs in list(2018:2020, 2021:2023)) {
 # Each state runs alone, with interstate density in its own SD units, in Indiana's windows counted from its own arrival date
 # (floor of the date + 3 to + 5, and + 6 to + 8, ending by 2025), against its years wholly before arrival from 2010. Counties need
 # 10 incidents in the window and before. The states are then pooled by inverse variance.
-NIB <- file.path(NRD, "nibrs_data_20261102/derived/nibrs_county_year_drug.csv")
+NIB <- file.path(RAW, "nibrs_county_year_drug.csv")
 if (file.exists(NIB)) {
   nb <- fread(NIB)
-  AR <- fread(file.path(ROOT, "swan_mech/arrival_halfyear.csv"), select = c("st_fips", "arr_p1_persist"))
-  FI <- unique(fread(file.path(ROOT, "swan_mech/frame.csv"), select = c("fips", "st", "interstate")), by = "fips")
-  pops <- rbind(fread(file.path(ROOT, "swan_mech/wonder_mcd_synth_t404.tsv"), select = c("fips", "year", "population"))[year %in% 2010:2017],
-                fread(file.path(ROOT, "swan_mech/wonder_sr_synth_2018_2024.tsv"), select = c("fips", "year", "population"))[year %in% 2018:2024])
+  AR <- fread(file.path(ROOT, "mechanism_inputs/arrival_halfyear.csv"), select = c("st_fips", "arr_p1_persist"))
+  FI <- unique(fread(file.path(ROOT, "mechanism_inputs/frame.csv"), select = c("fips", "st", "interstate")), by = "fips")
+  pops <- rbind(fread(file.path(ROOT, "mechanism_inputs/wonder_mcd_synth_t404.tsv"), select = c("fips", "year", "population"))[year %in% 2010:2017],
+                fread(file.path(ROOT, "mechanism_inputs/wonder_sr_synth_2018_2024.tsv"), select = c("fips", "year", "population"))[year %in% 2018:2024])
   CP <- pops[, .(pop = mean(as.numeric(population), na.rm = TRUE)), by = fips]
   nk <- function(code, yrs, nm) { x <- nb[suspected_drug_code == code & year %in% yrs, .(v = sum(incidents)), by = fips]; setnames(x, "v", nm); x }
   nres <- list()

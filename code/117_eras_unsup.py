@@ -1,10 +1,10 @@
-"""Test 1 on the unsuppressed state counts (SCOPING_theory_tests.md, two eras of supply): each county's fentanyl deaths in the
-analogue years (2016-2017) and in 2021-2023, on interstate density, mail access and broadband (ACS 2013-2017,
-114_test1_measures.py), all in SD units, controlling for log population, the prior drug-death rate (as in
-107_unsup_late_levels.py), urbanicity and population density. One Poisson model stacks the two eras, with every term and
-control interacted with era and state effects by era; exposure population x 2 or 3 years; SEs clustered by county. The
-two-era theory predicts mail and broadband larger early and interstate larger late; urban confounding predicts no difference.
-Counties of Tennessee, Virginia, Wisconsin, Kentucky, Minnesota and Maryland.
+"""Test 1 on the unsuppressed state counts (two eras of supply): each county's fentanyl deaths in the analogue years (2016-2017)
+and in 2021-2023, on interstate density, mail access and broadband (ACS 2013-2017, 114_test1_measures.py), all in SD units,
+controlling for log population, the prior drug-death rate (as in 107_unsup_late_levels.py), urbanicity and population
+density. One Poisson model stacks the two eras, with every term and control interacted with era and state effects by era;
+exposure population x 2 or 3 years; SEs clustered by county. The two-era theory predicts mail and broadband larger early and
+interstate larger late; urban confounding predicts no difference. Counties of Tennessee, Virginia, Wisconsin, Kentucky,
+Minnesota and Maryland.
 Writes out/halfyear/test1_eras_unsup.csv.
 Usage (repo root):  python -I code/117_eras_unsup.py
 """
@@ -29,8 +29,8 @@ wo = pd.read_csv(ROOT / "data" / "wonder_ucd_od_county_year.tsv", sep="\t", dtyp
 wo = wo[wo.fips.str.startswith("51") & wo.year.astype(int).between(2010, 2013)]
 bl.before["VA"] = wo.assign(place=wo.fips.astype(int).replace({51515: 51019}).astype(str), d=pd.to_numeric(wo.deaths, errors="coerce").fillna(5),
                             year=wo.year.astype(int)).groupby(["place", "year"]).d.sum()
-t1 = pd.read_csv(ROOT / "data" / "swan_mech" / "test1_county.csv").assign(place=lambda d: d.fips.astype(str)).set_index("place")
-fr = pd.read_csv(ROOT / "data" / "swan_mech" / "frame.csv", usecols=["fips", "urban", "density"]).drop_duplicates("fips")
+t1 = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "test1_county.csv").assign(place=lambda d: d.fips.astype(str)).set_index("place")
+fr = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "frame.csv", usecols=["fips", "urban", "density"]).drop_duplicates("fips")
 fr = fr.assign(place=fr.fips.astype(str)).set_index("place")
 ERAS = {"early": [2016, 2017], "late": [2021, 2022, 2023]}
 sh = ss.load_real(ss.shells(2023))

@@ -24,7 +24,7 @@
 #      and the share), or a gradient among counties with none (nearer above farther, 95% interval above zero).
 #  If transporting carries the step and selling doesn't, the network's seizures are traffic, and section 36's Pennsylvania seizure weight
 #      (2.2 times the kilograms per SD) is more likely highway stops than a local market.
-#  Caveats to report: NIBRS coverage is partial and changes, most at the 2021 changeover; selling counts measure policing (task forces,
+#  Caveats: NIBRS coverage is partial and changes, most at the 2021 changeover; selling counts measure policing (task forces,
 #      undercover buys) as much as markets. The share is less sensitive to how much policing there is, not to its style.
 # Variants: all agencies' incidents (state police too) over the same residents; counties with at least 75% of residents covered; urbanicity held
 #   harder (density, and RUCC x period effects); states in NIBRS in all four periods; SEs clustered by state; NDIC hubs as a fourth group;

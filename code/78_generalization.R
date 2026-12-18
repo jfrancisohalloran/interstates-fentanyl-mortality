@@ -13,9 +13,11 @@
 # (two-sided). Check: L(STIM_F) > 0, with its own weights. Onset check (section 26's T1 under a size-robust rule): interstate
 # raises the yearly hazard of fentanyl onset, the first year from 2014 with a shown count and a lower-bound rate >= 10 per
 # 100,000; 2013 population >= 20,000; counties meeting the rule in 2010-2013 dropped; cloglog with state + year FE, T1's
-# covariates, log 2013 population and the 2010-2012 lower-bound rate. DATA_DIR holds the ten WONDER files
-# (79_validate_generalization.R writes simulated ones in the same format). GEN_FAST=1 fits only what the simulation check
-# needs; GEN_THREADS sets fixest's threads.
+# covariates, log 2013 population and the 2010-2012 lower-bound rate. The simulation check found no valid onset test with power
+# for stimulant deaths, so their onset hazard (the same rule at 5 per 100,000) is a further check; the T1-like rule
+# (lower-bound rate only, no floor) is kept for comparison. Primary rows are flagged in OUT_DIR/generalization_tests.csv; the
+# rest are sensitivities and further checks. DATA_DIR holds the ten WONDER files (79_validate_generalization.R writes simulated
+# ones in the same format). GEN_FAST=1 fits only what the simulation check needs; GEN_THREADS sets fixest's threads.
 # Usage: Rscript 78_generalization.R DATA_DIR MECH_DIR SPREAD_DIR HEROIN_MARKET_CSV OUT_DIR
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); DD <- a[1]; I <- a[2]; S <- a[3]; HM <- a[4]; O <- a[5]
@@ -51,6 +53,7 @@ coc <- prep(nf(both("wonder_mcd_cocaine_t405.tsv", "wonder_sr_cocaine_2018_2024.
 fen <- prep(both("wonder_mcd_synth_t404.tsv", "wonder_sr_synth_2018_2024.tsv")[, .(fips, year, wpop, nf_lo = lo(deaths), shown = deaths != "Suppressed")])
 cat("county-years: stimulants", nrow(stim), "| cocaine", nrow(coc), "| fentanyl", nrow(fen), "| counties", uniqueN(stim$fips), "\n")
 
+# Lead weights --------------------------------------------------------------------------------------------------
 NAT <- data.table(year = 2010:2024,   # deaths per 100,000 and shares with fentanyl; approximate NCHS figures
   stim = c(.5, .6, .8, 1, 1.3, 1.8, 2.4, 3.2, 3.9, 5, 7.5, 10, 10.4, 10.5, 8.4),
   stim_fs = c(.02, .02, .02, .02, .04, .08, .15, .25, .33, .42, .52, .58, .6, .6, .58),
@@ -141,6 +144,7 @@ for (o in names(OUTC)) for (g in names(ONS)) { v <- ONS[[g]]; u <- OUTC[[o]]; h 
   m <- hz(h, v); add(m, paste("onset hazard,", o), g)
   lstat(u$label, g, m, c(interstate = 1), events = sum(h$event), reg = o == "fentanyl" && g == "robust") }
 
+# Further checks ------------------------------------------------------------------------------------------------------
 if (!FAST) {
   for (g in 0:1) { mk <- if (g == 1) "white_powder" else "black_tar"
     m <- fitd(stim[st %in% hm[white == g, st]], "nf_mid", CTL); add(m, "STIM_NF by heroin-market type", mk)

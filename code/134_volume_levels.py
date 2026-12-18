@@ -31,7 +31,7 @@ wo = pd.read_csv(ROOT / "data" / "wonder_ucd_od_county_year.tsv", sep="\t", dtyp
 wo = wo[wo.fips.str.startswith("51") & wo.year.astype(int).between(2010, 2013)]
 wo = wo.assign(place=wo.fips.astype(int).replace({51515: 51019}).astype(str), d=pd.to_numeric(wo.deaths, errors="coerce").fillna(5), y=wo.year.astype(int))
 bl.before["VA"] = wo.groupby(["place", "y"]).d.sum().rename_axis(["place", "year"])
-FR = pd.read_csv(ROOT / "data" / "swan_mech" / "frame.csv", usecols=["fips", "econ_distress", "rx_log", "ntl", "urban", "density"]).drop_duplicates("fips").assign(place=lambda d: d.fips.astype(str)).set_index("place").drop(columns="fips")
+FR = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "frame.csv", usecols=["fips", "econ_distress", "rx_log", "ntl", "urban", "density"]).drop_duplicates("fips").assign(place=lambda d: d.fips.astype(str)).set_index("place").drop(columns="fips")
 VOL = pd.read_csv(ROOT / "out" / "county_volume.csv").assign(place=lambda d: d.fips.astype(str)).set_index("place")
 med = VOL.near[VOL.present == 0].median()
 sh = ss.load_real(ss.shells(2023))

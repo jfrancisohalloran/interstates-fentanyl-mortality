@@ -4,11 +4,11 @@ The Supplement says the seven states' definitions were not checked against WONDE
 every count (Connecticut, Maryland, Minnesota, Tennessee, Virginia): it sums each state's own place counts by year and sets the sum
 beside WONDER's state total of drug-poisoning deaths with T40.4, by state of residence, 2014-2024.
 
-Plan and reading rule, written before the run. The ratio of the state's own total to WONDER's is computed for each state and
-year and for 2021-2023 together, the window of the levels models. A ratio between 0.80 and 1.25 in 2021-2023 reads as
-agreement. A ratio outside it reads as a different definition, to be named in the Supplement. Maryland counts by place of
-occurrence and Virginia by locality of injury, so some gap is expected there; Minnesota's count is T40.4 itself, so it should
-sit near 1.
+Plan and reading rule. The ratio of the state's own total to WONDER's is computed for each state and year
+and for 2021-2023 together, the window of the levels models. A ratio between 0.80 and 1.25 in 2021-2023 reads as agreement. A ratio
+outside it reads as a different definition, to be named in the Supplement. Maryland counts by place of occurrence and Virginia by
+locality of injury, so some gap is expected there; Minnesota's count is T40.4 itself, so it should sit near 1. The check says
+nothing about how the counts are spread across counties.
 
 Totals under 10 are not written. Usage:  python -I code/242_state_definitions_vs_wonder.py ANNUAL_CSV WONDER_1999_2020 WONDER_2018_2024 OUT_CSV
 """

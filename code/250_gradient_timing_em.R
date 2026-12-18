@@ -5,7 +5,7 @@
 #     reports that persists, falls after that. Then earlier dates should give larger estimates and move the rise to the date itself.
 #   C (calendar): the gradient grew with the calendar in every state alike, whatever its arrival. Then states that fentanyl reached
 #     late should show the gradient opening in the same calendar years as states it reached early.
-# Plan and reading rules, written before any of these fits was run:
+# Plan and reading rules:
 #   T1. EM estimate by arrival definition, with each definition's mean date. L predicts the estimate falls as the mean date gets later.
 #   T2. EM event study under the earliest definition (hinge). L predicts pre-arrival coefficients near zero and a rise from year 0;
 #       reads against L if the coefficients two or more years before the hinge date are still below zero by more than 2 SE.
@@ -13,7 +13,8 @@
 #       three paths rise together; L predicts the late third's path rises later. Read on the year each path first exceeds +0.05.
 #   T4. The estimate with interstate x year slopes under the hinge dates. Positive with its interval above zero supports L.
 # Estimator: an EM for interval-censored Poisson counts (suppressed cells lie in 1 to 9), same fixed effects, slopes,
-#   offset and state clusters as Table 1. Standard errors are the model's and understate uncertainty, as the review notes.
+#   offset and state clusters as Table 1. Standard errors are the model's and understate uncertainty;
+#   code/251's state-cluster bootstrap gives wider ones.
 # Usage: Rscript code/250_gradient_timing_em.R IN_DIR OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]; OUT <- a[2]; setFixest_nthreads(4)

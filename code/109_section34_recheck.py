@@ -4,6 +4,8 @@ at and a year after the dated arrival; real deaths reach a quarter of their peak
 deep2, deep3), and with a new world in which connected counties take off later (later, later2, later3: 0.5 years later
 per SD of interstate density).
 For Table 1's interstate term (main), E-b and E-b' (89's Eb2, rel25_fill1 and its size-adjusted grouping) and V2 and
+V1 (91, Virginia), against the thresholds (the largest 95th and smallest 5th percentiles of the three
+original no-effect worlds, sim_s34b): each world's mean, share above the threshold and share below the lower one.
 Usage (repo root):  python -I code/109_section34_recheck.py data/sim_s34b/res data/sim_s34late/res OUT_CSV
 """
 import glob

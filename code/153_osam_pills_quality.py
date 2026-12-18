@@ -2,13 +2,13 @@
 Health and Addiction Services), beside the regional heroin and fentanyl prices from the same reports. Pill prices: dollars
 per milligram of diverted oxycodone (Percocet, Roxicodone, OxyContin, oxycodone) as printed in each region's
 prescription-opioid price lines ("Percocet $1-2 per milligram", "Roxicodone $25-30 for 30 mg", "Percocet 10 mg sells for
-$10-15"; the last two forms were added after the first run, which caught only the first and missed most regions). Diverted
-pills come from pharmacies near the user, not down a trafficking chain, so they are a placebo for 39c's premium. Quality:
-consumers' most common rating of heroin's and fentanyl's current quality, on OSAM's scale of 0 ("garbage") to 10, from each
-region's text ("rated the current quality of heroin as '7'"); a range takes its midpoint. Ratings are perceptions, relative
-to tolerance. Regions are found from each page's header, which names the region. Within each report and measure, a region's
-value is compared with the mean of the regions reporting it; Athens's mean deviation and its rank among the regions (p = rank
-/ regions) follow 39c. PREDICTIONS (written 2026-11-03, before this ran):
+$10-15"). Diverted pills come from pharmacies near the user, not down a trafficking chain, so they are a placebo for 39c's
+premium. Quality: consumers' most common rating of heroin's and fentanyl's current quality, on OSAM's scale of 0 ("garbage")
+to 10, from each region's text ("rated the current quality of heroin as '7'"); a range takes its midpoint. Ratings are
+perceptions, relative to tolerance. Regions are found from each page's header, which names the region. Within each report and
+measure, a region's value is compared with the mean of the regions reporting it; Athens's mean deviation and its rank among
+the regions (p = rank / regions) follow 39c.
+PREDICTIONS:
   O3 (placebo). Athens's premium is specific to trafficked opioids: its oxycodone price per milligram is no higher than the hub regions'
      (rank below the top). If Athens is dearest for pills too, 39c's premium looks like a general rural markup, not layers.
   O4 (strength). Athens is the one region without a named market, so it is the hub step (39e, point 1), where weaker units are still possible:

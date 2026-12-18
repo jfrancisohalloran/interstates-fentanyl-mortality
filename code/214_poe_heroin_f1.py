@@ -1,4 +1,5 @@
-"""Reads NDIC's Southwest Border seizure supplement (Table 17, heroin by port of entry, kg, January 2006 to March 2010, text from
+"""The border-supply measure F1 with ports of entry weighted by heroin seized.
+Reads NDIC's Southwest Border seizure supplement (Table 17, heroin by port of entry, kg, January 2006 to March 2010, text from
 pdftotext -layout), checks each year's rows against the table's own totals, and recomputes 03_network.py's F1 on the same graph
 twice: with the paper's weights (personal vehicles 2013-15, to confirm the routine reproduces out/county_analysis.csv) and with
 heroin kilograms. Writes fips, f1 (z of log1p, tau 540) under both weights.

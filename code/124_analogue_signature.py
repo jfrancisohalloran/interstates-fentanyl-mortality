@@ -1,4 +1,4 @@
-"""The mail-order analogue signature (SCOPING_theory_tests.md, after test 4). Chinese vendors sold fentanyl analogues
+"""The mail-order analogue signature (after test 4). Chinese vendors sold fentanyl analogues
 (furanyl-, acryl-, cyclopropyl-, methoxyacetyl-, butyryl- and valerylfentanyl, carfentanil, U-47700 and others) by mail
 until the U.S. scheduled the whole class (February 2018) and China followed (May 2019); Mexican trafficking moved fentanyl
 itself. If mail-order supply seeded the early market, analogue cases should (a) sit away from the interstates (mail goes
@@ -209,12 +209,12 @@ def state_level(nperm, rng):
     s["total"] = s[["fentanyl", "novel", "acetyl", "other analogue"]].sum(1)
     cen = pd.read_csv(RAW / "cenpop2010.txt", dtype={"STATEFP": str, "COUNTYFP": str}, encoding="latin-1")
     s["st"] = s.state.str.strip().map(dict(zip(cen.STNAME, cen.STATEFP.astype(int))))
-    fr = pd.read_csv(ROOT / "data" / "swan_mech" / "frame.csv", usecols=["fips", "st", "interstate"]).drop_duplicates("fips")
+    fr = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "frame.csv", usecols=["fips", "st", "interstate"]).drop_duplicates("fips")
     pop = cen.assign(fips=(cen.STATEFP + cen.COUNTYFP).astype(int)).set_index("fips").POPULATION
     fr["pop"] = fr.fips.map(pop)
     sv = fr.dropna().groupby("st").apply(lambda g: pd.Series({"inter": np.average(g.interstate, weights=g["pop"]), "pop": g["pop"].sum()}), include_groups=False)
     sv["inter_z"] = (sv.inter - sv.inter.mean()) / sv.inter.std()
-    A = pd.read_csv(ROOT / "data" / "swan_mech" / "arrival_halfyear.csv").set_index("st_fips").arr_p1_persist
+    A = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "arrival_halfyear.csv").set_index("st_fips").arr_p1_persist
     s = s[s.st.isin(sv.index) & (s.total > 0)].merge(sv, left_on="st", right_index=True)
     s["event"] = s.year + .5 - s.st.map(A)
     s["region"] = s.st.map({f: k for k, fs in REGIONS.items() for f in fs})
@@ -271,7 +271,7 @@ def state_timing():
     s["total"] = s[["fentanyl", "novel", "acetyl", "other analogue"]].sum(1); s["share"] = s.novel / s.total
     cen = pd.read_csv(RAW / "cenpop2010.txt", dtype={"STATEFP": str, "COUNTYFP": str}, encoding="latin-1")
     s["st"] = s.state.str.strip().map(dict(zip(cen.STNAME, cen.STATEFP.astype(int))))
-    A = pd.read_csv(ROOT / "data" / "swan_mech" / "arrival_halfyear.csv").set_index("st_fips")[["state", "arr_p1_persist"]]
+    A = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "arrival_halfyear.csv").set_index("st_fips")[["state", "arr_p1_persist"]]
     t = A.assign(arrival_year=np.floor(A.arr_p1_persist).astype(int),
                  first_novel_5pct=s[(s.share >= .05) & (s.novel >= 5)].groupby("st").year.min(),
                  peak_novel_share_year=s[s.year <= 2019].loc[lambda x: x.groupby("st").share.idxmax()].set_index("st").year)

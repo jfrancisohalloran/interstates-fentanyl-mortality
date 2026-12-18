@@ -1,9 +1,13 @@
-"""Deviations from the paper, all forced by public data:
-  - Outcome: NCHS model-based all-race drug poisoning death rate, mean of 2014-16.
+"""Build the county analysis file, approximating Model 3 of an earlier county study of drug deaths.
+
+Deviations from that study, all forced by public data:
+  - Outcome: NCHS model-based all-race drug poisoning death rate, mean of 2014-16
+    (the study: NH-white age-adjusted rate from restricted MCD files; its Table A7
+    shows all-race results are very similar).
   - Covariates: Census 2000 SF3 values via the Census "USA Counties" compendium.
     Poverty is the SAIPE 2000 estimate; work disability is proxied by the share of
     the civilian noninstitutionalized population aged 21-64 with any disability.
-  - Missing prescribing: state-median imputation.
+  - Missing prescribing: state-median imputation (the study: MCMC multiple imputation).
 Usage: python3 01_build_county.py DATA_DIR OUT_DIR
 """
 import sys, glob, os
