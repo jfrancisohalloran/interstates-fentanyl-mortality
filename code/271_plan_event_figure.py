@@ -31,8 +31,13 @@ for spec, off, mk, fc, lab in (("main", -0.12, "o", INK, "Main controls"),
     ax.errorbar(x.k + off, x.b, yerr=1.96 * x.se, fmt=mk, ms=4.5, mfc=fc, mec=INK, ecolor=INK2, elinewidth=0.9, capsize=0, label=lab)
 ax.set_xticks(range(-4, 6)); ax.set_xticklabels(["≤−4", "−3", "−2", "−1", "0", "1", "2", "3", "4", "≥5"])
 ax.set_xlabel("Years from fentanyl's first appearance in the state")
-ax.set_ylabel("Log rate ratio per SD of planned density")
-ax.grid(axis="y", color=GRID, lw=0.6); ax.legend(frameon=False, loc="lower right", fontsize=7.5)
+ax.set_ylabel("Log rate ratio per SD of\ndensity of the 1947 plan's routes")
+ax.grid(axis="y", color=GRID, lw=0.6)
+# The legend sits above the axes.
+leg = ax.legend(frameon=False, loc="lower left", bbox_to_anchor=(0.0, 1.01), ncol=2, fontsize=7.5, borderaxespad=0, handletextpad=0.3, columnspacing=1.2)
 fig.tight_layout(); FIG.mkdir(parents=True, exist_ok=True)
+fig.canvas.draw()
+lb, ab = leg.get_window_extent(), ax.get_window_extent()
+assert lb.y0 >= ab.y1, "the legend overlaps the plot area"
 fig.savefig(FIG / "harder_fig_plan_event.png", dpi=300)
 print("wrote", FIG / "harder_fig_plan_event.png")

@@ -1,6 +1,7 @@
 CODE FOR "FENTANYL'S ARRIVAL ALONG THE INTERSTATES: THE TIMING AND LEVEL OF COUNTY DEATH RATES, 2010-2024"
 
-Version 1, 6 December 2026.
+Version 2, 17 December 2026. It differs from version 1 of 6 December 2026 only in code/271_plan_event_figure.py, which now
+places Figure 3's legend above the plot.
 
 WHAT THIS ARCHIVE HOLDS
 
