@@ -19,6 +19,8 @@ With PLAN_1947=<cencounts.csv> set (code/263's national test repeated without su
 exposure is the 1947 interstate plan (out/plan1947.csv's plan47, standardised within the source) in place of today's density,
 for the county sources only, and a further control set adds log 1950 population and growth since 1950 to "prior+more"; the
 output is out/halfyear/unsup_late_levels_plan1947.csv.
+With COUNTY_RACE=<county_race_2010.csv> set (code/280), only the six states with counties are fitted, and a further control
+set adds the 2010 shares of Black and of Hispanic residents to "prior+more"; the output is out/halfyear/unsup_late_levels_race.csv.
 """
 import importlib.util
 import os
@@ -57,6 +59,10 @@ HW = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "county_roads.csv").assign
 SETS = {"counties and towns across a state": ["TN", "VA", "CT", "WI", "KY", "MN", "MD"], "ZIP areas within a county": ["Cook", "SanDiego", "Milwaukee"]}
 
 PLAN = os.environ.get("PLAN_1947")
+RACE = os.environ.get("COUNTY_RACE")
+if RACE:
+    RC = pd.read_csv(RACE).assign(place=lambda d: d.fips.astype(int).astype(str)).set_index("place")[["black", "hispanic"]]
+    SETS = {"counties across a state": ["TN", "VA", "WI", "KY", "MN", "MD"]}
 if PLAN:
     PL = pd.read_csv(ROOT / "out" / "plan1947.csv").assign(place=lambda d: d.fips.astype(str)).set_index("place").plan47
     cc = pd.read_csv(PLAN, dtype={"fips": str})
@@ -66,7 +72,7 @@ if PLAN:
 
 sh = ss.load_real(ss.shells(2023))
 rows = []
-for s in (["TN", "VA", "WI", "KY", "MN", "MD"] if PLAN else ["TN", "VA", "WI", "KY", "MN", "MD", "CT", "Cook", "SanDiego", "Milwaukee", "INlab"]):
+for s in (["TN", "VA", "WI", "KY", "MN", "MD"] if PLAN or RACE else ["TN", "VA", "WI", "KY", "MN", "MD", "CT", "Cook", "SanDiego", "Milwaukee", "INlab"]):
     z = sh[s]; p = z["p"].reset_index(drop=True); yr = np.floor(z["t"]).astype(int)
     if PLAN:   # the 1947 plan in place of today's density; places without a plan value or a 1950 count are dropped
         keep = (p.place.map(PL).notna() & p.place.map(P50).gt(0)).to_numpy()
@@ -87,10 +93,10 @@ for s in (["TN", "VA", "WI", "KY", "MN", "MD"] if PLAN else ["TN", "VA", "WI", "
     more = (FR.reindex(p.place).to_numpy(float) if s in ("TN", "VA", "WI", "KY", "MN", "MD", "INlab") else np.log1p(p.dist_km.to_numpy(float))[:, None])
     county = s in ("TN", "VA", "WI", "KY", "MN", "MD", "INlab")
     hw = p.place.map(HW).fillna(HW.min()).to_numpy(float) if county else None   # placebo: other limited-access highways
-    for ctl in ("prior", "none", "prior+more") + (("prior+more+highway",) if county else ()) + (("more",) if ORDERS else ()) + (("prior+more+1950",) if PLAN else ()):
+    for ctl in ("prior", "none", "prior+more") + (("prior+more+highway",) if county else ()) + (("more",) if ORDERS else ()) + (("prior+more+1950",) if PLAN else ()) + (("prior+more+race",) if RACE else ()):
         X = np.column_stack([np.ones(len(p)), p.dens_z, np.log(p["pop"])] + ([prior] if ctl not in ("none", "more") else [])
                             + ([more] if ctl.startswith("prior+more") or ctl == "more" else []) + ([hw] if ctl.endswith("highway") else [])
-                            + ([g50] if ctl.endswith("1950") else []))
+                            + ([g50] if ctl.endswith("1950") else []) + ([RC.reindex(p.place).to_numpy(float)] if ctl.endswith("race") else []))
         if s == "INlab":
             ok = tot > 0
             m = sm.GLM(np.column_stack([y, tot - y])[ok], X[ok], family=sm.families.Binomial()).fit(cov_type="HC1")
@@ -101,7 +107,7 @@ for s in (["TN", "VA", "WI", "KY", "MN", "MD"] if PLAN else ["TN", "VA", "WI", "
                          n=int(m.nobs), r_density_prior=np.corrcoef(p.dens_z, prior)[0, 1]))
 r = pd.DataFrame(rows)
 for name, srcs in SETS.items():
-    for ctl in ("prior", "none", "prior+more", "prior+more+highway") + (("more",) if ORDERS else ()) + (("prior+more+1950",) if PLAN else ()):
+    for ctl in ("prior", "none", "prior+more", "prior+more+highway") + (("more",) if ORDERS else ()) + (("prior+more+1950",) if PLAN else ()) + (("prior+more+race",) if RACE else ()):
         x = r[r.source.isin(srcs) & (r.controls == ctl)]
         if x.empty:
             continue
@@ -112,6 +118,6 @@ for name, srcs in SETS.items():
             row.update(b_highway=(wh * x.b_highway).sum() / wh.sum(), se_highway=1 / np.sqrt(wh.sum()))
         rows.append(row)
 r = pd.DataFrame(rows).assign(z=lambda d: d.b / d.se, ratio_per_sd=lambda d: np.exp(d.b))
-r.to_csv(ROOT / "out" / "halfyear" / ("unsup_late_levels_plan1947.csv" if PLAN else "unsup_late_levels_orders.csv" if ORDERS else "unsup_late_levels_index2010.csv" if IDX else "unsup_late_levels.csv" if LATE == [2021, 2022, 2023]
+r.to_csv(ROOT / "out" / "halfyear" / ("unsup_late_levels_plan1947.csv" if PLAN else "unsup_late_levels_race.csv" if RACE else "unsup_late_levels_orders.csv" if ORDERS else "unsup_late_levels_index2010.csv" if IDX else "unsup_late_levels.csv" if LATE == [2021, 2022, 2023]
                                          else f"unsup_late_levels_{LATE[0]}_{LATE[-1]}.csv"), index=False)
 print(r.round(3).to_string(index=False))

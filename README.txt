@@ -1,9 +1,16 @@
 CODE FOR "FENTANYL'S ARRIVAL ALONG THE INTERSTATES: THE TIMING AND LEVEL OF COUNTY DEATH RATES, 2010-2024"
 
-Version 5, 22 December 2026. It adds three scripts that reproduce the estimates on the 1947 plan's routes from separate code
-(code/277 to code/279; step 11 below) and changes no other script. Version 4, of 18 December 2026, gave plain names to files
-and folders that earlier versions named after working folders and labels, and changed no calculation. The model inputs have
-been in data/mechanism_inputs/ since then.
+Version 6, 23 December 2026. It adds three scripts and one input (steps 12 and 13 below). code/280_county_race.py gives each
+county's shares of Black and of Hispanic residents in 2010, out/county_race_2010.csv. code/281_plan_drug_test_race.R tests
+whether fentanyl deaths rose more on the 1947 plan's routes than deaths from other drugs, and adds the two shares to the
+national models. code/282_dea_heroin_price_plan.py compares heroin's price and purity on those routes in DEA's purchases.
+code/107_unsup_late_levels.py gains an option, COUNTY_RACE, that adds the two shares to the six states' models; without it
+its results are unchanged. One comment in code/277_plan_refit_weighted.R is corrected: the national model already weights
+counties by population, so that script's weighted row weights them a second time. No other script changed.
+Version 5, of 22 December 2026, added three scripts that reproduce the estimates on the 1947 plan's routes from separate
+code (code/277 to code/279; step 11 below). Version 4, of 18 December 2026, gave plain names to files and folders that
+earlier versions named after working folders and labels, and changed no calculation. The model inputs have been in
+data/mechanism_inputs/ since then.
 The further checks on Table 1's model are code/83_table1_extensions.R, with the outputs extension_models.csv and
 extension_tests.csv, and code/224_timing_review.py writes out/halfyear/timing_variants.csv. code/140_supply_replication.R reads
 its sources from data/raw/ under the names listed below; in versions 1 to 3 it stopped at its first lines, because the public
@@ -86,6 +93,9 @@ the NBER distributes it at https://data.nber.org/census/population/cencounts/ wi
 attributes and the county-to-county road travel-time matrix (T.bin) the timing and spread scripts read, and the Census 2010
 county centres of population. data/index/index_2010.csv holds the economic distress index built from the 2000 census and from
 the 2008-2012 American Community Survey. data/heroin_market_state.csv marks the white-powder and black-tar heroin states.
+out/county_race_2010.csv holds each county's shares of non-Hispanic Black and of Hispanic residents in July 2010, which
+code/280_county_race.py takes from the Census Bureau's population estimates, file cc-est2019-alldata.csv at
+https://www2.census.gov/programs-surveys/popest/datasets/2010-2019/counties/asrh/.
 
 RUN ORDER
 
@@ -132,16 +142,31 @@ mkdir -p out/halfyear out/supply out/figures. Each step stands alone unless it s
    For the imputed estimate's interval it reads out/halfyear/sim_mi_summary.csv, which code/231_sim_mi_summary.py writes from
    the simulations of code/221_sim_imputed.slurm.
 11. The estimates on the 1947 plan's routes from separate code, with their own data assembly and estimation, about 5 minutes
-   each: fentanyl deaths, also weighted by population; heroin deaths without fentanyl; and psychostimulant deaths:
+   each: fentanyl deaths, also with a second weighting by population; heroin deaths without fentanyl; and psychostimulant
+   deaths:
      Rscript code/277_plan_refit_weighted.R rows out/halfyear/plan_refit_weighted.csv
      Rscript code/278_refit_other_drugs.R heroin out/halfyear/refit_heroin_plan.csv
      Rscript code/278_refit_other_drugs.R stim out/halfyear/refit_stim_plan.csv
    code/279_refit_price_plan.py does the same for the prices, in Python, and adds three stress tests. It reads the price
    panel, which this archive does not include, and takes data/mechanism_inputs/frame_covariates.csv as its COUNTIES_CSV.
+12. Fentanyl against the other drugs on the 1947 plan's routes, with every state left out in turn. The first three commands
+   take about 8 minutes each:
+     Rscript code/281_plan_drug_test_race.R states fent out/halfyear/plan_states_fent.csv
+     Rscript code/281_plan_drug_test_race.R states stim out/halfyear/plan_states_stim.csv
+     Rscript code/281_plan_drug_test_race.R states heroin out/halfyear/plan_states_heroin.csv
+     Rscript code/281_plan_drug_test_race.R difference out/halfyear/plan_states_fent.csv out/halfyear/plan_states_stim.csv out/halfyear/plan_states_heroin.csv out/halfyear/plan_drug_difference.csv
+13. Racial composition held constant, in the national models, about 5 minutes, and in six states' unsuppressed counts,
+    seconds:
+     Rscript code/281_plan_drug_test_race.R race out/county_race_2010.csv out/halfyear/race_control.csv
+     COUNTY_RACE=out/county_race_2010.csv python3.13 -I code/107_unsup_late_levels.py
+   The second reads the states' files, as the next paragraph says. To build the two shares again:
+     python3.13 -I code/280_county_race.py cc-est2019-alldata.csv data/mechanism_inputs/frame.csv out/county_race_2010.csv
+   code/282_dea_heroin_price_plan.py reads the panel of DEA's purchases that code/245_stride_panel.py writes, which this
+   archive does not include.
 
 The unsuppressed state and medical-examiner tests (code/96, 98, 102 to 107, 112, 117, 165, 215, 225, 267 and 269), the
 Indiana laboratory clock (code/237), the record-level timing (code/93 and 94) and the price tests (code/158, 159, 189, 226,
-245 to 249, 272 and 279) read files obtained from their publishers. Each names its inputs in its opening comment.
+245 to 249, 272, 279 and 282) read files obtained from their publishers. Each names its inputs in its opening comment.
 
 code/140_supply_replication.R reads Indiana's laboratory file in data/raw/in_isp_lab/, the panels data/unsup/places.csv and
 in_lab.csv that code/96_unsup_panels.py builds, and the inputs in data/mechanism_inputs/. It reads its other sources from

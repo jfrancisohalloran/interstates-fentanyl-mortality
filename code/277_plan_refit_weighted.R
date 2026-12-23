@@ -1,5 +1,5 @@
 # The 1947-plan estimate at first appearance (code/263), refitted from the Methods text with a separate data assembly and E-step,
-# and weighted by 2013 population. Checks code/263 and tests whether the association holds per resident. Prints no counts.
+# and weighted by 2013 population. Checks code/263 and shows how far a second weighting moves it (the offset already weights by population). Prints no counts.
 # Usage: Rscript code/277_plan_refit_weighted.R rows out/halfyear/plan_refit_weighted.csv
 suppressMessages({library(data.table); library(fixest)}); setFixest_nthreads(3)
 a <- commandArgs(TRUE); MODE <- a[1]; OUT <- a[2]; I <- "data/mechanism_inputs"
