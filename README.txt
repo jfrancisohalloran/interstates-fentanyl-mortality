@@ -1,7 +1,9 @@
 CODE FOR "FENTANYL'S ARRIVAL ALONG THE INTERSTATES: THE TIMING AND LEVEL OF COUNTY DEATH RATES, 2010-2024"
 
-Version 4, 18 December 2026. It gives plain names to files and folders that earlier versions named after working folders and
-labels, and it changes no calculation. The model inputs are now in data/mechanism_inputs/, a folder renamed in this version.
+Version 5, 22 December 2026. It adds three scripts that reproduce the estimates on the 1947 plan's routes from separate code
+(code/277 to code/279; step 11 below) and changes no other script. Version 4, of 18 December 2026, gave plain names to files
+and folders that earlier versions named after working folders and labels, and changed no calculation. The model inputs have
+been in data/mechanism_inputs/ since then.
 The further checks on Table 1's model are code/83_table1_extensions.R, with the outputs extension_models.csv and
 extension_tests.csv, and code/224_timing_review.py writes out/halfyear/timing_variants.csv. code/140_supply_replication.R reads
 its sources from data/raw/ under the names listed below; in versions 1 to 3 it stopped at its first lines, because the public
@@ -129,10 +131,17 @@ mkdir -p out/halfyear out/supply out/figures. Each step stands alone unless it s
 10. The figures, from the outputs above: python3.13 -I code/130_harder_figures.py
    For the imputed estimate's interval it reads out/halfyear/sim_mi_summary.csv, which code/231_sim_mi_summary.py writes from
    the simulations of code/221_sim_imputed.slurm.
+11. The estimates on the 1947 plan's routes from separate code, with their own data assembly and estimation, about 5 minutes
+   each: fentanyl deaths, also weighted by population; heroin deaths without fentanyl; and psychostimulant deaths:
+     Rscript code/277_plan_refit_weighted.R rows out/halfyear/plan_refit_weighted.csv
+     Rscript code/278_refit_other_drugs.R heroin out/halfyear/refit_heroin_plan.csv
+     Rscript code/278_refit_other_drugs.R stim out/halfyear/refit_stim_plan.csv
+   code/279_refit_price_plan.py does the same for the prices, in Python, and adds three stress tests. It reads the price
+   panel, which this archive does not include, and takes data/mechanism_inputs/frame_covariates.csv as its COUNTIES_CSV.
 
 The unsuppressed state and medical-examiner tests (code/96, 98, 102 to 107, 112, 117, 165, 215, 225, 267 and 269), the
 Indiana laboratory clock (code/237), the record-level timing (code/93 and 94) and the price tests (code/158, 159, 189, 226,
-245 to 249 and 272) read files obtained from their publishers. Each names its inputs in its opening comment.
+245 to 249, 272 and 279) read files obtained from their publishers. Each names its inputs in its opening comment.
 
 code/140_supply_replication.R reads Indiana's laboratory file in data/raw/in_isp_lab/, the panels data/unsup/places.csv and
 in_lab.csv that code/96_unsup_panels.py builds, and the inputs in data/mechanism_inputs/. It reads its other sources from
