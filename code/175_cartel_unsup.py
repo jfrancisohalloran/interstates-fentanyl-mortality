@@ -2,7 +2,7 @@
 States with county counts and no suppression (TN, VA, WI, KY, MN, MD), with 134's setup. Moderators from the cartel coding (CARTEL_CSV):
 S, the county's DEA field division is Sinaloa-dominated on DEA's July 2015 map; P, the Sinaloa Federation is present on NDIC's April 2008 maps.
   levels   fentanyl deaths in 2021-23 on interstate density (SD within the state), log population and urbanicity, then also prior drug deaths;
-           HC1 SEs; pooled by inverse variance within S and within the rest, with their difference. Where a division holds a whole state, S compares
+           HC0 SEs; pooled by inverse variance within S and within the rest, with their difference. Where a division holds a whole state, S compares
            states, so with six states the comparison is between at most six; a state split between divisions also gets density x S inside it.
            Then P, and density x P, in the same model: does the interstate gradient survive presence, and does presence moderate it?
   change   yearly fentanyl deaths with place and year effects and log exposure as offset, on density x post, then with P x post and density x P x
@@ -51,7 +51,7 @@ for s in ["TN", "VA", "WI", "KY", "MN", "MD"]:
     S_state = float(np.nanmean(Sv)); split = np.nanmin(Sv) != np.nanmax(Sv)
     dens = p.dens_z.to_numpy(float); lpop = np.log(p["pop"].to_numpy(float)); urban = FR.reindex(p.place).urban.to_numpy(float)
     late = np.isin(yr, [2021, 2022, 2023]); y, off = z["Y"][:, late].sum(1), np.log(z["E"][:, late].sum(1))
-    glm = lambda X: sm.GLM(y, X, family=sm.families.Poisson(), offset=off).fit(cov_type="HC1")
+    glm = lambda X: sm.GLM(y, X, family=sm.families.Poisson(), offset=off).fit(cov_type="HC0")
     for ctl in ("size+urban", "prior"):
         X = pd.DataFrame({"const": 1., "dens": dens, "lpop": lpop, "urban": urban})
         if ctl == "prior":
@@ -61,7 +61,8 @@ for s in ["TN", "VA", "WI", "KY", "MN", "MD"]:
             rec(s, S_state, "levels 2021-23, S inside the state", ctl, glm(X.assign(S=Sv, densS=dens * Sv)), ["dens", "densS"], len(p))
         if 0 < P.sum() < len(P):
             rec(s, S_state, "levels 2021-23, presence", ctl, glm(X.assign(P=P)), ["dens", "P"], len(p))
-            rec(s, S_state, "levels 2021-23, presence moderator", ctl, glm(X.assign(P=P, densP=dens * P)), ["dens", "P", "densP"], len(p))
+            if P.sum() > 1:                                        # with presence in one county only, P and densP are the same column
+                rec(s, S_state, "levels 2021-23, presence moderator", ctl, glm(X.assign(P=P, densP=dens * P)), ["dens", "P", "densP"], len(p))
     years = np.unique(yr); arr = float(p.arrival.iloc[0])
     Yy = np.column_stack([z["Y"][:, yr == t].sum(1) for t in years]); Ey = np.column_stack([z["E"][:, yr == t].sum(1) for t in years])
     L = pd.DataFrame({"place": np.repeat(np.arange(len(p)), len(years)), "year": np.tile(years, len(p)), "y": Yy.ravel(), "e": Ey.ravel()})
@@ -75,7 +76,9 @@ for s in ["TN", "VA", "WI", "KY", "MN", "MD"]:
     if split:
         specs += [("change, S inside the state", ["dens_post", "S_post", "densS_post"])]
     if 0 < P.sum() < len(P):
-        specs += [("change, presence", ["dens_post", "P_post"]), ("change, presence moderator", ["dens_post", "P_post", "densP_post"])]
+        specs += [("change, presence", ["dens_post", "P_post"])]
+        if P.sum() > 1:
+            specs += [("change, presence moderator", ["dens_post", "P_post", "densP_post"])]
     for design, terms in specs:
         X = pd.concat([L[terms], FE], axis=1); X.insert(0, "const", 1.)
         f = sm.GLM(L.y.to_numpy(float), X, family=sm.families.Poisson(), offset=np.log(L.e.to_numpy(float))).fit(cov_type="cluster", cov_kwds={"groups": L.place.to_numpy()})

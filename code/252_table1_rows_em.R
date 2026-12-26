@@ -10,6 +10,8 @@
 # Not refitted here, because their inputs are on the cluster: year slopes on prior deaths, ports of entry and suburbanization, the
 #   social and neighbour lags, dating error, distress measured in 2008-2012, and the heroin placebo outcome.
 # Standard errors are the model's; the state-cluster bootstrap (code/251) runs about 1.6 times larger.
+# Each fit stops when its first coefficient moves by less than 1e-8 from one round to the next. A looser limit, such as 1e-5, can stop a fit where
+# that coefficient turns, before the others have settled. code/250 watches every coefficient.
 # Usage: Rscript code/252_table1_rows_em.R IN_DIR OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]; OUT <- a[2]; setFixest_nthreads(4)
@@ -36,7 +38,7 @@ CT <- "year[econ_distress, rx_log, ntl, urban, density]"
 k <- 1:9; lfk <- lgamma(k + 1)
 etrunc <- function(mu) { lp <- outer(log(pmax(mu, 1e-10)), k) - matrix(lfk, length(mu), 9, byrow = TRUE)
   lp <- lp - apply(lp, 1, max); p <- exp(lp); drop(p %*% k) / rowSums(p) }
-em <- function(d, rhs, wts = NULL, final = NULL, tol = 1e-5, maxit = 60) {
+em <- function(d, rhs, wts = NULL, final = NULL, tol = 1e-8, maxit = 3000) {
   d <- copy(d); d[, y := fifelse(supp, 5, dd)]; old <- Inf
   fml <- as.formula(paste("y ~", rhs, "| fips + sy + uy +", CT))
   ft <- function(f) if (is.null(wts)) fepois(f, d, offset = ~log(wpop), cluster = ~st, notes = FALSE) else

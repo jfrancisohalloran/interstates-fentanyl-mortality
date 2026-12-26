@@ -1,7 +1,7 @@
 # Table 1's row "Year slopes on prior overdose, heroin and prescription-opioid deaths" under the censored likelihood, with all
 # three prior rates as in code/106: the county's log death rate in 2010-2013 from WONDER's underlying-cause overdose file and
 # its heroin (T40.1) and prescription-opioid (T40.2-T40.3) files, suppressed years at 5. Under the 1%-persist date and the 0.5%
-# date. Same EM as code/252.
+# date. Same EM and stopping rule as code/252.
 # Usage: Rscript code/255_table1_prior_deaths_em.R IN_DIR UCD_TSV OUT_CSV      (the heroin and prescription files sit in IN_DIR)
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]; OUT <- a[3]; setFixest_nthreads(4)
@@ -19,7 +19,7 @@ AR <- fread(file.path(I, "arrival_halfyear.csv"))
 k <- 1:9; lfk <- lgamma(k + 1)
 etrunc <- function(mu) { lp <- outer(log(pmax(mu, 1e-10)), k) - matrix(lfk, length(mu), 9, byrow = TRUE)
   lp <- lp - apply(lp, 1, max); p <- exp(lp); drop(p %*% k) / rowSums(p) }
-em <- function(d, ct, tol = 1e-5, maxit = 60) { d <- copy(d); d[, y := fifelse(supp, 5, dd)]; old <- Inf
+em <- function(d, ct, tol = 1e-8, maxit = 3000) { d <- copy(d); d[, y := fifelse(supp, 5, dd)]; old <- Inf
   fml <- as.formula(paste("y ~ ip + mp + cp | fips + sy + uy +", ct))
   for (it in 1:maxit) { m <- fepois(fml, d, offset = ~log(wpop), cluster = ~st, notes = FALSE)
     mu <- predict(m, newdata = d); s <- d$supp & !is.na(mu); d[s, y := etrunc(mu[s])]

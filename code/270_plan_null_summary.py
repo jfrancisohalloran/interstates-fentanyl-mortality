@@ -9,8 +9,19 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 H = ROOT / "out" / "halfyear"
-REAL = {("1% date", "plan_main"): 0.0472, ("1% date", "plan_all"): 0.0612,
-        ("0.5% date", "plan_main"): 0.0752, ("0.5% date", "plan_all"): 0.0689, ("0.5% date", "step_all"): 0.0597}
+
+
+def real(f, row, term):
+    """a real estimate, from the results of code/263 and code/268"""
+    d = pd.read_csv(H / f)
+    b = d.b[(d.term == term) & (d.row == row)]
+    assert len(b) == 1, (f, row, term, len(b))
+    return float(b.iloc[0])
+
+
+REAL = {("1% date", "plan_main"): real("plan_height_em.csv", "1947 plan x post", "pp"), ("1% date", "plan_all"): real("plan_height_em.csv", "1947 plan x post, all three", "pp"),
+        ("0.5% date", "plan_main"): real("plan_height_em_p05.csv", "1947 plan x post", "pp"), ("0.5% date", "plan_all"): real("plan_height_em_p05.csv", "1947 plan x post, all three", "pp"),
+        ("0.5% date", "step_all"): real("plan_step_placebo_em_p05.csv", "(a) all three step (0 to 5 less -4 to -2)", "step")}
 rows = []
 for clock, f in (("1% date", "plan_height_null.csv"), ("0.5% date", "plan_height_null_p05.csv")):
     d = pd.read_csv(H / f, keep_default_na=False, na_values=["", "NA"])   # a world is named "null"

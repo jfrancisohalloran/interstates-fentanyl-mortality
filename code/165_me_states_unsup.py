@@ -5,7 +5,7 @@ the same way across each state. Connecticut's is centralized too; its towns are 
 state, with 134's setup:
   levels   fentanyl deaths in 2021-23 on the step groups (counties with an interstate, and the nearer half of counties with none, against the
            farther half; towns: any interstate against none), with log population and urbanicity, then prior drug deaths; and on interstate
-           density (SD within the state). The edge is (any interstate) - (nearer half). Poisson, HC1 SEs.
+           density (SD within the state). The edge is (any interstate) - (nearer half). Poisson, HC0 SEs.
   change   yearly fentanyl deaths, Poisson with place and year effects and log population as offset, on (any interstate) x post and (nearer
            half) x post, post as in Table 1 from the state's half-year arrival date; SEs clustered by place.
 PREDICTIONS:
@@ -63,10 +63,10 @@ for s in [k for k in ("VA", "MD", "CT") if k in sh]:
             X = X.drop(columns="urban")
         if ctl == "prior":
             X = X.assign(prior=prior)
-        f = sm.GLM(y, X, family=sm.families.Poisson(), offset=off).fit(cov_type="HC1")
+        f = sm.GLM(y, X, family=sm.families.Poisson(), offset=off).fit(cov_type="HC0")
         add(s, "levels 2021-23", ctl, f, [c for c in ("on", "nearhalf") if c in X], len(p))
         Xd = X.drop(columns=[c for c in ("on", "nearhalf") if c in X]).assign(dens=p.dens_z.to_numpy(float))
-        fd = sm.GLM(y, Xd, family=sm.families.Poisson(), offset=off).fit(cov_type="HC1")
+        fd = sm.GLM(y, Xd, family=sm.families.Poisson(), offset=off).fit(cov_type="HC0")
         add(s, "levels 2021-23", ctl, fd, ["dens"], len(p), edge=False)
     # change after arrival: place x year panel
     years = np.unique(yr); arr = float(p.arrival.iloc[0])

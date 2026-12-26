@@ -4,8 +4,8 @@
 # slopes on prior overdose deaths: the county's log overdose death rate in 2010-2013 from WONDER's underlying-cause file, as in
 # 106, with suppressed years at 5 (the heroin and prescription-opioid files were not located, so those two slopes are left
 # out); dating error in arrival: the estimate over K sets of dates drawn as arrival + SD x t(4), independently by state, as in
-# 88, combined by Rubin's rules with the model's standard errors. Under the 1%-persist date and the 0.5% date. Same EM as
-# code/252.
+# 88, combined by Rubin's rules with the model's standard errors. Under the 1%-persist date and the 0.5% date. Same EM and
+# stopping rule as code/252.
 # Usage: Rscript code/254_table1_rows_em_more.R IN_DIR UCD_TSV OUT_CSV [K=20]
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]; UCD <- a[2]; OUT <- a[3]; K <- if (length(a) > 3) as.integer(a[4]) else 20L; setFixest_nthreads(4)
@@ -25,7 +25,7 @@ mk <- function(arr) {
 k <- 1:9; lfk <- lgamma(k + 1)
 etrunc <- function(mu) { lp <- outer(log(pmax(mu, 1e-10)), k) - matrix(lfk, length(mu), 9, byrow = TRUE)
   lp <- lp - apply(lp, 1, max); p <- exp(lp); drop(p %*% k) / rowSums(p) }
-em <- function(d, rhs, ct, tol = 1e-5, maxit = 60) { d <- copy(d); d[, y := fifelse(supp, 5, dd)]; old <- Inf
+em <- function(d, rhs, ct, tol = 1e-8, maxit = 3000) { d <- copy(d); d[, y := fifelse(supp, 5, dd)]; old <- Inf
   fml <- as.formula(paste("y ~", rhs, "| fips + sy + uy +", ct))
   for (it in 1:maxit) { m <- fepois(fml, d, offset = ~log(wpop), cluster = ~st, notes = FALSE)
     mu <- predict(m, newdata = d); s <- d$supp & !is.na(mu); d[s, y := etrunc(mu[s])]
@@ -45,7 +45,7 @@ for (ac in c("arr_p1_persist", "arr_p05")) {
   m <- em(dp, "ip + mp + cp", CT); add(ac, "main, counties with a prior overdose rate", coef(m)["ip"], se(m)["ip"], nobs(m))
   m <- em(dp, "ip + mp + cp", CTP); add(ac, "year slopes on prior overdose deaths", coef(m)["ip"], se(m)["ip"], nobs(m))
   bs <- numeric(K); vs <- numeric(K)
-  for (j in seq_len(K)) { dj <- mk(arr[, .(st, arrival = arrival + sd * rt(.N, 4))]); m <- em(dj, "ip + mp + cp", CT, tol = 1e-4)
+  for (j in seq_len(K)) { dj <- mk(arr[, .(st, arrival = arrival + sd * rt(.N, 4))]); m <- em(dj, "ip + mp + cp", CT)
     bs[j] <- coef(m)["ip"]; vs[j] <- se(m)["ip"]^2 }
   add(ac, sprintf("dating error in arrival (%d sets of drawn dates)", K), mean(bs), sqrt(mean(vs) + (1 + 1 / K) * var(bs)), nrow(d))
 }

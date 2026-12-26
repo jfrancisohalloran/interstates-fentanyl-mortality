@@ -8,13 +8,12 @@
 #SBATCH --output=logs/t1sim_mi_%A_%a.out
 # The imputed estimator's own no-effect worlds: 80_validate_table1.R with model mi (84_table1_mi.R on each replicate, 10
 # imputations after 3 rounds) beside table1 (77), in the paper's null worlds (take-off two and three years after the date), in
-# deep2 for power, and in nullurb2 and nullurb3, the null worlds with a true urban gradient from 220_urban_gradient.R. Stage
-# 220, 77, 80 and 84 (this branch's versions) into $WORK/run first, and never overwrite a script while this runs. Submit from
-# $WORK/run: step 1 (minutes, login node not needed: run inside the job): the urban gradient is written by the first lines
-# below test: sbatch --array=0 --time=01:00:00 --export=ALL,NT=1,REPS=1,OUTD=sim_mi_test 221_sim_imputed.slurm full: sbatch
-# 221_sim_imputed.slurm (500 replicates of each of 5 worlds, split over 2 tasks; expect several hours) Summarise with: python3
-# -I 81_table1_sim_summary.py on ${OUTD:-sim_mi}/res, or 162_window_sim_summary.py's pattern, reading model table1_mi, stat ip:
-# the null mean, the 95th percentile and p_sim (share of replicates at or above +0.0534).
+# deep2 for power, and in nullurb2 and nullurb3, the null worlds with a true urban gradient from 220_urban_gradient.R. Copy
+# 220, 77, 80 and 84 into $WORK/run first, and never overwrite a script while this runs.
+# Submit from $WORK/run. The first lines below write the urban gradient, which takes minutes.
+#   test:  sbatch --array=0 --time=01:00:00 --export=ALL,NT=1,REPS=1,OUTD=sim_mi_test 221_sim_imputed.slurm
+#   full:  sbatch 221_sim_imputed.slurm      (500 replicates of each of 5 worlds, split over 2 tasks; several hours)
+# Summarise with 231_sim_mi_summary.py on ${OUTD:-sim_mi}/res (model table1_mi, stat ip).
 cd $WORK/run
 module load R/4.5
 export R_LIBS_USER=$WORK/Rlib45 OPENBLAS_NUM_THREADS=1 T1SIM_PAR=4 ARRIVAL_CLOCK=halfyear

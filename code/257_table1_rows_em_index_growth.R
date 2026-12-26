@@ -3,7 +3,7 @@
 #   border-supply measure x post beside the interstate term, and year slopes on population growth from 2000 to 2010 (as 83's E2
 #   "both"). The growth file of the original run was not found, so growth is rebuilt here as the log of WONDER's 2010 county
 #   population over the 2000 census population in this paper's county file (out/county_analysis.csv), standardized, with the
-#   median for a county missing either. Under the 1%-persist date and the 0.5% date. Same EM as code/252.
+#   median for a county missing either. Under the 1%-persist date and the 0.5% date. Same EM and stopping rule as code/252.
 # Usage: Rscript code/257_table1_rows_em_index_growth.R IN_DIR INDEX_CSV COUNTY_ANALYSIS_CSV OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]; OUT <- a[4]; setFixest_nthreads(4)
@@ -26,7 +26,7 @@ AR <- fread(file.path(I, "arrival_halfyear.csv"))
 k <- 1:9; lfk <- lgamma(k + 1)
 etrunc <- function(mu) { lp <- outer(log(pmax(mu, 1e-10)), k) - matrix(lfk, length(mu), 9, byrow = TRUE)
   lp <- lp - apply(lp, 1, max); p <- exp(lp); drop(p %*% k) / rowSums(p) }
-em <- function(d, rhs, ct, tol = 1e-5, maxit = 60) { d <- copy(d); d[, y := fifelse(supp, 5, dd)]; old <- Inf
+em <- function(d, rhs, ct, tol = 1e-8, maxit = 3000) { d <- copy(d); d[, y := fifelse(supp, 5, dd)]; old <- Inf
   fml <- as.formula(paste("y ~", rhs, "| fips + sy + uy +", ct))
   for (it in 1:maxit) { m <- fepois(fml, d, offset = ~log(wpop), cluster = ~st, notes = FALSE)
     mu <- predict(m, newdata = d); s <- d$supp & !is.na(mu); d[s, y := etrunc(mu[s])]

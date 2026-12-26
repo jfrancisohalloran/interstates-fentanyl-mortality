@@ -1,6 +1,6 @@
 """Figures for the paper, from committed tables only. Static PNGs at 300 dpi in
 out/figures/, in greyscale, with series told apart by line and marker as well as shade. No county counts are shown: take-off dates are
-summarised by state, and everything else is a group rate or a model estimate.
+summarized by state, and everything else is a group rate or a model estimate.
   harder_fig1_timing_by_state.png     dated arrival and county take-off by state, and where the differences sit (127)
   harder_fig2_same_timing.png         fentanyl deaths in connected places against the rest, seven states (126's curves)
   harder_fig3_depth_estimates.png     interstate density and the placebo road across sources and specifications
@@ -162,7 +162,7 @@ def fig3():
             ("Suppressed counts imputed", mi.b, mi_sd, DARK),
             ("Censored likelihood", E("main").b, E("main").se, DARK),
             ("With prior overdose, heroin and Rx deaths", pr.b, pr.se, DARK),
-            ("With ports of entry and suburbanisation", both.b, both.se, DARK),
+            ("With ports of entry and suburbanization", both.b, both.se, DARK),
             ("With social, neighbour and road-time lags", h3.b, h3.se, DARK),
             ("Interstates, placebo road also in", E("with the placebo road").b, E("with the placebo road").se, DARK),
             ("Placebo road, interstates also in", E("with the placebo road", "hp").b, E("with the placebo road", "hp").se, MID),

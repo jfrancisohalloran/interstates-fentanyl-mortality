@@ -44,7 +44,7 @@
 #   T1SIM_MODELS picks the scripts run on each replicate: table1 (77), mech_T (58 test T), event (82), spread (85, then
 #   68 and 69 in fast mode under both onset rules: section 32's null-world check), table1_heroin (77 on the heroin files),
 #   table1_heroin_nofent (77 on heroin without fentanyl: the heroin files minus the heroin-and-fentanyl pair)
-#   early (89, which on the half-year clock sees the arrival dates with 2A's dating error, A + SD x t(4), while the
+#   early (89, which on the half-year clock sees the arrival dates with dating error, A + SD x t(4), while the
 #   deaths follow the dates themselves), virginia (91 on Virginia's counties with their counts unsuppressed, as the
 #   OCME's are), eras (115), placebo (123), volume (132), layer (138) and cartel (174, with T1SIM_CARTEL naming the county cartel file,
 #   for section 47); default the first two.

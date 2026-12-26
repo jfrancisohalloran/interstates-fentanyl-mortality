@@ -6,7 +6,7 @@ make them alike for a reason other than region.
 A draw resamples the states with replacement; a pair within a state carries that state's multiplicity and a pair across a line the
 product of its two states' multiplicities. With a file of county to metropolitan area (fips, cbsa), pairs are also split by whether
 the two counties share one.
-Usage (paper folder, on the cluster): python -I code/240_border_pairs.py OUT_CSV [CBSA_CSV] [DRAWS]
+Usage (paper folder): python -I code/240_border_pairs.py OUT_CSV [CBSA_CSV] [DRAWS]
 Writes means, pair counts and intervals only.
 """
 import importlib.util

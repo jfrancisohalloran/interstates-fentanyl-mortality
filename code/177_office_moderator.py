@@ -1,7 +1,7 @@
 """Section 47, addendum: H4 with DEA's office pies. The division map (180) leaves only 154 frame counties outside Sinaloa
 territory, too few to decide whether the interstate effect is confined to it. Figure 1 of the same DEA map
-(DEA-DCT-DIR-065-15) gives each of 103 offices a pie of cartel shares (out/supply/dea_office_pies_2015.csv, the), and in 37
-of them Sinaloa holds under half. Each county takes the pie of its nearest office (great-circle distance between county
+(DEA-DCT-DIR-065-15) gives each of 103 offices a pie of cartel shares (out/supply/dea_office_pies_2015.csv), and in 37 of
+them Sinaloa holds under half. Each county takes the pie of its nearest office (great-circle distance between county
 representative points, from the 2023 cartographic boundary file; Connecticut's eight pre-2022 counties, which the frame uses,
 from their approximate centres), and S = 1 where Sinaloa holds the largest share of that office's pie, the division map's
 "dominant cartel" rule. Writes 174's layout (fips, division = the nearest office, sinaloa_div = S, the 2008 presence flags

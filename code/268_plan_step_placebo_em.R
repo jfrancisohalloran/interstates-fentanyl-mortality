@@ -43,7 +43,7 @@ etr <- function(mu) { lp <- outer(log(pmax(mu, 1e-10)), k) - matrix(lfk, length(
 etrI <- function(mu, lo, hi) { K <- max(hi - lo); kk <- outer(lo, 0:K, `+`); ok <- kk <= hi
   lp <- kk * log(pmax(mu, 1e-10)) - lgamma(kk + 1); lp[!ok] <- -Inf
   lp <- lp - apply(lp, 1, max); p <- exp(lp); rowSums(p * kk) / rowSums(p) }
-em <- function(d, rhs, extra = "", interval = FALSE, tol = 1e-5, maxit = 60) { x <- copy(d)
+em <- function(d, rhs, extra = "", interval = FALSE, tol = 1e-8, maxit = 3000) { x <- copy(d)
   if (interval) x[, y := (lo + hi) / 2] else x[, y := fifelse(supp, 5, dd)]; old <- Inf
   fml <- as.formula(paste0("y ~ ", rhs, " | fips + sy + uy + year[", CT0, extra, "]"))
   s <- if (interval) x$lo < x$hi else x$supp

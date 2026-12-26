@@ -2,8 +2,8 @@
 # deaths without fentanyl, T40.1 less T40.1 AND T40.4, as in code/77. A suppressed cell lies in [1, 9]; the difference's bounds
 # are [max(0, lo - min(and_hi, hi)), max(0, hi - and_lo)], as in 77 (section 21's rules). The EM treats each count as lying in
 # its own interval [lo, hi]: the E-step replaces it by E[Y | lo <= Y <= hi; mu] under the Poisson mean, the M-step is code/77's
-# model; cells with lo = hi are known. Same model as code/252, started at the midpoint. The AND files were pulled on
-# 2026-12-05; on them code/77 reproduces -0.0211 (SE 0.0315) exactly. Under the 1%-persist date and the 0.5% date.
+# model; cells with lo = hi are known. Same model and stopping rule as code/252, started at the midpoint. The AND files were
+# pulled on 2026-12-05; on them code/77 reproduces -0.0211 (SE 0.0315) exactly. Under the 1%-persist date and the 0.5% date.
 # Usage: Rscript code/259_heroin_placebo_em.R IN_DIR OUT_CSV
 suppressMessages({library(data.table); library(fixest)})
 a <- commandArgs(TRUE); I <- a[1]; OUT <- a[2]; setFixest_nthreads(4)
@@ -26,7 +26,7 @@ etrunc <- function(mu, lo, hi) {   # E[Y | lo <= Y <= hi] for Poisson(mu), row b
   K <- max(hi - lo); kk <- outer(lo, 0:K, `+`); ok <- kk <= hi
   lp <- kk * log(pmax(mu, 1e-10)) - lgamma(kk + 1); lp[!ok] <- -Inf
   lp <- lp - apply(lp, 1, max); p <- exp(lp); rowSums(p * kk) / rowSums(p) }
-em <- function(d, rhs, tol = 1e-5, maxit = 80) { d <- copy(d); d[, y := (lo + hi) / 2]; old <- Inf
+em <- function(d, rhs, tol = 1e-8, maxit = 3000) { d <- copy(d); d[, y := (lo + hi) / 2]; old <- Inf
   fml <- as.formula(paste("y ~", rhs, "| fips + sy + uy +", CT)); s <- d$lo < d$hi
   for (it in 1:maxit) { m <- fepois(fml, d, offset = ~log(wpop), cluster = ~st, notes = FALSE)
     mu <- predict(m, newdata = d); ss <- s & !is.na(mu); v <- etrunc(mu[ss], d$lo[ss], d$hi[ss]); d[ss, y := v]

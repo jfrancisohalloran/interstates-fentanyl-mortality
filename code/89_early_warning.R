@@ -14,7 +14,7 @@
 #   Eb3 = MAE(rest from arrival) - MAE(rest from connected): > 0 if they forecast the rest of the state's rise better than
 #   the labs' date does. lead = mean(arrival - signal(connected)): > 0 if they cross before the labs' date.
 # Writes OUT_CSV. Usage: Rscript 89_early_warning.R IN_DIR OUT_CSV   (ARRIVAL_CLOCK=halfyear for the shared clock;
-#   ARRIVAL_FILE swaps in other dates, as 80's simulation does with dates carrying 2A's dating error)
+#   ARRIVAL_FILE swaps in other dates, as 80's simulation does with dates carrying dating error)
 suppressMessages(library(data.table))
 a <- commandArgs(TRUE); I <- a[1]
 HY <- Sys.getenv("ARRIVAL_CLOCK") == "halfyear"   # half-year arrival dates (arr_p1_persist)

@@ -48,7 +48,7 @@ near = lambda d: np.array(list(d))[T[:, [idx[f] for f in d.values()]].argmin(axi
 c = pd.DataFrame({"fips": fips, "mail_fac": near(IMF), "hub_fac": near(HUB)})
 c = c[c.fips.isin(study)]
 
-a = pd.read_csv(RAW / "arcos_county_year.csv")
+a = pd.read_csv(RAW / "arcos" / "arcos_county_year.csv")
 a = a[a.year <= 2012].groupby("fips").agg(p=("pills_oxy_hydro", "sum"), n=("population_wapo", "sum"))
 pills = np.log(a.p / a.n).rename("pills_log").reset_index()
 c = c.merge(pills, on="fips", how="left")

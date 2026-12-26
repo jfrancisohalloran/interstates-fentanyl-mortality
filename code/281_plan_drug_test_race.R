@@ -4,6 +4,8 @@
 #     state left out in turn, and the difference's error comes from how it moves (the jackknife over states).
 #  2. Do the national estimates hold with racial composition held constant? Year slopes on the 2010 shares of Black and of Hispanic residents
 #     (code/280) join the model.
+# The fits stop as code/252's do. NCH and CHUNK split the states of the first check over several runs: NCH=10 CHUNK=0 leaves out every tenth state
+# from the first, and each run also writes the full fit.
 # Prints and writes estimates only, never counts.
 # Usage:
 #   Rscript code/281_plan_drug_test_race.R states fent|stim|heroin OUT_CSV     one drug, full fit and every state left out
@@ -50,13 +52,13 @@ Ey <- function(mu, lo, hi) { num <- ppois(hi - 1, mu) - ppois(lo - 2, mu); den <
   v <- mu * num / den; bad <- !is.finite(v) | den < 1e-12; v[bad] <- ifelse(mu[bad] < lo[bad], lo[bad], hi[bad]); pmin(pmax(v, lo), hi) }
 fit <- function(d, rhs, sl, tol, start = NULL) { d <- copy(d); if (is.null(start)) d[, y := (lo + hi) / 2] else d[, y := start]
   f <- as.formula(sprintf("y ~ %s + za + zc | fips + st^year + urbrur^year + year[%s]", rhs, sl)); prev <- 9; k0 <- d$lo < d$hi
-  for (i in 1:80) { m <- fepois(f, d, offset = ~log(pop), cluster = ~st, notes = FALSE, warn = FALSE); mu <- predict(m, newdata = d)
+  for (i in 1:3000) { m <- fepois(f, d, offset = ~log(pop), cluster = ~st, notes = FALSE, warn = FALSE); mu <- predict(m, newdata = d)
     k <- k0 & !is.na(mu); d[k, y := Ey(mu[k], lo, hi)]; b <- coef(m)[1]; if (abs(b - prev) < tol) break; prev <- b }
   list(b = unname(b), se = unname(se(m)[1]), it = i, n = nobs(m), y = d$y, counties = uniqueN(d$fips)) }
 
-if (MODE == "states") { d <- build(a[2], "t05", TRUE); F0 <- fit(d, "zp + zm", S3, 1e-5); d[, y0 := F0$y]
+if (MODE == "states") { d <- build(a[2], "t05", TRUE); F0 <- fit(d, "zp + zm", S3, 1e-8); d[, y0 := F0$y]
   R <- list(data.table(left_out = 0L, b = F0$b, se = F0$se, it = F0$it)); print(R[[1]])
-  for (s in sort(unique(d$st))) { e <- d[st != s]; m <- fit(e, "zp + zm", S3, 1e-4, start = e$y0); R[[length(R) + 1]] <- data.table(left_out = s, b = m$b, se = m$se, it = m$it); fwrite(rbindlist(R), a[3]) }
+  for (s in sort(unique(d$st))[(seq_len(uniqueN(d$st)) - 1) %% as.integer(Sys.getenv("NCH", "1")) == as.integer(Sys.getenv("CHUNK", "0"))]) { e <- d[st != s]; m <- fit(e, "zp + zm", S3, 1e-8, start = e$y0); R[[length(R) + 1]] <- data.table(left_out = s, b = m$b, se = m$se, it = m$it); fwrite(rbindlist(R), a[3]) }
   R <- rbindlist(R); cat(a[2], ": full", round(R$b[1], 4), "; states left out", nrow(R) - 1, "; range", round(range(R$b[-1]), 4), "\n") }
 
 if (MODE == "race") { Q <- fread(a[2]); X[Q, `:=`(black = i.black, hispanic = i.hispanic), on = "fips"]; R <- list()
@@ -64,7 +66,7 @@ if (MODE == "race") { Q <- fread(a[2]); X[Q, `:=`(black = i.black, hispanic = i.
                  list("plan, first appearance, three controls", "zp + zm", S3, "t05", TRUE), list("plan, 1% date, three controls", "zp + zm", S3, "t1", TRUE))) {
     d <- build("fent", w[[4]], w[[5]])[!is.na(black)]
     for (v in list(list("without race", ""), list("Black share", ", black"), list("Black and Hispanic shares", ", black, hispanic"))) {
-      m <- fit(d, w[[2]], paste0(w[[3]], v[[2]]), 1e-5)
+      m <- fit(d, w[[2]], paste0(w[[3]], v[[2]]), 1e-8)
       R[[length(R) + 1]] <- data.table(model = w[[1]], race = v[[1]], b = m$b, se = m$se, pct = 100 * (exp(m$b) - 1), counties = m$counties, n = m$n, it = m$it); print(R[[length(R)]], digits = 3) } }
   u <- unique(X[!is.na(black) & !is.na(plan), .(fips, st, interstate, plan, black, hispanic)]); dm <- function(x) x - ave(x, u$st)
   cat("within-state correlations: interstates and Black share", round(cor(dm(u$interstate), dm(u$black)), 2), "; Hispanic", round(cor(dm(u$interstate), dm(u$hispanic)), 2),

@@ -15,9 +15,9 @@ LABEL <- a[7]
 d[, `:=`(t = year)]
 x <- copy(d); x[, y := fifelse(supp, 5, dd)]; old <- Inf
 fml <- as.formula(paste0("y ~ i(t, plan47, ref = 2010) + hubp + mp + cp | fips + sy + uy + year[", CT0, ", p_od, p_her, p_rx, l50, grow]"))
-for (it in 1:60) { m <- fepois(fml, x, offset = ~log(wpop), cluster = ~st, notes = FALSE)
+for (it in 1:3000) { m <- fepois(fml, x, offset = ~log(wpop), cluster = ~st, notes = FALSE)
   mu <- predict(m, newdata = x); s <- x$supp & !is.na(mu); x[s, y := etrunc(mu[s])]
-  b <- coef(m)[1]; if (abs(b - old) < 1e-5) break; old <- b }
+  b <- coef(m)[1]; if (abs(b - old) < 1e-8) break; old <- b }
 ct <- coeftable(m); k <- grep("^t::", rownames(ct))
 R <- data.table(outcome = LABEL, year = as.integer(sub("^t::([0-9]+):plan47$", "\\1", rownames(ct)[k])), b = ct[k, 1], se = ct[k, 2], n = nobs(m))
 R <- rbind(data.table(outcome = LABEL, year = 2010L, b = 0, se = NA_real_, n = nobs(m)), R)

@@ -32,13 +32,13 @@ cen <- cen[, .(fips = as.integer(fips), p50 = suppressWarnings(as.numeric(pop195
 cen[fips == 12025, fips := 12086L]
 X <- merge(merge(X, P, by = "fips"), cen, by = "fips", all.x = TRUE)
 CT0 <- "econ_distress, rx_log, ntl, urban, density"
-em <- function(d, rhs, extra = "", tol = 1e-4, maxit = 40) { x <- copy(d); x[, y := fifelse(supp, 5, dd)]; old <- Inf
+em <- function(d, rhs, extra = "", tol = 1e-8, maxit = 3000) { x <- copy(d); x[, y := fifelse(supp, 5, dd)]; old <- Inf
   fml <- as.formula(paste0("y ~ ", rhs, " | fips + sy + uy + year[", CT0, extra, "]"))
   for (it in 1:maxit) { m <- fepois(fml, x, offset = ~log(wpop), cluster = ~st, notes = FALSE)
     mu <- predict(m, newdata = x); s <- x$supp & !is.na(mu); x[s, y := etrunc(mu[s])]
     b <- coef(m)[1]; if (abs(b - old) < tol) break; old <- b }
   coef(m)[1] }
-emm <- function(d, rhs, extra = "", tol = 1e-4, maxit = 40) { x <- copy(d); x[, y := fifelse(supp, 5, dd)]; old <- Inf
+emm <- function(d, rhs, extra = "", tol = 1e-8, maxit = 3000) { x <- copy(d); x[, y := fifelse(supp, 5, dd)]; old <- Inf
   fml <- as.formula(paste0("y ~ ", rhs, " | fips + sy + uy + year[", CT0, extra, "]"))
   for (it in 1:maxit) { m <- fepois(fml, x, offset = ~log(wpop), cluster = ~st, notes = FALSE)
     mu <- predict(m, newdata = x); s <- x$supp & !is.na(mu); x[s, y := etrunc(mu[s])]

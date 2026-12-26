@@ -247,7 +247,7 @@ def slopes():
         lp, dz = np.log(p["pop"].to_numpy()), p.dens_z.to_numpy()
         res = {}
         for k in ("novel", "other"):
-            m = sm.GLM(n[k].to_numpy(), np.column_stack([np.ones(len(p)), dz, lp]), family=sm.families.Poisson(), offset=lp).fit(cov_type="HC1")
+            m = sm.GLM(n[k].to_numpy(), np.column_stack([np.ones(len(p)), dz, lp]), family=sm.families.Poisson(), offset=lp).fit(cov_type="HC0")
             res[k] = (m.params[1], m.bse[1])
         t = np.r_[np.ones(len(p)), np.zeros(len(p))]; D, L = np.r_[dz, dz], np.r_[lp, lp]
         m = sm.GLM(np.r_[n.novel, n.other], np.column_stack([np.ones(len(t)), t, D, t * D, L, t * L]), family=sm.families.Poisson(),

@@ -1,5 +1,6 @@
 # The 1947-plan estimate at first appearance (code/263), refitted from the Methods text with a separate data assembly and E-step,
 # and weighted by 2013 population. Checks code/263 and shows how far a second weighting moves it (the offset already weights by population). Prints no counts.
+# The fits stop as code/252's do.
 # Usage: Rscript code/277_plan_refit_weighted.R rows out/halfyear/plan_refit_weighted.csv
 suppressMessages({library(data.table); library(fixest)}); setFixest_nthreads(3)
 a <- commandArgs(TRUE); MODE <- a[1]; OUT <- a[2]; I <- "data/mechanism_inputs"
@@ -23,10 +24,10 @@ D <- D[is.finite(l50) & complete.cases(D[, .(plan, mkt, mail, courier, e1, e2, e
 D[, `:=`(zi = interstate * share, zp = plan * share, zm = mkt * share, za = mail * share, zc = courier * share)]
 cat("counties", uniqueN(D$fips), " SD of plan across counties", round(sd(unique(D[, .(fips, plan)])$plan), 3), "\n")
 Ec <- function(mu) mu * (ppois(8, mu)) / (ppois(9, mu) - ppois(0, mu)) # E[y | 1..9] = mu P(0..8) / P(1..9)
-fit <- function(d, rhs, full, w = NULL, tol = 1e-5) { d <- copy(d); d[, y := fifelse(hid, 5, n)]
+fit <- function(d, rhs, full, w = NULL, tol = 1e-8) { d <- copy(d); d[, y := fifelse(hid, 5, n)]
   sl <- paste0("econ_distress, rx_log, ntl, urban, density", if (full) ", e1, e2, e3, l50, gr" else "")
   f <- as.formula(sprintf("y ~ %s + za + zc | fips + st^year + urbrur^year + year[%s]", rhs, sl)); prev <- 9
-  for (i in 1:80) { m <- fepois(f, d, offset = ~log(pop), weights = w, cluster = ~st, notes = FALSE, warn = FALSE); mu <- predict(m, newdata = d)
+  for (i in 1:3000) { m <- fepois(f, d, offset = ~log(pop), weights = w, cluster = ~st, notes = FALSE, warn = FALSE); mu <- predict(m, newdata = d)
     k <- d$hid & !is.na(mu); d[k, y := fifelse(mu[k] < 1e-8, 1, Ec(mu[k]))]; b <- coef(m)[1]; if (abs(b - prev) < tol) break; prev <- b }
   c(b = unname(b), se = unname(se(m)[1]), it = i) }
 if (MODE == "rows") { t0 <- Sys.time()
@@ -35,9 +36,9 @@ if (MODE == "rows") { t0 <- Sys.time()
     data.table(row = "plan, three controls, weighted by 2013 population", t(fit(W, "zp + zm", TRUE, ~w13))),
     data.table(row = "plan with interstate beside it, three controls", t(fit(D, "zp + zi + zm", TRUE))))
   print(R, digits = 4); fwrite(R, OUT); print(Sys.time() - t0) }
-if (MODE == "loso") { R <- rbindlist(lapply(sort(unique(D$st)), function(s) data.table(left_out = s, t(fit(D[st != s], "zp + zm", TRUE, tol = 1e-4)))))
+if (MODE == "loso") { R <- rbindlist(lapply(sort(unique(D$st)), function(s) data.table(left_out = s, t(fit(D[st != s], "zp + zm", TRUE)))))
   fwrite(R, OUT); print(R[order(b)][c(1:4, .N - 2:0)], digits = 3) }
 if (MODE == "boot") { set.seed(as.integer(a[3])); S <- unique(D$st); B <- as.integer(a[4])
   R <- rbindlist(lapply(1:B, function(r) { q <- sample(S, replace = TRUE)
-    e <- rbindlist(lapply(seq_along(q), function(j) D[st == q[j]][, `:=`(fips = fips * 100L + j, st = st * 100L + j)])); data.table(rep = r, t(fit(e, "zp + zm", TRUE, tol = 1e-4))) }))
+    e <- rbindlist(lapply(seq_along(q), function(j) D[st == q[j]][, `:=`(fips = fips * 100L + j, st = st * 100L + j)])); data.table(rep = r, t(fit(e, "zp + zm", TRUE))) }))
   fwrite(R, OUT); cat("bootstrap SD", round(sd(R$b), 4), " 2.5-97.5%", round(quantile(R$b, c(.025, .975)), 3), "\n") }

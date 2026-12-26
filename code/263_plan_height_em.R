@@ -1,6 +1,6 @@
 # Does the 1947 interstate plan, drawn before construction, predict how high fentanyl deaths ran after arrival, and does that
-# run through what gathered along the routes before fentanyl? Same censored-likelihood EM and controls as code/252 and
-# code/255, at the paper's 1%-persist date.
+# run through what gathered along the routes before fentanyl? Same censored-likelihood EM, stopping rule and controls as
+# code/252 and code/255, at the paper's 1%-persist date.
 # Predictions: the plan x post term is above zero; it
 # shrinks when the named drug markets of 2007 x post are held, when year slopes on 2010-2013 overdose, heroin and prescription
 # death rates are held, and when year slopes on log 1950 population and growth since 1950 are held. Shrinking by a third or more
@@ -45,7 +45,7 @@ CT0 <- "econ_distress, rx_log, ntl, urban, density"
 k <- 1:9; lfk <- lgamma(k + 1)
 etrunc <- function(mu) { lp <- outer(log(pmax(mu, 1e-10)), k) - matrix(lfk, length(mu), 9, byrow = TRUE)
   lp <- lp - apply(lp, 1, max); p <- exp(lp); drop(p %*% k) / rowSums(p) }
-em <- function(rhs, extra = "", tol = 1e-5, maxit = 60) { x <- copy(d); x[, y := fifelse(supp, 5, dd)]; old <- Inf
+em <- function(rhs, extra = "", tol = 1e-8, maxit = 3000) { x <- copy(d); x[, y := fifelse(supp, 5, dd)]; old <- Inf
   fml <- as.formula(paste0("y ~ ", rhs, " | fips + sy + uy + year[", CT0, extra, "]"))
   for (it in 1:maxit) { m <- fepois(fml, x, offset = ~log(wpop), cluster = ~st, notes = FALSE)
     mu <- predict(m, newdata = x); s <- x$supp & !is.na(mu); x[s, y := etrunc(mu[s])]

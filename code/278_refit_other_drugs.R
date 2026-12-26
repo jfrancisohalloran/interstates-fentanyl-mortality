@@ -2,6 +2,7 @@
 # assembly and E-step. Checks code/268's row (c) and code/263 run on psychostimulants, and code/274's yearly profile.
 # E-step in closed form: for Poisson(mu), E[Y | lo <= Y <= hi] = mu * P(lo-1 <= Y <= hi-1) / P(lo <= Y <= hi).
 # Heroin without fentanyl is heroin deaths (T40.1) less those also coded T40.4; when either is suppressed the difference is an interval.
+# The fits stop as code/252's do; the yearly profile watches all of its yearly coefficients.
 # Prints and writes estimates only, never counts.
 # Usage: Rscript code/278_refit_other_drugs.R heroin|stim OUT_CSV
 suppressMessages({library(data.table); library(fixest)}); setFixest_nthreads(3)
@@ -31,10 +32,10 @@ D <- D[is.finite(l50) & complete.cases(D[, .(plan, mkt, mail, courier, e1, e2, e
 cat(WHAT, ": counties", uniqueN(D$fips), " rows", nrow(D), " share with an interval", round(D[, mean(lo < hi)], 3), "\n")
 Ey <- function(mu, lo, hi) { num <- ppois(hi - 1, mu) - ppois(lo - 2, mu); den <- ppois(hi, mu) - ppois(lo - 1, mu)
   v <- mu * num / den; bad <- !is.finite(v) | den < 1e-12; v[bad] <- ifelse(mu[bad] < lo[bad], lo[bad], hi[bad]); pmin(pmax(v, lo), hi) }
-fit <- function(d, rhs, full, track, tol = 1e-5) { d <- copy(d); d[, y := (lo + hi) / 2]
+fit <- function(d, rhs, full, track, tol = 1e-8) { d <- copy(d); d[, y := (lo + hi) / 2]
   sl <- paste0("econ_distress, rx_log, ntl, urban, density", if (full) ", e1, e2, e3, l50, gr" else "")
   f <- as.formula(sprintf("y ~ %s + za + zc | fips + st^year + urbrur^year + year[%s]", rhs, sl)); prev <- 9; k0 <- d$lo < d$hi
-  for (i in 1:80) { m <- fepois(f, d, offset = ~log(pop), cluster = ~st, notes = FALSE, warn = FALSE); mu <- predict(m, newdata = d)
+  for (i in 1:3000) { m <- fepois(f, d, offset = ~log(pop), cluster = ~st, notes = FALSE, warn = FALSE); mu <- predict(m, newdata = d)
     k <- k0 & !is.na(mu); d[k, y := Ey(mu[k], lo, hi)]; b <- coef(m)[track]; if (max(abs(b - prev)) < tol) break; prev <- b }
   attr(m, "it") <- i; m }
 R <- list()
@@ -44,6 +45,6 @@ for (ck in c("t05", "t1")) { d <- D[!is.na(get(ck))]; d[, share := pmax(0, pmin(
     R[[length(R) + 1]] <- data.table(outcome = WHAT, clock = ck, controls = if (full) "three pre-fentanyl" else "main", term = "plan x share after", b = coef(m)[["zp"]], se = se(m)[["zp"]], n = nobs(m), it = attr(m, "it"))
     print(R[[length(R)]], digits = 3) } }
 if (WHAT == "stim") { d <- D[!is.na(t05)]; d[, share := pmax(0, pmin(1, year + 1 - t05))]; d[, `:=`(zm = mkt * share, za = mail * share, zc = courier * share)]
-  m <- fit(d, "i(year, plan, ref = 2010) + zm", TRUE, paste0("year::", 2011:2024, ":plan"), 1e-4); ct <- coeftable(m); i <- grep(":plan$", rownames(ct))
+  m <- fit(d, "i(year, plan, ref = 2010) + zm", TRUE, paste0("year::", 2011:2024, ":plan")); ct <- coeftable(m); i <- grep(":plan$", rownames(ct))
   R[[length(R) + 1]] <- data.table(outcome = WHAT, clock = "calendar", controls = "three pre-fentanyl", term = rownames(ct)[i], b = ct[i, 1], se = ct[i, 2], n = nobs(m), it = attr(m, "it")) }
 R <- rbindlist(R); fwrite(R, OUT); print(R, digits = 3)

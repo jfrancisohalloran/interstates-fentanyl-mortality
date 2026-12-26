@@ -44,7 +44,7 @@ for s in ["TN", "KY", "WI", "MN", "MD"]:
     keep = (p.place.map(PL).notna() & p.place.map(P50).gt(0)).to_numpy()
     Y, E = z["Y"][keep], z["E"][keep]; t = np.floor(z["t"]).astype(int); p = p[keep].reset_index(drop=True)
     v = p.place.map(PL).to_numpy(float); plan = (v - v.mean()) / v.std()
-    l50 = np.log(p.place.map(P50).to_numpy(float)); grow = np.log(p["pop"].to_numpy(float)) - l50
+    l50 = np.log(p.place.map(P50).to_numpy(float))   # growth since 1950 is log population less this, so with both in the model it is held constant too
     nf = bl.before[s].unstack()
     have = [y for y in LATE if y in nf.columns]
     if len(have) < len(LATE):
@@ -56,13 +56,13 @@ for s in ["TN", "KY", "WI", "MN", "MD"]:
     late = np.isin(t, LATE)
     fen = Y[:, late].sum(1); off = np.log(E[:, late].sum(1))
     non = nf.reindex(index=p.place, columns=LATE).fillna(0).sum(1).to_numpy()
-    X = np.column_stack([np.ones(len(p)), plan, np.log(p["pop"]), prior, FR.reindex(p.place).to_numpy(float), l50, grow])
+    X = np.column_stack([np.ones(len(p)), plan, np.log(p["pop"]), prior, FR.reindex(p.place).to_numpy(float), l50])
     ok = np.isfinite(X).all(1)
     for name, fit in (("fentanyl deaths", lambda: sm.GLM(fen[ok], X[ok], family=sm.families.Poisson(), offset=off[ok])),
                       ("drug deaths without fentanyl", lambda: sm.GLM(non[ok], X[ok], family=sm.families.Poisson(), offset=off[ok])),
                       ("fentanyl share of drug deaths", lambda: sm.GLM(np.column_stack([fen, non])[ok & (fen + non > 0)], X[ok & (fen + non > 0)],
                                                                         family=sm.families.Binomial()))):
-        m = fit().fit(cov_type="HC1")
+        m = fit().fit(cov_type="HC0")
         rows.append(dict(source=s, outcome=name, b=m.params[1], se=m.bse[1], n=int(m.nobs), fen=int(fen[ok].sum()), non=int(non[ok].sum())))
 r = pd.DataFrame(rows)
 for name in r.outcome.unique():

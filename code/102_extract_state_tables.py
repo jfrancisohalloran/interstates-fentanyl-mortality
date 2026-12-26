@@ -1,7 +1,7 @@
 """Published overdose-death tables of four states, as tidy place-by-year counts for section 35's unsuppressed checks:
 Massachusetts towns, and Minnesota, Maryland and Ohio counties, read from the state health departments' PDF and Word files.
 
-Sources, all in data/raw/state_od/ST/ (git-ignored; each NOTES.md gives URLs, checksums, definitions and edition changes):
+Sources, all in data/raw/state_od/ST/ (README.txt gives their addresses):
 - MA, Department of Public Health: opioid-related overdose deaths (all intents) by city/town of residence (Table 1, MA
   residents) and of death occurrence (Table 2); editions of Feb 2018 (2012-2016, residence only), Feb 2019, Feb 2020,
   Dec 2023 and Jun 2024 (2016-2023). Case definition: a broad ICD-10 list until May 2019, CDC's from Aug 2019.

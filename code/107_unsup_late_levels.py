@@ -78,7 +78,9 @@ for s in (["TN", "VA", "WI", "KY", "MN", "MD"] if PLAN or RACE else ["TN", "VA",
         keep = (p.place.map(PL).notna() & p.place.map(P50).gt(0)).to_numpy()
         z = {**z, "Y": z["Y"][keep], "E": z["E"][keep]}; p = p[keep].reset_index(drop=True)
         v = p.place.map(PL).to_numpy(float); p["dens_z"] = (v - v.mean()) / v.std()
-        g50 = np.column_stack([np.log(p.place.map(P50).to_numpy(float)), np.log(p["pop"].to_numpy(float)) - np.log(p.place.map(P50).to_numpy(float))])
+        # log 1950 population. Growth since 1950 is log population less this, so with both in the model it is held constant too; as a third column
+        # it would make the matrix singular and the errors inexact
+        g50 = np.log(p.place.map(P50).to_numpy(float))
     late = np.isin(yr, [2018, 2019, 2020] if s == "INlab" else LATE)
     pre = [y for y in range(2005, 2024) if y + 1 <= p.arrival.iloc[0]]
     b = bl.before[s].unstack().reindex(index=p.place, columns=pre)
@@ -99,9 +101,9 @@ for s in (["TN", "VA", "WI", "KY", "MN", "MD"] if PLAN or RACE else ["TN", "VA",
                             + ([g50] if ctl.endswith("1950") else []) + ([RC.reindex(p.place).to_numpy(float)] if ctl.endswith("race") else []))
         if s == "INlab":
             ok = tot > 0
-            m = sm.GLM(np.column_stack([y, tot - y])[ok], X[ok], family=sm.families.Binomial()).fit(cov_type="HC1")
+            m = sm.GLM(np.column_stack([y, tot - y])[ok], X[ok], family=sm.families.Binomial()).fit(cov_type="HC0")
         else:
-            m = sm.GLM(y, X, family=sm.families.Poisson(), offset=off).fit(cov_type="HC1")
+            m = sm.GLM(y, X, family=sm.families.Poisson(), offset=off).fit(cov_type="HC0")
         rows.append(dict(source=s, controls=ctl, b=m.params[1], se=m.bse[1], b_prior=m.params[3] if ctl not in ("none", "more") else np.nan,
                          b_highway=m.params[-1] if ctl.endswith("highway") else np.nan, se_highway=m.bse[-1] if ctl.endswith("highway") else np.nan,
                          n=int(m.nobs), r_density_prior=np.corrcoef(p.dens_z, prior)[0, 1]))

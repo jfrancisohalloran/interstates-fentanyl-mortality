@@ -46,7 +46,8 @@ Wn <- matrix(0, n, n); Wn[cbind(match(nb$i, ids), match(nb$j, ids))] <- 1; Wn <-
 cp0 <- fread(a[4], colClasses = c(STATEFP = "character", COUNTYFP = "character"))[, .(fips = as.integer(paste0(STATEFP, COUNTYFP)), LATITUDE, LONGITUDE)]
 cp0 <- cp0[match(ids, fips)]; la <- cp0$LATITUDE * pi / 180; lo <- cp0$LONGITUDE * pi / 180
 Dk <- 6371 * acos(pmin(outer(sin(la), sin(la)) + outer(cos(la), cos(la)) * cos(outer(lo, lo, "-")), 1))   # matrix first: pmin keeps its dim
-Wd <- ifelse(Dk > 0 & Dk <= 300, 1 / Dk, 0); Wd[is.na(Wd)] <- 0; Wd <- rown(Wd); rm(Dk)
+# Rounding gives some counties a tiny distance to themselves, so each county's weight on itself is set to zero.
+Wd <- ifelse(Dk > 0 & Dk <= 300, 1 / Dk, 0); Wd[is.na(Wd)] <- 0; diag(Wd) <- 0; Wd <- rown(Wd); rm(Dk)
 Tm <- matrix(readBin(file.path(SP, "T.bin"), "numeric", n * n, size = 4), n, n, byrow = TRUE)
 Wr <- sweep(exp(-Tm / 120), 2, cn$pop2013, `*`); diag(Wr) <- 0; Wr[!is.finite(Wr)] <- 0; Wr <- rown(Wr); rm(Tm)
 lagdt <- function(W, nm) data.table(fips = rep(ids, length(yrs)), year = rep(yrs + 1L, each = n), v = log1p(as.vector(W %*% Rm)))[, setnames(.SD, "v", nm)]

@@ -68,13 +68,13 @@ for s, drugs in S.items():
     keep = (p.place.map(PL).notna() & p.place.map(P50).gt(0)).to_numpy()
     E = z["E"][keep]; t = np.floor(z["t"]).astype(int); p = p[keep].reset_index(drop=True)
     v = p.place.map(PL).to_numpy(float); plan = (v - v.mean()) / v.std()
-    l50 = np.log(p.place.map(P50).to_numpy(float)); grow = np.log(p["pop"].to_numpy(float)) - l50
+    l50 = np.log(p.place.map(P50).to_numpy(float))   # growth since 1950 is log population less this, so with both in the model it is held constant too
     nf = bl.before[s].unstack()
     pre = [y for y in range(2005, 2024) if y + 1 <= p.arrival.iloc[0]]
     b = nf.reindex(index=p.place, columns=pre); yrs = b.notna().any().sum()
     prior = np.log1p(b.fillna(0).sum(axis=1).to_numpy() / (p["pop"].to_numpy() / 1e5 * max(yrs, 1)))
     off = np.log(E[:, np.isin(t, LATE)].sum(1))
-    X = np.column_stack([np.ones(len(p)), plan, np.log(p["pop"]), prior, FR.reindex(p.place).to_numpy(float), l50, grow])
+    X = np.column_stack([np.ones(len(p)), plan, np.log(p["pop"]), prior, FR.reindex(p.place).to_numpy(float), l50])
     for drug, ser in drugs.items():
         u = ser.unstack()
         have = [y for y in LATE if y in u.columns]
@@ -83,7 +83,7 @@ for s, drugs in S.items():
         y = u.reindex(index=p.place, columns=LATE)
         ok = np.isfinite(X).all(1) & y.notna().all(axis=1).to_numpy()
         yy = y.fillna(0).sum(axis=1).to_numpy()
-        m = sm.GLM(yy[ok], X[ok], family=sm.families.Poisson(), offset=off[ok]).fit(cov_type="HC1")
+        m = sm.GLM(yy[ok], X[ok], family=sm.families.Poisson(), offset=off[ok]).fit(cov_type="HC0")
         rows.append(dict(source=s, drug=drug, b=m.params[1], se=m.bse[1], n=int(m.nobs), deaths=int(round(yy[ok].sum()))))
 r = pd.DataFrame(rows)
 for drug in r.drug.unique():
