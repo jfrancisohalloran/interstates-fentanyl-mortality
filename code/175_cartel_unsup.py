@@ -2,7 +2,7 @@
 States with county counts and no suppression (TN, VA, WI, KY, MN, MD), with 134's setup. Moderators from the cartel coding (CARTEL_CSV):
 S, the county's DEA field division is Sinaloa-dominated on DEA's July 2015 map; P, the Sinaloa Federation is present on NDIC's April 2008 maps.
   levels   fentanyl deaths in 2021-23 on interstate density (SD within the state), log population and urbanicity, then also prior drug deaths;
-           HC0 SEs; pooled by inverse variance within S and within the rest, with their difference. Where a division holds a whole state, S compares
+           HC1 SEs; pooled by inverse variance within S and within the rest, with their difference. Where a division holds a whole state, S compares
            states, so with six states the comparison is between at most six; a state split between divisions also gets density x S inside it.
            Then P, and density x P, in the same model: does the interstate gradient survive presence, and does presence moderate it?
   change   yearly fentanyl deaths with place and year effects and log exposure as offset, on density x post, then with P x post and density x P x
@@ -51,7 +51,7 @@ for s in ["TN", "VA", "WI", "KY", "MN", "MD"]:
     S_state = float(np.nanmean(Sv)); split = np.nanmin(Sv) != np.nanmax(Sv)
     dens = p.dens_z.to_numpy(float); lpop = np.log(p["pop"].to_numpy(float)); urban = FR.reindex(p.place).urban.to_numpy(float)
     late = np.isin(yr, [2021, 2022, 2023]); y, off = z["Y"][:, late].sum(1), np.log(z["E"][:, late].sum(1))
-    glm = lambda X: sm.GLM(y, X, family=sm.families.Poisson(), offset=off).fit(cov_type="HC0")
+    glm = lambda X: ss.hc1(sm.GLM(y, X, family=sm.families.Poisson(), offset=off))
     for ctl in ("size+urban", "prior"):
         X = pd.DataFrame({"const": 1., "dens": dens, "lpop": lpop, "urban": urban})
         if ctl == "prior":

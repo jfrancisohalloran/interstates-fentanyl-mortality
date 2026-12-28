@@ -2,7 +2,7 @@
 134_volume_levels.py: one Poisson model with state effects of each county's fentanyl deaths in 2016-17, 2018-20 and 2021-23
 on its layer group (county_layer.csv: conn, near; the reference is the far half of counties with no interstate; the three hub
 counties in these states are kept apart as their own group and shouldn't be read), with log population and urbanicity, then
-prior drug deaths, then all controls, then population deciles. HC0 SEs. L2 is conn > far; L3 is near = far. There's no
+prior drug deaths, then all controls, then population deciles. HC1 SEs. L2 is conn > far; L3 is near = far. There's no
 placebo outcome in these counts.
 Writes out/halfyear/layer_levels.csv.
 Usage (repo root):  python code/139_layer_levels.py
@@ -40,7 +40,7 @@ for w in WIN:
     for ctl, C in (("size_urban", ["lpop", "urban"]), ("prior", ["lpop", "urban", "prior"]), ("all", ["lpop", "urban", "prior", "econ_distress", "rx_log", "ntl", "density"]), ("deciles", ["lpop", "urban", "prior", "econ_distress", "rx_log", "ntl", "density"])):
         X = pd.concat([d[["hub", "conn", "near"] + C], pd.get_dummies(d.source, drop_first=True).astype(float)] + ([pd.get_dummies(d.pdec, prefix="pd", drop_first=True).astype(float)] if ctl == "deciles" else []), axis=1).astype(float)
         X.insert(0, "const", 1.)
-        f = sm.GLM(d.y, X, family=sm.families.Poisson(), offset=d.off).fit(cov_type="HC0")
+        f = ss.hc1(sm.GLM(d.y, X, family=sm.families.Poisson(), offset=d.off))
         V = f.cov_params()
         for t in ("hub", "conn", "near"):
             rows.append(dict(window=w, controls=ctl, term=t, b=f.params[t], se=f.bse[t], n=len(d)))

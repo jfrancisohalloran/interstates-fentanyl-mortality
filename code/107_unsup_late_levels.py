@@ -2,11 +2,11 @@
 fentanyl deaths in 2021-2023, when every place is on the plateau, on its interstate density (SD units within the source),
 controlling for log population and for its log rate of drug deaths without fentanyl before the arrival date (the
 before-measures of 105_unsup_baseline.py; Virginia's are WONDER's 2010-2013 overdose deaths, suppressed years at 5).
-Exposure: population x 3 years; robust SEs. Indiana's labs: a binomial regression of each county's fentanyl cases in
-2018-2020 out of its cases, controlling for its heroin share of cases before 2015. Each model is also fitted without the
-prior-deaths control, and with more controls: for counties, Table 1's (frame.csv's economic distress, log opioid prescribing,
-night lights, urbanicity and population density); for towns and ZIP areas, log distance from the centre (or from the nearest
-big town); and, for counties, the same plus the placebo road (other limited-access highways, 122_county_roads.py). Pooled by
+Exposure: population x 3 years; HC1 SEs. Indiana's labs: a binomial regression of each county's fentanyl cases in 2018-2020
+out of its cases, controlling for its heroin share of cases before 2015. Each model is also fitted without the prior-deaths
+control, and with more controls: for counties, Table 1's (frame.csv's economic distress, log opioid prescribing, night
+lights, urbanicity and population density); for towns and ZIP areas, log distance from the centre (or from the nearest big
+town); and, for counties, the same plus the placebo road (other limited-access highways, 122_county_roads.py). Pooled by
 inverse variance: counties and towns across a state (TN, VA, CT), and ZIP areas within a county (Cook, San Diego, Milwaukee).
 Writes out/halfyear/unsup_late_levels.csv.
 Usage (repo root):  python -I code/107_unsup_late_levels.py
@@ -101,9 +101,9 @@ for s in (["TN", "VA", "WI", "KY", "MN", "MD"] if PLAN or RACE else ["TN", "VA",
                             + ([g50] if ctl.endswith("1950") else []) + ([RC.reindex(p.place).to_numpy(float)] if ctl.endswith("race") else []))
         if s == "INlab":
             ok = tot > 0
-            m = sm.GLM(np.column_stack([y, tot - y])[ok], X[ok], family=sm.families.Binomial()).fit(cov_type="HC0")
+            m = ss.hc1(sm.GLM(np.column_stack([y, tot - y])[ok], X[ok], family=sm.families.Binomial()))
         else:
-            m = sm.GLM(y, X, family=sm.families.Poisson(), offset=off).fit(cov_type="HC0")
+            m = ss.hc1(sm.GLM(y, X, family=sm.families.Poisson(), offset=off))
         rows.append(dict(source=s, controls=ctl, b=m.params[1], se=m.bse[1], b_prior=m.params[3] if ctl not in ("none", "more") else np.nan,
                          b_highway=m.params[-1] if ctl.endswith("highway") else np.nan, se_highway=m.bse[-1] if ctl.endswith("highway") else np.nan,
                          n=int(m.nobs), r_density_prior=np.corrcoef(p.dens_z, prior)[0, 1]))

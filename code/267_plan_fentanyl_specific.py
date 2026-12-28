@@ -2,7 +2,7 @@
 sources with complete counts and a drug-death series without fentanyl after arrival (TN, KY, WI, MN, MD; Virginia's series
 stops in 2013), within each state, three Poisson or binomial regressions in 2021-2023, each on the 1947 plan (standardised
 within the source) with code/107's "prior+more+1950" controls (log population, log prior drug deaths without fentanyl, Table
-1's controls, log 1950 population and growth since 1950), robust SEs, pooled by inverse variance: (1) fentanyl deaths
+1's controls, log 1950 population and growth since 1950), HC1 SEs, pooled by inverse variance: (1) fentanyl deaths
 (code/107's outcome, for reference); (2) drug deaths without fentanyl; (3) fentanyl's share of drug deaths (binomial:
 fentanyl deaths out of all drug deaths).
 Predictions: if the routes' extra is a fentanyl supply that is denser or more lethal there, (1) is above
@@ -62,7 +62,7 @@ for s in ["TN", "KY", "WI", "MN", "MD"]:
                       ("drug deaths without fentanyl", lambda: sm.GLM(non[ok], X[ok], family=sm.families.Poisson(), offset=off[ok])),
                       ("fentanyl share of drug deaths", lambda: sm.GLM(np.column_stack([fen, non])[ok & (fen + non > 0)], X[ok & (fen + non > 0)],
                                                                         family=sm.families.Binomial()))):
-        m = fit().fit(cov_type="HC0")
+        m = ss.hc1(fit())
         rows.append(dict(source=s, outcome=name, b=m.params[1], se=m.bse[1], n=int(m.nobs), fen=int(fen[ok].sum()), non=int(non[ok].sum())))
 r = pd.DataFrame(rows)
 for name in r.outcome.unique():

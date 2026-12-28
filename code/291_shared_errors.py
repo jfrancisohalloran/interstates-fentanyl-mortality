@@ -16,8 +16,7 @@ Each row of the output gives the printed standard error, the four with shared er
 largest. The column chance gives every state a random sign, or every place where the model treats places as independent. That keeps what the
 places of one state share and breaks what states share. It is the share of 9,999 such draws in which the largest addition is at least as large
 as the real one.
-The robust errors of the 2021-2023 death rates (HC0) have no factor for small samples. The columns b_corrected and se_corrected give each of
-those estimates with the usual factor n / (n - k), which makes the errors HC1, and the pools with weights from the corrected errors.
+The robust errors of the 2021-2023 death rates carry the usual factor for small samples, n / (n - k) (HC1), from code/107.
 The simulated worlds of code/80 draw each county on its own, so they hold no error that states share. Where the results of code/253 and
 code/266 are there, a second table asks how many simulated estimates would reach the real one if each also carried the variance that sharing
 adds: the simulated values are stretched about the mean of their world.
@@ -80,10 +79,10 @@ def errors(v, D, group, cutoffs, factor=1.0):
 rows = []
 
 
-def add(part, model, places, b, se, near, cutoffs, chance=np.nan, largest=None, corrected=(np.nan, np.nan)):
+def add(part, model, places, b, se, near, cutoffs, chance=np.nan, largest=None):
     top = max([se, *near]) if largest is None else largest
     rows.append(dict(part=part, model=model, places=places, b=b, se=se, **{f"se_{i + 1}": x for i, x in enumerate(near)}, cutoffs_km="; ".join(map(str, cutoffs)),
-                     largest=top, grows=top / se, low=b - 1.96 * top, high=b + 1.96 * top, chance=chance, b_corrected=corrected[0], se_corrected=corrected[1]))
+                     largest=top, grows=top / se, low=b - 1.96 * top, high=b + 1.96 * top, chance=chance))
 
 
 # national models
@@ -146,23 +145,20 @@ for part, pools, kept in (
             continue
         v = pd.Series((np.asarray(m.model.exog) * np.asarray(m.resid_response)[:, None]) @ np.asarray(m.normalized_cov_params)[:, j]).groupby(place).sum()
         n, x = m.model.exog.shape; g = len(v); b, printed = np.asarray(m.params)[j], np.asarray(m.bse)[j]
-        factor = g / (g - 1) * (n - 1) / (n - x) if n > g else 1.   # errors clustered by place have the usual factor, and HC0 has none
+        factor = g / (g - 1) * (n - 1) / (n - x) if n > g else n / (n - x)   # the factor of errors clustered by place, and of HC1
         q = pc[pc.source == s].set_index("place").reindex(v.index) if s in ("CT", *ZIPS) else None
         se, near, chance = errors(v, between(v.index) if q is None else km(q.lat, q.lon), v.index, NEAR[s], factor)
         assert abs(se / printed - 1) < 1e-4, (part, s, ctl, se, printed)   # the fits stop a hair short of their maximum
-        full = se if n > g else se * np.sqrt(n / (n - x))
-        done[s, ctl] = (g, b, se, near, full)
-        add("unsuppressed", f"{part}, {CONTROLS[ctl]}, {s}", g, b, se, near, NEAR[s], chance, corrected=(b, full))
+        done[s, ctl] = (g, b, se, near)
+        add("unsuppressed", f"{part}, {CONTROLS[ctl]}, {s}", g, b, se, near, NEAR[s], chance)
     for pool, members in pools.items():
         for ctl in dict.fromkeys(c for _, c in done):
             z = [done[s, ctl] for s in members if (s, ctl) in done]
             if len(z) < 2:
                 continue
             w = np.array([x[2] ** -2 for x in z]); mix = lambda e: np.sqrt((w ** 2 * np.asarray(e) ** 2).sum()) / w.sum()
-            u = np.array([x[4] ** -2 for x in z])
             add("unsuppressed", f"{part}, {CONTROLS[ctl]}, {pool} pooled", sum(x[0] for x in z), (w * [x[1] for x in z]).sum() / w.sum(), mix([x[2] for x in z]),
-                [mix([x[3][i] for x in z]) for i in range(4)], ("first", "second", "third", "fourth"), largest=mix([max(x[2], *x[3]) for x in z]),
-                corrected=((u * [x[1] for x in z]).sum() / u.sum(), u.sum() ** -.5))
+                [mix([x[3][i] for x in z]) for i in range(4)], ("first", "second", "third", "fourth"), largest=mix([max(x[2], *x[3]) for x in z]))
 
 # fentanyl less another drug on the 1947 routes, each state left out in turn
 z = {w: pd.read_csv(H / f"plan_states_{w}.csv").set_index("left_out").b for w in ("fent", "stim", "heroin")}

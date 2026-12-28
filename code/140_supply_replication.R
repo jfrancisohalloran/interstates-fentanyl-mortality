@@ -25,11 +25,11 @@ FR <- unique(fread(file.path(ROOT, "mechanism_inputs/frame.csv"), select = c("fi
 HW <- fread(Sys.getenv("ROADS", "data/mechanism_inputs/county_roads.csv"), select = c("fips", "highway"))
 MORE <- c("econ_distress", "rx_log", "ntl", "urban", "pop_density")
 
-robust <- function(X, y, n = NULL, off = NULL) {   # logit if n is given, otherwise Poisson; robust SEs as 107's statsmodels GLM gives (no n/(n-k) factor)
+robust <- function(X, y, n = NULL, off = NULL) {   # logit if n is given, otherwise Poisson; robust SEs with the factor n / (n - k), HC1, as in 107
   m <- if (is.null(n)) glm.fit(X, y, family = poisson(), offset = off) else glm.fit(X, cbind(y, n - y), family = binomial())
   eta <- drop(X %*% m$coefficients) + (if (is.null(off)) 0 else off)
   if (is.null(n)) { mu <- exp(eta); w <- mu; s <- y - mu } else { p <- plogis(eta); w <- n * p * (1 - p); s <- y - n * p }
-  B <- solve(crossprod(X * sqrt(w))); V <- B %*% crossprod(X * s) %*% B
+  B <- solve(crossprod(X * sqrt(w))); V <- B %*% crossprod(X * s) %*% B * nrow(X) / (nrow(X) - ncol(X))
   list(b = m$coefficients, se = sqrt(diag(V)))
 }
 
@@ -240,4 +240,4 @@ r <- rbind(r, pool("Indiana's window (2018-20)", list(WI = "2018-2020", `VA dist
            pool("later (2021-23)", list(WI = "2021-2023", `VA districts` = "2021-2023", PA = "2021-2023")), fill = TRUE)
 r[, `:=`(z = b / se, ratio_per_sd = exp(b))]
 fwrite(r, OUT); print(r[, .(source, window, outcome, controls, b = round(b, 3), se = round(se, 3), z = round(z, 2), ratio = round(ratio_per_sd, 3), n, events, p_perm_one_sided, b_highway = round(b_highway, 3))], nrows = 200)
-message("check against 107's INlab: prior 0.18095 (0.08889), none 0.16144 (0.10189), prior+more 0.21418 (0.07656), +highway 0.15791 (0.09787)")
+message("check against 107's INlab: prior 0.18095 (0.09098), none 0.16144 (0.10365), prior+more 0.21418 (0.08076), +highway 0.15791 (0.10388)")

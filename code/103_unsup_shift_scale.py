@@ -42,6 +42,16 @@ LAB_OUT = {"18089", "18127"}   # Lake, Porter
 GROUP_VAR = __import__("os").environ.get("SS_GROUP", "density")   # "mail": test 1's mail access (county sources only)
 
 
+def hc1(model):
+    """Fit a GLM with HC1 standard errors. For a GLM statsmodels returns HC0 under either name, so the factor n / (n - k) is applied here."""
+    f = model.fit(cov_type="HC0"); n = model.exog.shape[0]; k = np.linalg.matrix_rank(model.exog)
+    assert k == model.exog.shape[1] and n > k, ("redundant or too many columns", n, k)
+    before = np.sqrt(np.diag(np.asarray(f.cov_params())))
+    f._results.cov_params_default = f._results.cov_params_default * (n / (n - k))   # f is a wrapper, and setting it there would change nothing
+    assert np.allclose(np.asarray(f.bse), before * np.sqrt(n / (n - k))), "the factor did not reach the standard errors"
+    return f
+
+
 def groups(p):
     if GROUP_VAR == "mail":   # counties above the median of mail access residualised on log population and urbanicity
         t1 = pd.read_csv(ROOT / "data" / "mechanism_inputs" / "test1_county.csv").set_index("fips")

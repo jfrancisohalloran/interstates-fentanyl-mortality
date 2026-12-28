@@ -1,7 +1,7 @@
 """Checks 3 and 4 in the unsuppressed late levels (as in 107_unsup_late_levels.py), for the six states with county counts (TN,
 VA, WI, KY, MN, MD). Check 3: within each state, a Poisson regression of a county's fentanyl deaths in 2021-2023 on
 interstate density and a truck measure (county_volume.csv's tv, ta, f3, in SD units within the state), log population, and no
-controls, prior drug deaths, or prior deaths plus Table 1's controls; HC0 SEs; pooled by inverse variance. Flow per
+controls, prior drug deaths, or prior deaths plus Table 1's controls; HC1 SEs; pooled by inverse variance. Flow per
 interstate km (fl) among counties with an interstate, in one model with state effects. Check 4: one model with state effects
 among counties with no interstate, on closeness to an interstate (near, SD units across all such counties), in 2016-17,
 2018-20 and 2021-23, controlling for size and urbanicity, then prior deaths, then the rest. Beside it, the on-network
@@ -49,7 +49,7 @@ for s in ["TN", "VA", "WI", "KY", "MN", "MD"]:
         vz = zs(v[m].to_numpy(float))
         for ctl in ("none", "prior", "all"):
             X = np.column_stack([np.ones(len(p)), p.dens_z, vz, np.log(p["pop"])] + ([prior] if ctl != "none" else []) + ([more] if ctl == "all" else []))
-            f = sm.GLM(y, X, family=sm.families.Poisson(), offset=off).fit(cov_type="HC0")
+            f = ss.hc1(sm.GLM(y, X, family=sm.families.Poisson(), offset=off))
             rows.append(dict(check=3, source=s, spec=m, controls=ctl, b_interstate=f.params[1], se_interstate=f.bse[1], b=f.params[2], se=f.bse[2], n=len(p)))
     for w, ys in WIN.items():
         k = np.isin(yr, ys)
@@ -67,7 +67,7 @@ P = pd.concat(pool, ignore_index=True)
 def one(d, terms, ctl, tag, window):
     C = {"size": ["lpop"], "size+urban": ["lpop", "urban"], "prior": ["lpop", "urban", "prior"], "all": ["lpop", "prior", "urban", "econ_distress", "rx_log", "ntl", "density"]}[ctl]
     X = pd.concat([d[terms + C], pd.get_dummies(d.source, drop_first=True).astype(float)], axis=1).astype(float); X.insert(0, "const", 1.)
-    f = sm.GLM(d.y, X, family=sm.families.Poisson(), offset=d.off).fit(cov_type="HC0")
+    f = ss.hc1(sm.GLM(d.y, X, family=sm.families.Poisson(), offset=d.off))
     return [dict(check=4 if tag != "flow" else 3, source="six states", spec=tag, window=window, controls=ctl, term=t, b=f.params[t], se=f.bse[t], n=len(d)) for t in terms]
 
 

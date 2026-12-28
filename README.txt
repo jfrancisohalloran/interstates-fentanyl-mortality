@@ -1,53 +1,32 @@
 CODE FOR "FENTANYL'S ARRIVAL ALONG THE INTERSTATES: THE TIMING AND LEVEL OF COUNTY DEATH RATES, 2010-2024"
 
-Version 7, 25 December 2026. It adds 69 scripts and 12 inputs, and it corrects three faults in the earlier scripts. The article's
-conclusions do not change. No other calculation in the earlier scripts has changed.
+Version 8, 28 December 2026. It corrects the standard errors of the models of unsuppressed counts and of laboratory and seizure
+records, and it adds one script. The article's conclusions do not change. No other calculation has changed since version 7.
 
-The first fault was in the models with lags of other places' deaths, code/258 (step 4) and code/83 (steps 25 and 26). One of their
-four lags averages the death rates of the counties within 300 km, weighted by inverse distance, and it should leave out the
-county itself. Rounding put some counties about ten centimetres from themselves, so nearly all of their average was their own
-rate of the year before. Both scripts now set each county's weight on itself to zero. With all four lags, the interstate
-estimate in code/258 is +0.057 (SE 0.019) at the 1% date and +0.109 (SE 0.019) at the 0.5% date. Earlier versions gave +0.054
-to +0.056 at the first date and +0.108 to +0.110 at the second, depending on the computer.
+The models of single places in one period now have robust standard errors corrected for small samples (HC1): the variance is
+multiplied by n / (n - k), for n places and k columns. The scripts asked for HC1 until version 7, but statsmodels 0.14 and 0.15
+return the uncorrected errors, HC0, for these models under either name. Version 7 named them HC0, and this version applies the
+factor itself, in the function hc1 of code/103_unsup_shift_scale.py and in the function robust of code/140_supply_replication.R.
+Models whose errors are clustered had a correction of their own already and are unchanged.
 
-The second fault was in the models that treat a suppressed count as lying between 1 and 9 (the censored likelihood). They are fitted
-in rounds, and a fit ended when its main coefficient moved by less than 0.00001 between two rounds, or by less than 0.0001 in some
-scripts. A coefficient also moves that little where it turns, before the fit has settled. The fits now end when it moves by less than
-0.00000001, or after 3,000 rounds. This concerns code/251 to code/255, 257 to 259, 263, 266, 268, 274, 277, 278 and 281. Each
-estimate that the article or its supplement prints moves by less than 0.001. One that neither prints, in plan_height_em_stim.csv
-(step 8), moves by 0.008. In the zero-effect simulations (step 9), the estimate of a single simulation moves by up to 0.016. The
-fits take longer than before.
+The scripts concerned are code/107, 134, 139, 165, 175, 215, 267, 269 and 291, with code/103 and code/140 (steps 10, 13 and 21,
+and the tests on unsuppressed counts after step 26). The estimates of single places keep their values and have larger errors, by
+1% to 9% in most states and by 7% to 36% in Maryland, which has 24 counties. Pooled estimates move a little, because the errors
+set the weight of each place in the pool:
 
-The third fault was in the models of unsuppressed counts on the 1947 plan's routes, code/107 with PLAN_1947 set, code/267 and
-code/269 (step 21). They held population now, population in 1950 and growth between the two, in logarithms, although any two of the
-three give the third. The redundant column left the estimates of single states alone but moved some of their standard errors, and
-with them some of the pooled estimates. The scripts now leave growth out as a column of its own, and it is still held constant. The
-six states' estimate is +0.044 (SE 0.022), as before. The largest change is in cocaine's estimate, now +0.041 (SE 0.075) in place of
-+0.036 (SE 0.083). code/175 had the same fault in six models that neither the article nor its supplement prints. In Kentucky and
-Maryland one county alone had the Sinaloa Federation in 2008, so the Federation's presence and its product with interstate density
-repeat each other. The script now leaves those models out.
+                                                        version 7           version 8
+  seven states, no controls                             +0.229 (SE 0.030)   +0.227 (SE 0.031)
+  seven states, all controls                            +0.053 (SE 0.022)   +0.055 (SE 0.024)
+  ZIP areas, prior deaths and distance                  +0.073 (SE 0.035)   +0.075 (SE 0.036)
+  six states on the 1947 plan's routes, all controls    +0.044 (SE 0.022)   +0.045 (SE 0.024)
 
-The scripts for the unsuppressed counts now ask for robust standard errors of the type HC0. They asked for HC1 before, but
-statsmodels 0.14 and 0.15 return HC0 for these models under either name, so no result changes. The supplement's Section S6 says what
-HC1 would give.
+The last of these no longer differs from zero at the 5% level. code/291 no longer writes the columns b_corrected and se_corrected,
+because its other columns hold the corrected values now. code/124 keeps the uncorrected errors for the slopes that it gives with
+the argument slopes; the article does not print them.
 
-Nine of the scripts hold checks that the article and its supplement gained after version 6 (code/283 to code/291, steps 15 to 19
-and 21 below). The other 60 are older. Results in the article or its supplement rest on them, and earlier versions of this
-archive left them out. Among them are:
-  - code/16_cbp_measures.py, which builds courier employment, one of the controls in the national models;
-  - code/nflis_halfyear_series.R and code/arrival_halfyear.R, which date fentanyl's arrival in each state (step 14);
-  - the scripts behind Tables S2 to S15 of the supplement, and those that build their inputs (steps 22 to 26);
-  - code/00_download.sh, which fetches the public files that need no sign-in.
-
-The 12 inputs are the counts of drug reports by state from which the arrival dates come (five files), the resampled arrival
-dates, each county's metropolitan area, the counties of a placebo test, the drug-market cities that government reports name,
-summaries of two sets of simulations that Figures 1 and 2 read, and the centres of the towns and ZIP areas in step 21.
-
-code/215_re_pooling.py now also pools the estimates on the 1947 plan's routes with states free to differ, and code/270 reads the
-real estimates from the outputs of step 7. code/57_mech_inputs.py now reads the pill shipments from data/raw/arcos/, where
-code/54_pull_health.py writes them. Only comments or labels changed in code/80, 89, 102, 130, 177, 221, 239 and 240. The
-instructions below now list every CDC WONDER file, name the folder that step 5 needs and every script that draws a figure, and say
-how to set up the cluster jobs. The last section describes earlier versions.
+The added script, code/292_doj_gun_flags.py, marks the press-release sales whose price is printed in a sentence that names a gun
+or ammunition. code/159, 189, 226, 272 and 279 leave them out of the price models. The script reads the releases' texts and the
+structured readings, which this archive does not include.
 
 WHAT THIS ARCHIVE HOLDS
 
@@ -470,7 +449,10 @@ data/spread/ with rebuilt ones.
 
 The unsuppressed state and medical-examiner tests (code/96, 98, 102 to 107, 112, 117, 126, 165, 215, 225, 267, 269, 289 and
 291), the Indiana laboratory clock (code/237), the record-level timing (code/93 and 94) and the price tests (code/158, 159, 189, 226,
-245 to 249, 272, 279 and 282) read files obtained from their publishers. Each names its inputs in its opening comment.
+245 to 249, 272, 279, 282 and 292) read files obtained from their publishers. Each names its inputs in its opening comment.
+code/134, 139, 165 and 175 also read the freight measures from out/, so copy them there first. code/177 writes the file that
+code/175 takes as its first argument:
+     cp data/mechanism_inputs/county_volume.csv out/
 
 code/140_supply_replication.R reads Indiana's laboratory file in data/raw/in_isp_lab/, the panels data/unsup/places.csv and
 in_lab.csv that code/96_unsup_panels.py builds, and the inputs in data/mechanism_inputs/. It reads its other sources from
@@ -506,6 +488,49 @@ submitted.
     venv with scipy 1.8 or later.
 
 EARLIER VERSIONS
+
+Version 7, 25 December 2026, added 69 scripts and 12 inputs and corrected three faults in the earlier scripts. The article's
+conclusions did not change.
+
+The first fault was in the models with lags of other places' deaths, code/258 (step 4) and code/83 (steps 25 and 26). One of their
+four lags averages the death rates of the counties within 300 km, weighted by inverse distance, and it should leave out the county
+itself. Rounding put some counties about ten centimetres from themselves, so nearly all of their average was their own rate of the
+year before. Both scripts have set each county's weight on itself to zero since then. With all four lags, the interstate estimate
+in code/258 is +0.057 (SE 0.019) at the 1% date and +0.109 (SE 0.019) at the 0.5% date. Earlier versions gave +0.054 to +0.056 at
+the first date and +0.108 to +0.110 at the second, depending on the computer.
+
+The second fault was in the models that treat a suppressed count as lying between 1 and 9 (the censored likelihood). They are
+fitted in rounds, and a fit ended when its main coefficient moved by less than 0.00001 between two rounds, or by less than 0.0001
+in some scripts. A coefficient also moves that little where it turns, before the fit has settled. The fits have since ended when
+it moves by less than 0.00000001, or after 3,000 rounds. This concerns code/251 to code/255, 257 to 259, 263, 266, 268, 274, 277,
+278 and 281. Each estimate that the article or its supplement prints moves by less than 0.001. One that neither prints, in
+plan_height_em_stim.csv (step 8), moves by 0.008. In the zero-effect simulations (step 9), the estimate of a single simulation
+moves by up to 0.016. The fits take longer than before.
+
+The third fault was in the models of unsuppressed counts on the 1947 plan's routes, code/107 with PLAN_1947 set, code/267 and
+code/269 (step 21). They held population now, population in 1950 and growth between the two, in logarithms, although any two of
+the three give the third. The redundant column left the estimates of single states alone but moved some of their standard errors,
+and with them some of the pooled estimates. The scripts have since left growth out as a column of its own, and it is still held
+constant. In version 7 the six states' estimate stayed at +0.044 (SE 0.022), and the largest change was in cocaine's, +0.041 (SE
+0.075) in place of +0.036 (SE 0.083). code/175 had the same fault in six models that neither the article nor its supplement
+prints. In Kentucky and Maryland one county alone had the Sinaloa Federation in 2008, so the Federation's presence and its product
+with interstate density repeat each other. The script has left those models out since then.
+
+Nine of the scripts it added hold checks that the article and its supplement gained after version 6 (code/283 to code/291, steps
+15 to 19 and 21 above). The other 60 are older. Results in the article or its supplement rest on them, and earlier versions of
+this archive left them out. Among them are:
+  - code/16_cbp_measures.py, which builds courier employment, one of the controls in the national models;
+  - code/nflis_halfyear_series.R and code/arrival_halfyear.R, which date fentanyl's arrival in each state (step 14);
+  - the scripts behind Tables S2 to S15 of the supplement, and those that build their inputs (steps 22 to 26);
+  - code/00_download.sh, which fetches the public files that need no sign-in.
+
+The 12 inputs it added are the counts of drug reports by state from which the arrival dates come (five files), the resampled
+arrival dates, each county's metropolitan area, the counties of a placebo test, the drug-market cities that government reports
+name, summaries of two sets of simulations that Figures 1 and 2 read, and the centres of the towns and ZIP areas in step 21.
+
+code/215_re_pooling.py has also pooled the estimates on the 1947 plan's routes with states free to differ since then, and code/270
+has read the real estimates from the outputs of step 7. code/57_mech_inputs.py has read the pill shipments from data/raw/arcos/,
+where code/54_pull_health.py writes them. Only comments or labels changed in code/80, 89, 102, 130, 177, 221, 239 and 240.
 
 Version 6, 23 December 2026, added three scripts and one input (steps 12 and 13). code/280_county_race.py gives each
 county's shares of Black and of Hispanic residents in 2010, out/county_race_2010.csv. code/281_plan_drug_test_race.R tests

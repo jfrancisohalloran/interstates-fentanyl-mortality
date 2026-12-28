@@ -1,6 +1,6 @@
 """Which drugs carry the routes' extra? In the states whose county series name the drug, 2021-2023 deaths involving each drug,
 on the 1947 plan with code/267's controls (log population, log prior drug deaths without fentanyl, Table 1's controls, log
-1950 population and growth since 1950), Poisson with robust SEs, pooled by inverse variance across states: methamphetamine or
+1950 population and growth since 1950), Poisson with HC1 SEs, pooled by inverse variance across states: methamphetamine or
 psychostimulants: Tennessee (psychostimulants), Kentucky (methamphetamine, residence), Maryland (methamphetamine, to 2023);
 cocaine: Tennessee, Maryland; heroin: Tennessee, Maryland, Wisconsin; fentanyl: the same five states as code/267, for
 reference. Counts are of deaths involving the drug, so they overlap: most methamphetamine deaths in these years also involve
@@ -83,7 +83,7 @@ for s, drugs in S.items():
         y = u.reindex(index=p.place, columns=LATE)
         ok = np.isfinite(X).all(1) & y.notna().all(axis=1).to_numpy()
         yy = y.fillna(0).sum(axis=1).to_numpy()
-        m = sm.GLM(yy[ok], X[ok], family=sm.families.Poisson(), offset=off[ok]).fit(cov_type="HC0")
+        m = ss.hc1(sm.GLM(yy[ok], X[ok], family=sm.families.Poisson(), offset=off[ok]))
         rows.append(dict(source=s, drug=drug, b=m.params[1], se=m.bse[1], n=int(m.nobs), deaths=int(round(yy[ok].sum()))))
 r = pd.DataFrame(rows)
 for drug in r.drug.unique():

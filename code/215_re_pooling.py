@@ -6,8 +6,8 @@ out/halfyear/unsup_late_levels_2021_2022.csv (2021-22, which 107 writes when LAT
 (the seven states' counties and towns; ZIP areas within Cook, San Diego and Milwaukee) and each control set it writes the
 fixed-effect estimate, Cochran's Q, I², the DerSimonian-Laird tau² and the random-effects estimate with its SE and z.
 
-The fixed-effect rows must reproduce the paper's Table 1 (seven states, all controls: +0.053, SE 0.022; prior deaths +0.089; no
-controls +0.229; ZIP areas +0.089 and +0.073); the script stops if they do not.
+The fixed-effect rows must reproduce the paper's Table 1 (seven states, all controls: +0.055, SE 0.024; prior deaths +0.089; no
+controls +0.227; ZIP areas +0.090 and +0.075); the script stops if they do not.
 
 Also pooled: the five states without Wisconsin and Kentucky, which hide counts of 1-4 (at 2.5), so
 the seven-state pools can be read without the two sources whose counts are not fully unsuppressed.
@@ -67,10 +67,10 @@ for name, (f, col) in PLAN.items():
 out = pd.DataFrame(rows)
 
 main = out[(out.window == "2021-23") & (out.set == "seven states")].set_index("controls")
-for ctl, b, se in [("prior+more", 0.053, 0.022), ("prior", 0.089, 0.022), ("none", 0.229, 0.030)]:
+for ctl, b, se in [("prior+more", 0.055, 0.024), ("prior", 0.089, 0.022), ("none", 0.227, 0.031)]:
     assert abs(main.loc[ctl, "fe"] - b) < 0.0006 and abs(main.loc[ctl, "fe_se"] - se) < 0.0006, (ctl, main.loc[ctl])
 z = out[(out.window == "2021-23") & (out.set == "ZIP areas")].set_index("controls")
-assert abs(z.loc["prior", "fe"] - 0.089) < 0.0006 and abs(z.loc["prior+more", "fe"] - 0.073) < 0.0006
+assert abs(z.loc["prior", "fe"] - 0.090) < 0.0006 and abs(z.loc["prior+more", "fe"] - 0.075) < 0.0006
 
 out.to_csv(ROOT / "out/halfyear/re_pooling.csv", index=False)
 print(out.round(4).to_string(index=False))
